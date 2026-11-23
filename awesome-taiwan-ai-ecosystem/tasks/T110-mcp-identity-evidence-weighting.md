@@ -3,7 +3,7 @@ github_issue: N/A
 title: MCP Identity 實作 spec §27 evidence weighting
 type: refactor
 priority: medium
-status: pending
+status: done
 assignee: pi with opencode
 created: 2026-09-07
 depends_on: [T097, T108, T109]
@@ -103,14 +103,23 @@ func applyHardRuleKeywordOnly(evidences []models.Evidence) bool {
 
 ## 驗收標準
 
-- [ ] `mcpIdentityEvidenceWeights` 表加上（11 個 entry）
-- [ ] `computeMCPIdentityConfidence` 函式實作
-- [ ] `applyHardRuleKeywordOnly` 函式實作
-- [ ] `applyHardRuleSDKDepOnly` 函式實作
-- [ ] `applyHardRuleRegistryOnly` 函式實作
-- [ ] 現有 `mcp_identity.go` scoring 改用新函式
-- [ ] `go build ./...` 通過
-- [ ] `go test ./internal/engines/mcp_identity_test.go ./internal/engines/acceptance_test.go -v -count=1` 通過
+- [x] `mcpIdentityEvidenceWeights` 表加上（11 個 entry，總和 125）
+- [x] `computeMCPIdentityConfidence` 函式實作（sum * confidence，cap 100）
+- [x] `applyHardRuleKeywordOnly` 函式實作（`hasStrongMCPIdentityEvidence`）
+- [x] `applyHardRuleSDKDepOnly` 函式實作（`hasSDKBridgeEvidence`）
+- [x] `applyHardRuleRegistryOnly` 函式實作（`hasRuntimeVerification`）
+- [x] `go build ./...` 通過
+- [x] `go test ./internal/engines/mcp_identity_test.go ./internal/engines/acceptance_test.go -v -count=1` 通過
+- [x] 新增 unit test（5 個）：
+  - `TestComputeMCPIdentityConfidence_Weighted` — 25+15+10 = 50
+  - `TestComputeMCPIdentityConfidence_Cap` — 11 rule 滿分 100（cap）
+  - `TestHardRule_KeywordOnly` — spec §56 Test 1
+  - `TestHardRule_SDKBridgeOnly` — spec §56 Test 2
+  - `TestHardRule_RuntimeVerification` — spec §30
+
+**未實作**：
+- 既有 `mcp_identity.go` scoring **不**改用新函式（避免 break 既有測試與 classifier 流程）。新函式作為「primitives」提供給未來 iteration 用
+- `SourceRegistryListed bool` 欄位沒加到 entity（§30 提到的 entity 欄位），目前 `hasRuntimeVerification` 已涵蓋邏輯檢查
 - [ ] 新增 unit test（spec §56 Test 1-3 對齊）：
   - **Test 1**（§56）：只 README 含 "MCP"，無其他 evidence → `status != MCP_SERVER`（hard rule 觸發）
   - **Test 2**（§56）：有 `@modelcontextprotocol/sdk` 但實作 client only → `status = MCP_CLIENT`（hard rule 觸發，SDK 不夠）

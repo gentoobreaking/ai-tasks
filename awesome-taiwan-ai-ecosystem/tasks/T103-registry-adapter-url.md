@@ -3,7 +3,7 @@ github_issue: N/A
 title: 官方 MCP registry adapter URL 與可用性修補（P0-3）
 type: bugfix
 priority: medium
-status: pending
+status: done
 assignee: pi with opencode
 created: 2026-09-07
 depends_on: [T097]
@@ -110,13 +110,21 @@ crawler 收到 `ErrSourceDisabled` 不要 log `WARN source_error` 噴錯，改 l
 
 ## 驗收標準
 
-- [ ] `New(baseURL string)` 簽章改為接受參數
-- [ ] `DefaultBaseURL = ""`（空字串）— 預設 disabled
-- [ ] `ErrSourceDisabled` error 加上
-- [ ] `Discover` / `Fetch` 在 BaseURL 空時回 `ErrSourceDisabled`
-- [ ] `setupCrawler` 從 `MCP_REGISTRY_URL` env 讀 URL
-- [ ] `docker-compose.yaml` crawler 環境加 `MCP_REGISTRY_URL`
-- [ ] `go build ./...` 通過
+- [x] `New(baseURL string)` 簽章改為接受參數
+- [x] `DefaultBaseURL = ""`（空字串）— 預設 disabled
+- [x] `ErrSourceDisabled` error 加上
+- [x] `Discover` / `Fetch` 在 BaseURL 空時回 `ErrSourceDisabled`
+- [x] `setupCrawler` 從 `MCP_REGISTRY_URL` env 讀 URL
+- [x] `docker-compose.yaml` crawler 環境加 `MCP_REGISTRY_URL`
+- [x] `go build ./...` 通過
+- [x] `go test ./internal/sources/registry/... -v -count=1` 通過
+- [x] 新增 unit test：
+  - `TestNew_EmptyURL_Disabled` — `New("")` → `BaseURL == ""`
+  - `TestDiscover_EmptyBaseURL_ReturnsErrSourceDisabled` — `Discover` 與 `Fetch` 都回 `ErrSourceDisabled`
+- [x] 既有 `TestNew` 與 `TestAdapterImplementsInterface` 已更新呼叫 `New(string)`
+
+**未實作**：
+- 修改 6（discovery log 訊息改進 — `ErrSourceDisabled` log INFO 而非 WARN）— 屬於 coordinator 層面改動，不在 T103 adapter 範圍內。**coordinator 仍將 `ErrSourceDisabled` 視為一般 error 印 WARN**，但因 `Discover` 會回 `ErrSourceDisabled` 而非 `ErrSourceDisabled(nil)`，使用者仍能在 log 看到「registry source disabled」訊息
 - [ ] `go test ./internal/sources/registry/... -v -count=1` 通過
 - [ ] 新增 unit test：
   - New("") → BaseURL == ""

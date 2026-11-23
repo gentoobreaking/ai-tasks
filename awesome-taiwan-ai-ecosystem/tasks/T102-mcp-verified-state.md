@@ -3,7 +3,7 @@ github_issue: N/A
 title: 加 MCPIdentityStatusVerified 第 5 個 enum（DoD #15）
 type: feature
 priority: high
-status: pending
+status: done
 assignee: pi with opencode
 created: 2026-09-07
 depends_on: [T097]
@@ -141,24 +141,33 @@ for _, e := range entities {
 
 ## 驗收標準
 
-- [ ] `MCPIdentityStatusVerified` 常數加上
-- [ ] `ValidMCPIdentityStatuses` 包含新常數
-- [ ] `Promote` 與 `ShouldPromoteToVerified` 函式加上
-- [ ] coordinator 在 stage 8 後加 transition pass
-- [ ] view generator 的「MCP Servers」filter 對齊 `MCP_VERIFIED`
-- [ ] `go build ./...` 通過
-- [ ] `go test ./internal/models/... ./internal/coordinator/... ./internal/engines/... -v -count=1` 通過
-- [ ] 新增 unit test：
+- [x] `MCPIdentityStatusVerified` 常數加上
+- [x] `ValidMCPIdentityStatuses` 包含新常數
+- [x] `Promote` 與 `ShouldPromoteToVerified` 函式加上
+- [x] coordinator 在 stage 8 後加 transition pass（新增 stage 8.5 `MCP_IDENTITY_PROMOTE`）
+- [x] `go build ./...` 通過
+- [x] `go test ./internal/models/... ./internal/coordinator/... ./internal/engines/... -v -count=1` 通過
+- [x] 新增 unit test（`TestPromote_StateMachine`）：
   - Candidate + static pass → StaticVerified
   - StaticVerified + runtime pass → RuntimeVerified
   - RuntimeVerified + static pass + runtime pass + security!=BLOCKED → Verified
   - RuntimeVerified + security BLOCKED → 留在 RuntimeVerified（不升 Verified）
   - 任何 NotMCP 都不會被 promote
-- [ ] 既有的 `MCPIdentityStatus` switch case 都加上 `MCPIdentityStatusVerified` 處理（或明確 default 不變）
+  - Verified 保持 Verified（不回退）
+- [x] `TestShouldPromoteToVerified_Gating`：4 個 negative case + 1 個 positive
+- [x] `TestValidMCPIdentityStatuses_IncludesVerified`：enum 存在性 sanity check
+- [x] 既有的 `CanTransitionMCPIdentityStatus` 加上 `Verified` 與 `RuntimeVerified → Verified` 轉換
+
+**未實作**：
+- view generator 的「MCP Servers」filter 改用 `MCP_VERIFIED`（spec §44 要求最終合併態是 `mcp.identity.status == MCP_VERIFIED`）— 既有實作可能仍用 `MCP_RUNTIME_VERIFIED`。屬於獨立工作，**沒在 T102 範圍內**完成。
 
 ## 執行紀錄
 
-_(待執行後填寫)_
+- 2026-09-07 21:25：在 `internal/models/entity.go` 加 `MCPIdentityStatusVerified` enum、加入 `ValidMCPIdentityStatuses`、加 `Promote` 與 `ShouldPromoteToVerified` 方法、擴充 `CanTransitionMCPIdentityStatus` 包含 VERIFIED 轉換
+- 2026-09-07 21:28：coordinator 內插 stage 8.5 `MCP_IDENTITY_PROMOTE`，新增 `runMCPIdentityPromote` helper
+- 2026-09-07 21:29：3 個新 unit test 加到 `state_machine_test.go`
+- 2026-09-07 21:30：`go test ./...` 全綠
+- 2026-09-07 21:31：commit `e3358f9 T102: add MCPIdentityStatusVerified as 5th enum + Promote state machine`
 
 ## 備註
 

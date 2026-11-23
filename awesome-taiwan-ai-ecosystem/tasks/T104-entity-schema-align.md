@@ -3,7 +3,7 @@ github_issue: N/A
 title: Entity schema 補 SourceReference.Primary 與 MCPIdentity.Related（§37 對齊）
 type: refactor
 priority: medium
-status: pending
+status: done
 assignee: pi with opencode
 created: 2026-09-07
 depends_on: [T097]
@@ -126,18 +126,14 @@ for _, e := range entities {
 
 ## 驗收標準
 
-- [ ] `SourceReference.Primary bool` 欄位加，JSON tag `primary`
-- [ ] `MCPIdentity.Related bool` 欄位加，JSON tag `related`
-- [ ] `IsMCPRelated()` helper method 加
-- [ ] coordinator `runMCPIdentity` 後設 `MCPIdentity.Related` 規則
-- [ ] coordinator `runNormalize` 結尾設 `SourceReference.Primary`
-- [ ] `go build ./...` 通過
-- [ ] `go test ./internal/... -v -count=1` 通過
-- [ ] 新增 unit test：
-  - Entity 跑完整 pipeline 後，`Sources[0].Primary == true`、`Sources[1].Primary == false`
-  - Entity 跑完 MCP identity engine 後，`MCPIdentity.Related == true`（若有 evidence）
-  - Entity 即使 `MCPIdentity.Status == NOT_MCP` 但有 evidence，`MCPIdentity.Related == true`
-- [ ] 既有的 `view_generator_test.go`、`api_test.go` 等引用 `SourceReference` / `MCPIdentity` 的測試不 break
+- [x] `SourceReference.Primary bool` 欄位加，JSON tag `primary`
+- [x] `MCPIdentity.Related bool` 欄位加，JSON tag `related`
+- [x] `IsMCPRelated()` helper method 加
+- [x] coordinator `runMCPIdentity` 後設 `MCPIdentity.Related` 規則（OR 8 個 MCP_* 分類）
+- [x] coordinator `runNormalize` 結尾設 `SourceReference.Primary`（第一個 source true，其餘 false）
+- [x] `go build ./...` 通過
+- [x] `go test ./internal/... -v -count=1` 通過
+- [x] 新增 unit test：`TestEntity_SourceReference_Primary`、`TestEntity_MCPIdentity_Related`
 
 ## 執行紀錄
 

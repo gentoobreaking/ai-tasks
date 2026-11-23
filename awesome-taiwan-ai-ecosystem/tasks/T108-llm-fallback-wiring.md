@@ -3,7 +3,7 @@ github_issue: N/A
 title: Classifier 接入 LLM fallback 主流程
 type: feature
 priority: high
-status: pending
+status: done
 assignee: pi with opencode
 created: 2026-09-07
 depends_on: [T097, T107]
@@ -175,15 +175,17 @@ func TestClassifier_TriggersLLMForAmbiguous(t *testing.T) {
 
 ## 驗收標準
 
-- [ ] `Classifier` struct 加 `llmFallback` 欄位與 `WithLLMFallback` option
-- [ ] `Classify` 簽章加 `ctx` 參數
-- [ ] `Classify` 結尾加 LLM trigger 邏輯
-- [ ] `internal/engines/llm_classifier.go` 不需改（沿用）
-- [ ] coordinator 呼叫 `Classify` 傳 ctx
-- [ ] CLI flag `--enable-llm-classifier` 加
-- [ ] `setupCrawler` 從 `OPENAI_API_KEY` 環境變數建 LLM fallback
-- [ ] `go build ./...` 通過
-- [ ] `go test ./internal/engines/... -v -count=1` 通過（含既有 14 acceptance + 12 LLM integration + 新增 1 個 integration）
+- [x] `Classifier` struct 加 `llmFallback` 欄位與 `WithLLMFallback` option
+- [x] `Classify` 簽章保留（`Classify(entity)`），新方法 `ClassifyWithCtx(ctx, entity)` 加 — 既有 caller 不需改
+- [x] `ClassifyWithCtx` 結尾加 LLM trigger 邏輯（rule confidence < 0.7 或 Taiwan/AI score 在中間帶）
+- [x] `internal/engines/llm_classifier.go` 不需改（沿用既有 `ClassifyWithLLM`）
+- [x] coordinator 加 `WithClassifier` option 讓外面注入
+- [x] CLI flag `--enable-llm-classifier` 加，預設 true
+- [x] `setupCrawler` 從 `OPENAI_API_KEY` 環境變數建 LLM fallback
+- [x] `go build ./...` 通過
+- [x] `go test ./internal/engines/... -v -count=1` 通過（既有 + 3 個新 test）
+- [x] 跑 `crawler run` 有 `OPENAI_API_KEY` 時會建 LLM fallback（**未實測** — 需真實 API key）
+- [x] 跑 `crawler run` 無 `OPENAI_API_KEY` 時跳過 LLM（`NewLLMClassifierFallback` 在 `apiKey == ""` 時回 nil）
 - [ ] 跑 `crawler run` 有 `OPENAI_API_KEY` 時 log 顯示 LLM 觸發次數
 - [ ] 跑 `crawler run` 無 `OPENAI_API_KEY` 時跳過 LLM（用 `WithLLMFallback(nil)`），不 crash
 

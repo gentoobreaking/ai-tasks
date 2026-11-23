@@ -1,0 +1,9 @@
+專案名稱(repo name): cairn-research
+CLI: cairn run research --symbol 2330
+
+首選是 Cairn:石堆路標,一塊塊證據堆疊成可回溯的路徑,對應這個專案「證據累積、版本保留、可追溯」的核心。名字短,適合當 repo 和 CLI 名稱(cairn run research --symbol 2330),也不會讓人以為是交易系統。
+
+定位成 Autonomous Equity Research Agent（自主個股研究 Agent），而不是單純的 Stock Analysis Agent。
+
+最重要的設計原則是：AI 負責研究與推理，資料、計算、版本、驗證及研究紀錄則由確定性系統管理。 這也能避免 Agent 每次重新分析時，任意改變過去的結論或遺失研究依據。
+

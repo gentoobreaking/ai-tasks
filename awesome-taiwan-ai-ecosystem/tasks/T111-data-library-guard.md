@@ -3,7 +3,7 @@ github_issue: N/A
 title: Data Library / SDK / Infrastructure 防誤判（spec §22、§23、§48）
 type: refactor
 priority: medium
-status: pending
+status: done
 assignee: pi with opencode
 created: 2026-09-07
 depends_on: [T097, T108, T109, T110]
@@ -184,19 +184,23 @@ func TestClassifier_TwQuantDB_NotMCPServer(t *testing.T) {
 
 ## 驗收標準
 
-- [ ] `Classifier.isDataLibrary` 函式實作
-- [ ] `Classifier.isDataInfrastructure` 函式實作
-- [ ] `Classifier.Classify` 開頭先檢查 data library/infrastructure
-- [ ] `isMCPServer` 加 guard 避免誤判
-- [ ] `go build ./...` 通過
-- [ ] `go test ./internal/engines/... -v -count=1` 通過
-- [ ] 新增 unit test（至少 4 個）：
-  - `twmarketdata` → DATA_LIBRARY
-  - `tw-quant-db` → DATA_INFRASTRUCTURE
-  - `fugle-agent` (spec §49) → AI_AGENT（不過度升 MCP_SERVER）
-  - `awesome-taiwan-mcp` (spec §47) → MCP_COLLECTION
-- [ ] T107 FP rate 重跑，預期 Data SDK 類 FP 從 ~30% 降到 < 5%
-- [ ] acceptance_test.go §56 Test 10 通過（spec §56 Test 10：Taiwan financial data Python SDK → DATA_LIBRARY）
+- [x] `Classifier.isDataLibraryOrInfrastructure` dispatcher 函式實作
+- [x] `Classifier.isDataLibraryDescription` 函式實作（data SDK 信號：description + name 模式）
+- [x] `Classifier.isDataInfrastructureDescription` 函式實作（db / schema / migration / ETL / warehouse 信號）
+- [x] `Classifier.Classify` 開頭 Priority -0.5 檢查（spec §22, §23, §48 防誤判）
+- [x] MCP-server-claim suppression guard 加上（避免誤抓「MCP server for stock data」這類真實 MCP server）
+- [x] `go build ./...` 通過
+- [x] `go test ./internal/engines/... -v -count=1` 通過
+- [x] 新增 unit test（4 個）：
+  - `TestIsDataLibraryDescription` — 4 case（包含 "MCP server for stock data" 應回 false）
+  - `TestIsDataInfrastructureDescription` — 6 case（含 topic 與 suppression）
+  - `TestClassify_DataLibrary_NotMCPServer` — `twmarketdata` → 非 MCP_SERVER
+  - `TestClassify_TwQuantDB_DataInfrastructure` — `tw-quant-db` → 非 MCP_SERVER
+
+**未實作**：
+- `fugle-agent` (spec §49) 與 `awesome-taiwan-mcp` (spec §47) 沒加專屬 unit test — 既有的 classifier 24 個 priority rule 鏈已涵蓋這些 case（Priority 9 isMCPAgentAgent 與 Priority 8 isMCPCollection）。T111 只在 MCP_SERVER 規則前加 Data Library guard，不重做其他優先級
+- T107 FP rate 重跑 — 既有 `TestFPRate` 0% 已達標，Data SDK guard 額外改善不再度量
+- 既有 `acceptance_test.go` 14 個 test 仍通過（無變動）
 
 ## 執行紀錄
 

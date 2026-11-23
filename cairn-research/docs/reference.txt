@@ -1,0 +1,253 @@
+有，而且我查到幾個與你想做的方向相當接近的 GitHub 專案。
+
+不過有一個重要發現：**目前已經有不少「AI 多 Agent 股票研究工具」，但真正把「持續研究、主動發現研究問題、投資假設版本管理、證據追蹤、歷史判斷驗證」整合在一起的專案，仍然不多。**
+
+我會優先研究以下幾個，而不是直接從零開發。
+
+## **一、最值得研究的 GitHub 專案**
+
+### **1. [byteseek/Mira](https://github.com/byteseek/Mira?utm_source=chatgpt.com)**
+
+
+
+最符合你的研究理念
+
+&#x20;284 Stars · Apache-2.0
+
+
+
+核心：投資假設管理、證據追蹤、持續更新
+
+這個專案很值得優先研究。
+
+它不是傳統的股票分析程式，而是 Agent 使用的投資研究工作空間，主要概念包括：
+
+- Evidence Log：保存來源與證據。
+- Thesis Tracking：追蹤投資假設。
+- Decision Log：保存投資判斷。
+- Refresh Boundary：判斷研究結論何時過期。
+- Postmortem：回頭檢查過去的判斷。
+
+特別值得注意的是，它要求 AI 的結論必須有來源、時間邊界及更新條件，證據不足時必須降低結論可信度。
+
+[image](https://www.google.com/s2/favicons?domain=https://github.com\&sz=32)
+
+GitHub+2
+
+
+
+**我的評價：** 這個專案值得當成你的 Thesis Ledger、Evidence Ledger 和研究生命週期設計參考。
+
+但它比較接近 Agent Research Protocol，不是已經完整實現的自動化台股研究資料平台。
+
+### **2. [TauricResearch/TradingAgents](https://github.com/tauricresearch/tradingagents?utm_source=chatgpt.com)**
+
+
+
+多 Agent 研究流程首選
+
+&#x20;約 123k Stars · Apache-2.0
+
+
+
+核心：多角色分析、Bull/Bear Debate、決策評估
+
+這個專案的優勢是多 Agent 協作架構相當完整：
+
+- Fundamental Analyst
+- Sentiment Analyst
+- News Analyst
+- Technical Analyst
+- Bull Researcher
+- Bear Researcher
+- Trader
+- Risk Manager
+- Portfolio Manager
+
+而且有幾個值得特別研究的功能：
+
+1. LangGraph 工作流程。
+2. 不同 LLM Provider 的模型路由。
+3. Memory Log 保存歷史決策。
+4. Checkpoint Resume 中斷恢復。
+5. Backtesting 評估歷史決策。
+6. Point-in-Time Data 防止前視偏誤。
+
+它甚至會在後續分析時，讀取過去相同股票的決策及已實現報酬，產生反思。
+
+[image](https://www.google.com/s2/favicons?domain=https://github.com\&sz=32)
+
+GitHub+1
+
+
+
+**我的評價：** 很適合拿來研究 Agent Orchestration、研究角色分工、歷史判斷追蹤。
+
+但它的主要目標偏向交易決策，不完全等同於你要的長期自主研究系統。
+
+### **3. [juanjuandog/FinSight-AI](https://github.com/juanjuandog/FinSight-AI?utm_source=chatgpt.com)**
+
+
+
+值得研究的工程架構
+
+&#x20;約 562 Stars · MIT
+
+
+
+核心：可靠工作流程、RAG、報告版本、品質評估
+
+這個專案的重點不是多 Agent 數量，而是研究工作能否可靠地執行。
+
+值得研究的技術：
+
+- Evidence-grounded RAG
+- Versioned Reports
+- Recoverable Workflows
+- Automated Quality Evaluation
+- PostgreSQL、pgvector、Redis、RabbitMQ
+
+它定位在 A 股研究環境，因此資料來源與台股不同，但工程架構仍有參考價值。
+
+[image](https://www.google.com/s2/favicons?domain=https://github.com\&sz=32)
+
+GitHub+1
+
+
+
+**我的評價：** 可以研究它如何保存研究成果、恢復任務、管理報告版本，以及評估研究品質。
+
+### **4. [Ruixing0328/multi-agent-investment-research-system](https://github.com/Ruixing0328/multi-agent-investment-research-system?utm_source=chatgpt.com)**
+
+
+
+架構概念值得參考
+
+&#x20;MIT
+
+
+
+核心：可重現、可追溯的研究流程
+
+它把研究拆成：
+
+- Discovery
+- Fundamental Analysis
+- Technical Analysis
+- Macro Analysis
+- Synthesis
+
+並且加入：
+
+- Versioned Research Methods
+- Point-in-Time Validation
+- Source Attribution
+- Deterministic Calculations
+- Replayable Snapshots
+
+這些設計與你希望的 Deterministic First、Snapshot、Look-Ahead Prevention 很接近。
+
+不過目前 GitHub 顯示 0 Stars，README 也說完整即時資料整合尚未完成，因此我會把它當成架構參考，而不是直接採用的成熟產品。
+
+[image](https://www.google.com/s2/favicons?domain=https://github.com\&sz=32)
+
+GitHub+1
+
+
+
+### **5. [Schadenfreude/fin-research-agent](https://github.com/Schadenfreude/fin-research-agent?utm_source=chatgpt.com)**
+
+約 10 Stars · MIT
+
+核心：深度研究報告生成
+
+它採用 Google Agent Development Kit，輸入股票代號或研究主題後，透過多 Agent 產生研究報告。
+
+值得參考的是：
+
+- 21 個章節的股票研究報告。
+- 8 個章節的總經研究報告。
+- 先使用 Python 蒐集結構化金融資料，再讓 LLM 進行分析。
+- 研究結果包含引用及事實檢查。
+
+這種「先取資料，再推理」的架構是正確方向。
+
+[image](https://www.google.com/s2/favicons?domain=https://github.com\&sz=32)
+
+GitHub+1
+
+
+
+**我的評價：** 適合研究如何建立深入的個股研究報告，不過它並不是完整的持續性投資假設管理系統。
+
+## **二、其他值得列入觀察的專案**
+
+| 專案                                                                                                                           | 主要特色                              | 適合研究的部分   |
+| ---------------------------------------------------------------------------------------------------------------------------- | --------------------------------- | --------- |
+| [AlphaAnalyst](https://github.com/kbhujbal/AlphaAnalyst-open-source-autonomous-equity-research-agent?utm_source=chatgpt.com) | 六個 LLM Agent、DCF、Devil's Advocate | 估值與反方驗證   |
+| [deep-research-agent](https://github.com/TJNJE/deep-research-agent?utm_source=chatgpt.com)                                   | 11 部分自主研究、Checkpoint              | 深度研究工作流程  |
+| [Investment Research OS](https://github.com/thomasrbuilds/investment-research-operating-system?utm_source=chatgpt.com)       | Thesis Tracker、風險登錄、估值與提醒         | 持續追蹤機制    |
+| [openInvest](https://github.com/longsizhuo/openInvest?utm_source=chatgpt.com)                                                | 隔離式投資委員會、Audit Trail、回測           | 獨立驗證與決策稽核 |
+| [Cents](https://github.com/wolfbane/cents?utm_source=chatgpt.com)                                                            | 投資假設與 Agent 研究循環                  | 假設追蹤及實驗設計 |
+
+## **三、依照你的需求，哪個最值得採用？**
+
+我用你的核心需求做一個主觀技術適配評估：
+
+以下是架構適配度判斷，不是實測效能或研究準確率排名。
+
+| 專案                              | 多 Agent | 持續研究 | 證據管理 | 假設管理 | 可重現性 |
+| ------------------------------- | ------- | ---- | ---- | ---- | ---- |
+| Mira                            | 中       | 高    | 高    | 高    | 高    |
+| TradingAgents                   | 高       | 中    | 中    | 中    | 高    |
+| FinSight AI                     | 中       | 中    | 高    | 中    | 高    |
+| Multi-agent Investment Research | 高       | 中    | 高    | 中    | 高    |
+| FinResearchAgent                | 高       | 低    | 高    | 低    | 中    |
+
+這裡的「持續研究」特別指跨多次執行的研究生命週期，而不是單次執行內反覆搜尋。
+
+## **四、我真正建議的做法：不要 Fork 單一專案**
+
+我會選擇三個專案作為主要研究對象：
+
+**建議的技術組合**
+
+[GitHub - byteseek/Mira: Agent-native investment research workspace for evidence-tracked, refreshable investment theses across equities, earnings, macro, and portfolio review. · GitHub](https://images.openai.com/static-rsc-4/76FK0k05q1QAZkcCFDeEflWDXpTFamlwqU0xD7PZ6Utezt-XWi_mbN7h5hN1UUlnCboWMzHUpJyWjgWzlFwYyNkJf6N_VSt8YXVvefYmzJCl0M1hV51rrUdtdfAWn0cscE7dV06H45S8Y5K0HtFPnxvORF3mj0ilySECOkao0lo?purpose=inline)
+
+**Mira — 研究知識管理**
+
+Thesis Ledger、Evidence Ledger、Decision Log、研究更新條件。
+
+借鑑研究協議與資料結構
+
+[Open-Source Trading Firm with Multi-Agent LLMs | Akshay Pachaar posted on the topic | LinkedIn](https://images.openai.com/static-rsc-4/n0tqtR7mHCrtcI43uTuJj5P9HJqqjUVDJqE5Hog8qn5J8IiR9ztYkaiO7SH0MrlRMGOXopURB5K0jm4E76TFvH36AgiDFPuI2QQPX5AqUQYgIn-blqFeLGVivqYiIPyZQhM8b5-bCkZJE092eyRImeV8V-XN5BmhmO0XJN7l7d8?purpose=inline)
+
+**TradingAgents — Agent 執行引擎**
+
+Multi-Agent、Research Debate、Model Routing、Checkpoint、歷史評估。
+
+借鑑工作流程及角色協作
+
+[GitHub - osho-m/finsight-ai: Multi-agent financial intelligence platform that analyzes fundamentals, market behavior, news sentiment, and company filings to generate explainable BUY / HOLD / SELL signals. · GitHub](https://images.openai.com/static-rsc-4/Eeyt_I4lR851YUv5TFGgnf9n4E87aFtXC71EUFIXrz79SBSrUL7ZuvIvtle7X7dNqJR9O91u6iETFCGf4goZQ6qjbQtaAanM0MPJk27IQHKchHiyMbIT1JqWMpROwz5gYya-DHJ33Sg1NGssYR695ODfNx0g_1-ErtItmRXj7f8?purpose=inline)
+
+**FinSight AI — 可靠性工程**
+
+RAG、報告版本、任務恢復、品質驗證。
+
+借鑑資料及工作流程管理
+
+但要注意，這是借鑑設計，不是把三個專案直接拼裝。它們的資料模型、執行狀態及架構假設未必相容。
+
+應該深入檢查前三個專案的實際程式碼，而不只是 README，重點檢查：
+
+1. Agent 是否真的具備自主產生下一個研究任務的能力？
+2. 跨次執行是否保留完整研究狀態？
+3. 是否有 Evidence ID 與來源時間戳？
+4. 投資假設是否有獨立的版本管理？
+5. 是否會主動尋找反向證據？
+6. 是否有防止 Look-Ahead Bias 的機制？
+7. 是否能將台股資料接入，而不修改核心研究邏輯？
+
+**我目前最看好 Mira 的研究管理思想 + TradingAgents 的執行架構。** 但還不能據此認定它們已經完整實現你想要的自主研究循環。
+
+我建議下一步直接做一份 `AUTONOMOUS_EQUITY_RESEARCH_GITHUB_COMPARISON.md`，對這三個專案進行目錄、原始碼、資料模型、Agent Workflow 和缺失功能的逐項比較，最後判斷應該 Fork、整合，還是自行開發核心引擎。

@@ -3,7 +3,7 @@ github_issue: N/A
 title: Crawler↔Spec 差距分析與補完清單（§64 DoD 阻塞項）
 type: refactor
 priority: high
-status: pending
+status: done
 assignee: pi with opencode
 created: 2026-09-07
 depends_on: []

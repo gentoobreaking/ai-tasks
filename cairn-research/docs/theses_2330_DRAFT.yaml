@@ -1,0 +1,104 @@
+# theses/2330.yaml — 初始 Thesis 候選(草稿,待 David 審閱)
+#
+# 重要說明
+# 1. 這些是「待驗證的假設」,不是事實陳述。陳述與方向由起草者提出,是否合理由你判斷。
+# 2. 所有 value / periods 都是【起點建議,尚未依 2330 歷史資料校準】,請依你的判斷與歷史資料調整。
+#    起草者沒有核對過任何 2330 的實際財務數字,不要把這些閾值當成事實或建議值。
+# 3. 條件使用的指標(如 revenue_monthly_yoy、ocf_to_net_income、capex_to_revenue、fcf_ttm、pe_percentile_5y)
+#    必須先在 T-008 的 Metrics registry 註冊;未註冊者在評估時回傳 UNKNOWN。
+# 4. condition_mode: manual 代表無法量化的定性假設:不自動轉換狀態,
+#    所有狀態變更都需人工 Gate 核准(需在 T-201 實作 manual 模式)。
+# 5. 建議你先刪減到最有把握的 5~8 個;太多假設會增加維運與 Gate 負擔。
+
+symbol: "2330"
+version: 1
+status: DRAFT_FOR_REVIEW
+
+theses:
+
+  - id: t01_demand_growth
+    kind: driver
+    statement: "營收維持成長動能(以月營收年增率衡量)"
+    condition_mode: auto
+    validation_conditions:
+      all_of:
+        - {metric: revenue_monthly_yoy, op: ">", value: "0.10", periods: 3}   # 起點建議:請校準
+    invalidation_conditions:
+      any_of:
+        - {metric: revenue_monthly_yoy, op: "<", value: "0", periods: 2}      # 起點建議:請校準
+    notes: "單月波動大,故要求連續期間"
+
+  - id: t02_gross_margin_resilience
+    kind: driver
+    statement: "毛利率維持在高檔區間"
+    condition_mode: auto
+    validation_conditions:
+      all_of:
+        - {metric: gross_margin, op: ">=", value: "0.50", periods: 2, basis: {single_quarter: true, consolidated: true}}   # 起點建議:請依歷史區間校準
+    invalidation_conditions:
+      any_of:
+        - {metric: gross_margin, op: "<", value: "0.45", periods: 2, basis: {single_quarter: true, consolidated: true}}   # 起點建議:請校準
+    notes: "毛利率改善來源(產品組合 vs 良率)屬研究問題,不在此條件內"
+
+  - id: t03_operating_leverage
+    kind: driver
+    statement: "營業利益率維持高於資本成本所需水準"
+    condition_mode: auto
+    validation_conditions:
+      all_of:
+        - {metric: operating_margin, op: ">=", value: "0.35", periods: 2, basis: {single_quarter: true, consolidated: true}}   # 起點建議:請校準
+    invalidation_conditions:
+      any_of:
+        - {metric: operating_margin, op: "<", value: "0.28", periods: 2, basis: {single_quarter: true, consolidated: true}}   # 起點建議:請校準
+
+  - id: t04_earnings_quality
+    kind: risk
+    statement: "獲利品質良好:營業現金流與淨利大致匹配"
+    condition_mode: auto
+    validation_conditions:
+      all_of:
+        - {metric: ocf_to_net_income, op: ">=", value: "0.9", periods: 2}      # 起點建議:請校準
+    invalidation_conditions:
+      any_of:
+        - {metric: ocf_to_net_income, op: "<", value: "0.7", periods: 2}       # 與規則 R04 的預設閾值一致
+    notes: "與 R04 異常規則互補:R04 產生調查線索,本假設追蹤結論狀態"
+
+  - id: t05_capex_pressure
+    kind: risk
+    statement: "高資本支出尚未侵蝕自由現金流"
+    condition_mode: auto
+    validation_conditions:
+      all_of:
+        - {metric: fcf_ttm, op: ">", value: "0", periods: 2}                   # 以近四季合計自由現金流為正作起點
+    invalidation_conditions:
+      any_of:
+        - {metric: fcf_ttm, op: "<=", value: "0", periods: 2}
+    notes: "資本支出占比是否偏離歷史,由 R06 另行偵測"
+
+  - id: t06_valuation_not_stretched
+    kind: valuation
+    statement: "目前本益比未處於自身 5 年歷史的極端高位"
+    condition_mode: auto
+    validation_conditions:
+      all_of:
+        - {metric: pe_percentile_5y, op: "<=", value: "80", periods: 1}        # 起點建議:請校準
+    invalidation_conditions:
+      any_of:
+        - {metric: pe_percentile_5y, op: ">=", value: "95", periods: 1}
+    notes: "百分位由 T-206 的估值模組計算;資料不足時為 UNKNOWN"
+
+  - id: t07_tech_leadership
+    kind: competition
+    statement: "先進製程的技術與產能領先地位維持"
+    condition_mode: manual
+    validation_conditions: null
+    invalidation_conditions: null
+    notes: "無法以單一量化指標判定。建議由人工依法說會說明、競爭者進度等證據決定;所有狀態變更需 Gate"
+
+  - id: t08_policy_geopolitical_risk
+    kind: risk
+    statement: "政策與地緣政治風險未實質影響營運"
+    condition_mode: manual
+    validation_conditions: null
+    invalidation_conditions: null
+    notes: "事件性風險,由重大訊息(R09)與新聞線索觸發調查;狀態變更需 Gate"
