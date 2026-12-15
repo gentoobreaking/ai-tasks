@@ -48,6 +48,7 @@
 | thesis_claim_link 無生產流程寫入（Thesis 版本建立時同步寫入支持/反對 Claim 連結） |
 | 全量回填歷史 thesis_claim_link（為既有 thesis_version 補寫支持/反對 Claim 連結） |
 | 00406A 主動式 ETF 專屬資料來源清單與採集欄位 |
+| 00406A 四個關鍵研究問題與反對證據視角（Q001-Q004，支持/反對證據關聯） |
 | cairn watchlist 指令與可用性檢查骨架(資料表已併入 T001) |
 | 資料來源調查與可用性矩陣 |
 | 交易日曆 provider 與測試(補班、颱風假、提早收盤) |
@@ -134,7 +135,7 @@
 | [T407-llm-config-migrate-to-env](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T407-llm-config-migrate-to-env.md) | 將 llm.yaml 角色配置完整遷移到 .env | 📋 pending |
 | [T408-00406a-etf-research-sources](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T408-00406a-etf-research-sources.md) | 擴充 00406A 主動式 ETF 研究來源資料（NAV、持股、權重、衍生品曝露） | 📋 pending |
 | [T409-00406a-etf-data-sources](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T409-00406a-etf-data-sources.md) | 建立 00406A 主動式 ETF 專屬資料來源清單與採集欄位 | ✅ done |
-| [T410-00406a-research-questions](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T410-00406a-research-questions.md) | 補齊 00406A 四個關鍵研究問題與反對證據視角 | 📋 pending |
+| [T410-00406a-research-questions](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T410-00406a-research-questions.md) | 補齊 00406A 四個關鍵研究問題與反對證據視角 | ✅ done |
 | [T411-hypothesis-card-version-history](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T411-hypothesis-card-version-history.md) | 落地假設卡（Hypothesis Card）與版本歷史機制（Scope v0.2） | 📋 pending |
 | [T501-s-001-watchlist-cli](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T501-s-001-watchlist-cli.md) | cairn watchlist 指令與可用性檢查骨架(資料表已併入 T001) | ✅ done |
 | [T502-s-002-data-sources](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T502-s-002-data-sources.md) | 資料來源調查與可用性矩陣 | ✅ done |
@@ -151,6 +152,6 @@
 | [T513-s-012-telegram-briefing-push](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T513-s-012-telegram-briefing-push.md) | Telegram 簡報推播(Python Notifier;一般通知;不需核准) | ✅ done |
 | [T514-s-013-quant-layer](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T514-s-013-quant-layer.md) | 量化層(報酬、波動、相關、Beta、回撤、因子暴露、事件研究、規則回測) | ✅ done |
 
-**✅ done: 58 | 🔧 in-progress: 0 | ⏭️ skip: 0 | 📋 pending: 4**
+**✅ done: 59 | 🔧 in-progress: 0 | ⏭️ skip: 0 | 📋 pending: 3**
 
-> 自動生成於 2026-12-15 15:54
+> 自動生成於 2026-12-15 16:00
