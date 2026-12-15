@@ -80,3 +80,4 @@ blocked_on: []
 - 各投信 NAV 揭露格式不同，需逐家建 provider；00406A 由中國信託投信發行，優先調查該投信
 - 若中國信託投信 NAV/持股未每日公開或 robots 禁止自動化，則標記 manual_only，改走手動匯入流程
 - 與 T-406（backfill）無衝突，可並行
+- **待開發**：`engine/gateway/providers/etf_holdings.py` 仍使用 httpx 靜態抓取 HTML，需整合 Playwright 瀏覽器自動化以抓取中信投信官網持股表格（內部代碼 00682450），建議每日盤後（約 18:00 後）單次頁面載入
