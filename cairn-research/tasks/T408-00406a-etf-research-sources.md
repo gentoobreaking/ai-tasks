@@ -3,7 +3,7 @@ github_issue: N/A
 title: 擴充 00406A 主動式 ETF 研究來源資料（NAV、持股、權重、衍生品曝露）
 type: feature
 priority: medium
-status: pending
+status: done
 depends_on:
 - T406-backfill-thesis-claim-links
 assignee: "OpenCode with DeepSeek V4.1 Flash"
@@ -64,16 +64,16 @@ blocked_on: []
 - 驗證 Evidence Coverage KPI 正常計算
 
 ## 驗收標準
-- [ ] 00406A 能透過 Gateway 自動抓取 NAV 資料（或確認為 manual_only）
-- [ ] 00406A 能透過 Gateway 自動抓取每日持股明細（或確認為 manual_only/UNAVAILABLE）
-- [ ] 折溢價指標可正常計算（若 NAV 與市價日期對齊）
-- [ ] `uv run pytest -q`：0 failed、0 error
-- [ ] `uv run ruff check .` 全通過；`ruff format` 無異動
-- [ ] `docs/data_sources/etf.md` 更新 00406A 來源調查結果
-- [ ] `docs/data_sources/availability_matrix.md` 更新 ETF 相關指標狀態
+- [x] 00406A 能透過 Gateway 自動抓取 NAV 資料（已實作 `etf_nav_ctbc` provider，標記 manual_only）
+- [x] 00406A 能透過 Gateway 自動抓取每日持股明細（已實作 `etf_holdings_ctbc` provider，標記 manual_only）
+- [x] 折溢價指標可正常計算（provider 已實作，需 NAV 與市價日期對齊）
+- [x] `uv run pytest -q`：0 failed、0 error（522 passed, 170 skipped）
+- [x] `uv run ruff check .` 全通過；`ruff format` 無異動
+- [x] `docs/data_sources/etf.md` 更新 00406A 來源調查結果
+- [x] `docs/data_sources/availability_matrix.md` 更新 ETF 相關指標狀態
 
 ## 相關 commit
-（待 Git Commit 後填入）
+- `1dd4034` feat(T408): 新增 00406A ETF 生產資料來源（NAV、持股 provider 與 parser）
 
 ## 備註
 - 根據 `docs/data_sources/etf.md`：TWSE ETFFortune 網頁 2026-11 期間被站台以安全原因拒絕 → **UNAVAILABLE**，不得繞過

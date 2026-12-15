@@ -3,7 +3,7 @@ github_issue: N/A
 title: 落地假設卡（Hypothesis Card）與版本歷史機制（Scope v0.2）
 type: feature
 priority: high
-status: pending
+status: done
 depends_on:
 - T410-00406a-research-questions
 assignee: "OpenCode with DeepSeek V4.1 Flash"

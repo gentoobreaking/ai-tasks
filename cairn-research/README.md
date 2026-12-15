@@ -80,10 +80,6 @@
 
 | Task | 名稱 | 說明 |
 |------|------|------|
-| [T407-llm-config-migrate-to-env](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T407-llm-config-migrate-to-env.md) | 將 llm.yaml 角色配置完整遷移到 .env | |
-| [T408-00406a-etf-research-sources](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T408-00406a-etf-research-sources.md) | 擴充 00406A 主動式 ETF 研究來源資料（NAV、持股、權重、衍生品曝露） | |
-| [T410-00406a-research-questions](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T410-00406a-research-questions.md) | 補齊 00406A 四個關鍵研究問題與反對證據視角 | |
-| [T411-hypothesis-card-version-history](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T411-hypothesis-card-version-history.md) | 落地假設卡（Hypothesis Card）與版本歷史機制（Scope v0.2） | |
 
 ## Task 列表
 
@@ -132,8 +128,8 @@
 | [T404-test-suite-red-remediation](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T404-test-suite-red-remediation.md) | 修復全套測試紅燈：instrument 註冊、Thesis 反證重評、golden 資料依賴 | ✅ done |
 | [T405-thesis-claim-link-production-flow](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T405-thesis-claim-link-production-flow.md) | 修復 thesis_claim_link 無生產流程寫入（Thesis 版本建立時同步寫入支持/反對 Claim 連結） | ✅ done |
 | [T406-backfill-thesis-claim-links](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T406-backfill-thesis-claim-links.md) | 全量回填歷史 thesis_claim_link（為既有 thesis_version 補寫支持/反對 Claim 連結） | ✅ done |
-| [T407-llm-config-migrate-to-env](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T407-llm-config-migrate-to-env.md) | 將 llm.yaml 角色配置完整遷移到 .env | 📋 pending |
-| [T408-00406a-etf-research-sources](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T408-00406a-etf-research-sources.md) | 擴充 00406A 主動式 ETF 研究來源資料（NAV、持股、權重、衍生品曝露） | 📋 pending |
+| [T407-llm-config-migrate-to-env](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T407-llm-config-migrate-to-env.md) | 將 llm.yaml 角色配置完整遷移到 .env | ✅ done |
+| [T408-00406a-etf-research-sources](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T408-00406a-etf-research-sources.md) | 擴充 00406A 主動式 ETF 研究來源資料（NAV、持股、權重、衍生品曝露） | ✅ done |
 | [T409-00406a-etf-data-sources](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T409-00406a-etf-data-sources.md) | 建立 00406A 主動式 ETF 專屬資料來源清單與採集欄位 | ✅ done |
 | [T410-00406a-research-questions](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T410-00406a-research-questions.md) | 補齊 00406A 四個關鍵研究問題與反對證據視角 | ✅ done |
 | [T411-hypothesis-card-version-history](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T411-hypothesis-card-version-history.md) | 落地假設卡（Hypothesis Card）與版本歷史機制（Scope v0.2） | 📋 pending |
@@ -152,6 +148,6 @@
 | [T513-s-012-telegram-briefing-push](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T513-s-012-telegram-briefing-push.md) | Telegram 簡報推播(Python Notifier;一般通知;不需核准) | ✅ done |
 | [T514-s-013-quant-layer](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T514-s-013-quant-layer.md) | 量化層(報酬、波動、相關、Beta、回撤、因子暴露、事件研究、規則回測) | ✅ done |
 
-**✅ done: 59 | 🔧 in-progress: 0 | ⏭️ skip: 0 | 📋 pending: 3**
+**✅ done: 61 | 🔧 in-progress: 0 | ⏭️ skip: 0 | 📋 pending: 0**
 
-> 自動生成於 2026-12-15 16:00
+> 自動生成於 2026-12-15

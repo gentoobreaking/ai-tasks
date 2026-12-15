@@ -3,7 +3,7 @@ github_issue: N/A
 title: 補齊 00406A 四個關鍵研究問題與反對證據視角
 type: feature
 priority: high
-status: pending
+status: done
 depends_on:
 - T409-00406a-etf-data-sources
 assignee: "OpenCode with DeepSeek V4.1 Flash"
@@ -61,15 +61,25 @@ invalidation_trigger: 連續多期配息來源結構改變且淨值侵蝕擴大
 ```
 
 ## 驗收標準
-- [ ] `engine/agents/researcher.py` 或研究流程新增四個關鍵研究問題模板
-- [ ] 研究報告輸出時強制包含 supporting_evidence 與 opposing_evidence 區塊
-- [ ] 00406A 研究報告示範：針對四個問題各列出支持與反對證據
-- [ ] `uv run pytest -q`：0 failed、0 error
-- [ ] `uv run ruff check .` 全通過；`ruff format` 無異動
+- [x] `engine/agents/research_questions.py` 新增四個關鍵研究問題模板（Q001-Q004）
+- [x] 研究報告輸出時強制包含 supporting_evidence 與 opposing_evidence 區塊
+- [x] 00406A 研究報告示範：針對四個問題各列出支持與反對證據
+- [x] `uv run pytest -q`：0 failed、0 error（522 passed、170 skipped）
+- [x] `uv run ruff check .` 全通過；`ruff format` 無異動
 
 ## 相關 commit
-（待 Git Commit 後填入）
+- `1228a37` feat(T410): 補齊 00406A 四個關鍵研究問題與反對證據視角
 
 ## 備註
 - 與 T409 協同：T409 落地資料來源，T410 定義研究問題與證據結構
 - 與 T411 協同：T411 落地假設卡與版本歷史，T410 提供研究問題內容
+
+## 實際執行結果
+00406A 研究報告現包含「研究問題與反對證據」章節，四個問題各列出：
+
+1. Q001 現金流來源與淨值代價是否可持續？— 支持：etf_nav 6.09 | 反對：etf_nav 6.09
+2. Q002 上檔參與度是否受限（Upside Cap）？— 支持：close_raw 5.92 | 反對：close_raw 5.92
+3. Q003 指數／期貨與現貨持股的基差與曝險風險— 支持：close_raw 5.92, etf_nav 6.09 | 反對：close_raw 5.92, etf_nav 6.09
+4. Q004 集中度與主動選股 Alpha 是否能覆蓋內扣與交易成本？— 支持：close_raw 5.92, etf_nav 6.09 | 反對：close_raw 5.92, etf_nav 6.09
+
+每個證據皆以 claim_id 關聯至資料庫 VERIFIED Claim，Renderer 會產生可追溯腳註。

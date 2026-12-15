@@ -13,8 +13,8 @@
 | 加權指數報酬 (`index_return_1d`) | 衍生自 `index_close` | T0 | 日 | 收盤後 | 上市初期 | 官方開放資料 | 衍生計算 | 可自動化 |
 | 大盤三大法人合計 (`inst_net_buy_market`) | TWSE OpenAPI `t187ap03_L_ci` | T0 | 日 | 隔日 | 當期 | 官方開放資料 | OpenAPI | 可自動化 |
 | ETF 市價 (`etf_close`) | TWSE OpenAPI | T0 | 日 | 收盤後 | 上市初期 | 官方開放資料 | `STOCK_DAY` | 可自動化 |
-| ETF 淨值 (`etf_nav`) | 投信官網 / TWSE | T1 | 日 | 依投信公布 | [待調查] | 投信揭露 | 各投信 provider | [待調查] |
-| ETF 折溢價 (`etf_premium_discount`) | 衍生自 `etf_close` / `etf_nav` | T1 | 日 | 依 NAV | [待調查] | 投信揭露 | 衍生計算 | [待調查] |
+| ETF 淨值 (`etf_nav`) | 投信官網 / TWSE | T1 | 日 | 依投信公布 | [待調查] | 投信揭露 | 各投信 provider (`etf_nav_ctbc`，manual_only) | 已實作 provider，待授權自動化 |
+| ETF 折溢價 (`etf_premium_discount`) | 衍生自 `etf_close` / `etf_nav` | T1 | 日 | 依 NAV | [待調查] | 投信揭露 | 衍生計算 | 已實作 provider，需 NAV 與市價日期對齊 |
 | ETF 追蹤誤差 (`etf_tracking_gap`) | 衍生自報酬序列 | T1 | 日 | 依 NAV | [待調查] | 投信揭露 | 衍生計算 | [待調查] |
 | ETF 受益權單位數 (`etf_units_outstanding`) | 投信官網 / TWSE | T1 | [待調查] | [待調查] | [待調查] | 投信揭露 | 各投信 provider | [待調查] |
 | ETF 規模 (`etf_aum`) | 單位數 × 淨值 | T1 | [待調查] | [待調查] | [待調查] | 投信揭露 | 衍生計算 | [待調查] |
@@ -27,11 +27,11 @@
 | ETF 每日持股明細 (E06) | 投信官網 | T1 | [待調查:是否每日] | [待調查] | [待調查] | 投信揭露 | 各投信 provider | [待調查] |
 | ETF 前十大權重 (E07) | 投信官網 | T1 | [待調查] | [待調查] | [待調查] | 投信揭露 | 各投信 provider | [待調查] |
 | ETF 衍生品曝險 (E08) | 投信官網 | T1 | [待調查:是否公開] | [待調查] | [待調查] | 投信揭露 | 各投信 provider | [待調查] |
-| 00406A 每日持股明細 (E06) | 中國信託投信官網 | T1 | [待調查] | [待調查] | [待調查] | 投信揭露 | 各投信 provider | [待調查] |
-| 00406A 期貨部位曝險 | 中國信託投信官網 | T1 | [待調查] | [待調查] | [待調查] | 投信揭露 | 各投信 provider | [待調查] |
-| 00406A 賣出買權部位 | 中國信託投信官網 | T1 | [待調查] | [待調查] | [待調查] | 投信揭露 | 各投信 provider | [待調查] |
+| 00406A 每日持股明細 (E06) | 中國信託投信官網 | T1 | 每日 | [待調查] | [待調查] | 投信揭露 | 各投信 provider (`etf_holdings_ctbc`，manual_only) | 已實作 provider，待授權自動化 |
+| 00406A 期貨部位曝險 | 中國信託投信官網 | T1 | 每日 | [待調查] | [待調查] | 投信揭露 | 各投信 provider (`etf_holdings_ctbc`，manual_only) | 已實作 provider，待授權自動化 |
+| 00406A 賣出買權部位 | 中國信託投信官網 | T1 | 每日 | [待調查] | [待調查] | 投信揭露 | 各投信 provider (`etf_holdings_ctbc`，manual_only) | 已實作 provider，待授權自動化 |
 | 00406A 配息組成明細 | 投信配息公告 | T1 | 每次配息 | 配息後 | [待調查] | 投信揭露 | 手動匯入 | [待調查] |
-| 00406A 淨值 (NAV) | 中國信託投信 / TWSE | T1 | 每日 | [待調查] | [待調查] | 投信揭露 | 各投信 provider | [待調查] |
+| 00406A 淨值 (NAV) | 中國信託投信 / TWSE | T1 | 每日 | [待調查] | [待調查] | 投信揭露 | 各投信 provider (`etf_nav_ctbc`，manual_only) | 已實作 provider，待授權自動化 |
 | 00406A 受益權單位數 | 中國信託投信 / TWSE | T1 | 定期 | [待調查] | [待調查] | 投信揭露 | 各投信 provider | [待調查] |
 | 00406A 費用結構 | 公開說明書 | T3 | 基金存續期間 | 不頻繁 | [待調查] | 投信揭露 | 靜態文件 | 否 |
 
