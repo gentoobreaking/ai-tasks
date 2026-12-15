@@ -53,6 +53,13 @@
 | 補齊 00406A 四個關鍵研究問題與反對證據視角 |
 | 落地假設卡（Hypothesis Card）與版本歷史機制（Scope v0.2） |
 | 00406A ETF 持股 Provider 接入 Playwright 自動化抓取 |
+| MOPS 資料來源接入 Playwright 自動化抓取 |
+| 手動匯入來源接入 Playwright 自動化抓取 |
+| 專案程式碼結構重構（engine/run.py 與 engine/store/repository.py 拆分） |
+| 抽象層與介面定義（Repository 抽象類別與介面） |
+| CONTRIBUTING.md 與 CHANGELOG.md 文件 |
+| 測試覆蓋率提升與測試品質改善 |
+| 程式碼格式化與 lint 問題修復（ruff format 全專案） |
 | cairn watchlist 指令與可用性檢查骨架(資料表已併入 T001) |
 | 資料來源調查與可用性矩陣 |
 | 交易日曆 provider 與測試(補班、颱風假、提早收盤) |
@@ -84,8 +91,7 @@
 
 | Task | 名稱 | 說明 |
 |------|------|------|
-| [T413-mops-playwright-scraper](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T413-mops-playwright-scraper.md) | MOPS 資料來源接入 Playwright 自動化抓取 | ✅ done |
-| [T414-manual-import-playwright-scraper](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T414-manual-import-playwright-scraper.md) | 手動匯入來源接入 Playwright 自動化抓取 | ✅ done |
+| | | |
 
 ## Task 列表
 
@@ -143,10 +149,10 @@
 | [T413-mops-playwright-scraper](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T413-mops-playwright-scraper.md) | MOPS 資料來源接入 Playwright 自動化抓取 | ✅ done |
 | [T414-manual-import-playwright-scraper](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T414-manual-import-playwright-scraper.md) | 手動匯入來源接入 Playwright 自動化抓取 | ✅ done |
 | [T415-project-structure-refactor](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T415-project-structure-refactor.md) | 專案程式碼結構重構（engine/run.py 與 engine/store/repository.py 拆分） | ✅ done |
-| [T416-abstraction-layer-interface](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T416-abstraction-layer-interface.md) | 建立抽象層與接口定義（Repository 抽象類別與介面） | ✅ done |
+| [T416-abstraction-layer-interface](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T416-abstraction-layer-interface.md) | 建立抽象層與介面定義（Repository 抽象類別與介面） | ✅ done |
 | [T417-documentation-improvement](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T417-documentation-improvement.md) | 建立 CONTRIBUTING.md 與 CHANGELOG.md 文件 | ✅ done |
 | [T418-test-coverage-improvement](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T418-test-coverage-improvement.md) | 測試覆蓋率提升與測試品質改善 | ✅ done |
-| [T419-code-formatting](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T419-code-formatting.md) | 程式碼格式化與 lint 問題修復（ruff check 全專案） | ✅ done |
+| [T419-code-formatting](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T419-code-formatting.md) | 程式碼格式化與 lint 問題修復（ruff format 全專案） | ✅ done |
 | [T501-s-001-watchlist-cli](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T501-s-001-watchlist-cli.md) | cairn watchlist 指令與可用性檢查骨架(資料表已併入 T001) | ✅ done |
 | [T502-s-002-data-sources](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T502-s-002-data-sources.md) | 資料來源調查與可用性矩陣 | ✅ done |
 | [T503-s-003-trading-calendar](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T503-s-003-trading-calendar.md) | 交易日曆 provider 與測試(補班、颱風假、提早收盤) | ✅ done |
@@ -164,4 +170,4 @@
 
 **✅ done: 70 | 🔧 in-progress: 0 | ⏭️ skip: 0 | 📋 pending: 0**
 
-> 自動生成於 2026-12-15 17:07
+> 自動生成於 2026-12-15 20:27

@@ -1,6 +1,6 @@
 # 📅 Daily Dashboard - 2026-12-15
 
-> 最後更新: 2026-12-15 17:07 · 自動生成
+> 最後更新: 2026-12-15 20:27 · 自動生成
 
 ---
 
@@ -8,11 +8,11 @@
 
 | 指標 | 數量 |
 |------|------|
-| 新增任務 | 11 |
-| 完成任務 | 10 |
+| 新增任務 | 16 |
+| 完成任務 | 17 |
 | 進行中 | 0 |
-| 待處理 | 2 |
-| 完成率 | 83% |
+| 待處理 | 0 |
+| 完成率 | 100% |
 
 ---
 
@@ -20,10 +20,10 @@
 
 | 指標 | 數值 |
 |------|------|
-| 今日完成速率 | 12 任務 |
-| 近 7 日速率 | 12 任務 |
-| 平均循環天數 | 1.9 天 |
-| 今日完成任務循環時間樣本 | 12 筆 |
+| 今日完成速率 | 17 任務 |
+| 近 7 日速率 | 17 任務 |
+| 平均循環天數 | 1.4 天 |
+| 今日完成任務循環時間樣本 | 17 筆 |
 
 ---
 
@@ -42,6 +42,11 @@
 | cairn-research | [T412-00406a-etf-holdings-playwright](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T412-00406a-etf-holdings-playwright.md) | 00406A ETF 持股 Provider 接入 Playwright 自動化抓取 |
 | cairn-research | [T413-mops-playwright-scraper](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T413-mops-playwright-scraper.md) | MOPS 資料來源接入 Playwright 自動化抓取 |
 | cairn-research | [T414-manual-import-playwright-scraper](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T414-manual-import-playwright-scraper.md) | 手動匯入來源接入 Playwright 自動化抓取 |
+| cairn-research | [T415-project-structure-refactor](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T415-project-structure-refactor.md) | 專案程式碼結構重構（engine/run.py 與 engine/store/repository.py 拆分） |
+| cairn-research | [T416-abstraction-layer-interface](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T416-abstraction-layer-interface.md) | 建立抽象層與介面定義（Repository 抽象類別與介面） |
+| cairn-research | [T417-documentation-improvement](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T417-documentation-improvement.md) | 建立 CONTRIBUTING.md 與 CHANGELOG.md 文件 |
+| cairn-research | [T418-test-coverage-improvement](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T418-test-coverage-improvement.md) | 測試覆蓋率提升與測試品質改善 |
+| cairn-research | [T419-code-formatting](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T419-code-formatting.md) | 程式碼格式化與 lint 問題修復（ruff format 全專案） |
 
 ---
 
@@ -59,6 +64,13 @@
 | cairn-research | [T410-00406a-research-questions](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T410-00406a-research-questions.md) | 補齊 00406A 四個關鍵研究問題與反對證據視角 |
 | cairn-research | [T411-hypothesis-card-version-history](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T411-hypothesis-card-version-history.md) | 落地假設卡（Hypothesis Card）與版本歷史機制（Scope v0.2） |
 | cairn-research | [T412-00406a-etf-holdings-playwright](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T412-00406a-etf-holdings-playwright.md) | 00406A ETF 持股 Provider 接入 Playwright 自動化抓取 |
+| cairn-research | [T413-mops-playwright-scraper](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T413-mops-playwright-scraper.md) | MOPS 資料來源接入 Playwright 自動化抓取 |
+| cairn-research | [T414-manual-import-playwright-scraper](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T414-manual-import-playwright-scraper.md) | 手動匯入來源接入 Playwright 自動化抓取 |
+| cairn-research | [T415-project-structure-refactor](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T415-project-structure-refactor.md) | 專案程式碼結構重構（engine/run.py 與 engine/store/repository.py 拆分） |
+| cairn-research | [T416-abstraction-layer-interface](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T416-abstraction-layer-interface.md) | 建立抽象層與介面定義（Repository 抽象類別與介面） |
+| cairn-research | [T417-documentation-improvement](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T417-documentation-improvement.md) | 建立 CONTRIBUTING.md 與 CHANGELOG.md 文件 |
+| cairn-research | [T418-test-coverage-improvement](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T418-test-coverage-improvement.md) | 測試覆蓋率提升與測試品質改善 |
+| cairn-research | [T419-code-formatting](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T419-code-formatting.md) | 程式碼格式化與 lint 問題修復（ruff format 全專案） |
 
 ---
 
@@ -76,10 +88,7 @@ _無_
 
 ## 📋 所有待處理任務
 
-| 專案 | 任務 | 標題 | 優先 |
-| -- | -- | -- | -- |
-| cairn-research | [T413-mops-playwright-scraper](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T413-mops-playwright-scraper.md) | MOPS 資料來源接入 Playwright 自動化抓取 | medium |
-| cairn-research | [T414-manual-import-playwright-scraper](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T414-manual-import-playwright-scraper.md) | 手動匯入來源接入 Playwright 自動化抓取 | medium |
+_無_
 
 ---
 

@@ -1,6 +1,6 @@
 # 📁 Projects Dashboard
 
-> 最後更新: 2026-12-15 17:07 · 自動生成
+> 最後更新: 2026-12-15 20:27 · 自動生成
 
 ---
 
@@ -9,19 +9,12 @@
 | 指標 | 數量 |
 |------|------|
 | 專案數 | 64 |
-| 任務總數 | 1766 |
-| ✅ 已完成 | 1701 |
-| ⬜ 待處理 | 2 |
+| 任務總數 | 1771 |
+| ✅ 已完成 | 1708 |
+| ⬜ 待處理 | 0 |
 | 🔄 進行中 | 0 |
 | ⏭️ 跳過 | 63 |
-| 總完成率 | 99% |
-
-## ⬜ 待處理
-
-| 專案 | 任務 | 標題 | 狀態 |
-|------|------|------|------|
-| cairn-research | [T413-mops-playwright-scraper](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T413-mops-playwright-scraper.md) | MOPS 資料來源接入 Playwright 自動化抓取 | ⬜ |
-| cairn-research | [T414-manual-import-playwright-scraper](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T414-manual-import-playwright-scraper.md) | 手動匯入來源接入 Playwright 自動化抓取 | ⬜ |
+| 總完成率 | 100% |
 
 ---
 
@@ -29,8 +22,8 @@
 
 | 指標 | 數值 |
 |------|------|
-| 過去 7 天完成 | 10 |
-| 過去 30 天完成 | 63 |
+| 過去 7 天完成 | 17 |
+| 過去 30 天完成 | 70 |
 | 平均週期時間 | 2.5 天 |
 | 週期時間中位數 | 0.0 天 |
 
@@ -39,11 +32,11 @@
 xychart-beta
     title "過去 14 天任務完成趨勢"
     x-axis ["12-02", "12-03", "12-04", "12-05", "12-06", "12-07", "12-08", "12-09", "12-10", "12-11", "12-12", "12-13", "12-14", "12-15"]
-    y-axis "完成數" 0 --> 10
-    line [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10]
+    y-axis "完成數" 0 --> 17
+    line [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 17]
 ```
 
-📊 總計: 10 | 日均: 0.7 | 本週: 10 | 📈 成長中
+📊 總計: 17 | 日均: 1.2 | 本週: 17 | 📈 成長中
 
 ## 📋 專案列表
 
@@ -54,7 +47,7 @@ xychart-beta
 | ✅ | [automation-tools](https://github.com/gentoobreaking/ai-tasks/tree/main/automation-tools) | 1 | 1 | 0 | 0 | 0 | ████████████████████ 100% | 2026-05-16 |
 | ✅ | [awesome-taiwan-ai-ecosystem](https://github.com/gentoobreaking/ai-tasks/tree/main/awesome-taiwan-ai-ecosystem) | 111 | 111 | 0 | 0 | 0 | ████████████████████ 100% | 2026-09-07 |
 | ✅ | [backup-system](https://github.com/gentoobreaking/ai-tasks/tree/main/backup-system) | 5 | 5 | 0 | 0 | 0 | ████████████████████ 100% | 2026-04-15 |
-| ⬜ | [cairn-research](https://github.com/gentoobreaking/ai-tasks/tree/main/cairn-research) | 65 | 63 | 2 | 0 | 0 | ███████████████████░ 96% | 2026-12-15 |
+| ✅ | [cairn-research](https://github.com/gentoobreaking/ai-tasks/tree/main/cairn-research) | 70 | 70 | 0 | 0 | 0 | ████████████████████ 100% | 2026-12-15 |
 | ✅ | [claw-sessions-issue](https://github.com/gentoobreaking/ai-tasks/tree/main/claw-sessions-issue) | 1 | 1 | 0 | 0 | 0 | ████████████████████ 100% | 2026-04-16 |
 | ✅ | [clawhub-oauth-investigation](https://github.com/gentoobreaking/ai-tasks/tree/main/clawhub-oauth-investigation) | 2 | 2 | 0 | 0 | 0 | ████████████████████ 100% | 2026-04-22 |
 | ✅ | [cmd-log-parser](https://github.com/gentoobreaking/ai-tasks/tree/main/cmd-log-parser) | 3 | 3 | 0 | 0 | 0 | ████████████████████ 100% | 2026-04-16 |
