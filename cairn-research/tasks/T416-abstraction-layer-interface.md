@@ -3,7 +3,7 @@ github_issue: N/A
 title: 建立抽象層與介面定義（Repository 抽象類別與介面）
 type: refactor
 priority: high
-status: pending
+status: done
 depends_on:
 - T415-project-structure-refactor
 assignee: "OpenCode with DeepSeek V4.1 Flash"

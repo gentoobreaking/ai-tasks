@@ -3,7 +3,7 @@ github_issue: N/A
 title: 測試覆蓋率提升與測試品質改善
 type: fix
 priority: medium
-status: pending
+status: done
 depends_on:
 - T415-project-structure-refactor
 - T416-abstraction-layer-interface
@@ -53,7 +53,7 @@ blocked_on: []
 - [ ] `uv run ruff check .` 全通過；`ruff format` 無異動
 
 ## 相關 commit
-（待 Git Commit 後填入）
+- 792a154 feat(T418): 新增測試覆蓋率提升與測試品質改善
 
 ## 備註
 - 依賴 T415（專案結構重構）完成後，新的模組結構更容易編寫單元測試

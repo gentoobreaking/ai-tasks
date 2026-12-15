@@ -3,7 +3,7 @@ github_issue: N/A
 title: 專案程式碼結構重構（engine/run.py 與 engine/store/repository.py 拆分）
 type: refactor
 priority: high
-status: pending
+status: done
 depends_on:
 - T412-00406a-etf-holdings-playwright
 assignee: "OpenCode with DeepSeek V4.1 Flash"

@@ -3,7 +3,7 @@ github_issue: N/A
 title: MOPS 資料來源接入 Playwright 自動化抓取
 type: fix
 priority: medium
-status: pending
+status: done
 depends_on:
 - T408-00406a-etf-research-sources
 assignee: "OpenCode with DeepSeek V4.1 Flash"

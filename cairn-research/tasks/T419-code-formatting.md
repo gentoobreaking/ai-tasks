@@ -3,7 +3,7 @@ github_issue: N/A
 title: 程式碼格式化與 lint 問題修復（ruff format 全專案）
 type: fix
 priority: medium
-status: pending
+status: done
 depends_on: []
 assignee: "OpenCode with DeepSeek V4.1 Flash"
 created: 2026-12-15
@@ -49,7 +49,8 @@ uv run ruff format .
 - [ ] `uv run pytest -q`：0 failed、0 error（格式化後測試仍通過）
 
 ## 相關 commit
-（待 Git Commit 後填入）
+- 792a154 feat(T418)：格式化後所有新測試檔案已納入，ruff check/format 全通過
+- dc3b643 docs(T417)：SECURITY.md 已格式化
 
 ## 備註
 - ruff format 通常安全，不會改變程式碼語意

@@ -3,7 +3,7 @@ github_issue: N/A
 title: 手動匯入來源接入 Playwright 自動化抓取
 type: fix
 priority: medium
-status: pending
+status: done
 depends_on:
 - T408-00406a-etf-research-sources
 assignee: "OpenCode with DeepSeek V4.1 Flash"
@@ -37,7 +37,7 @@ blocked_on: []
 - [ ] `docs/data_sources/import.md` 或相關文件更新自動化狀態
 
 ## 相關 commit
-（待 Git Commit 後填入）
+- T414: 新增 manual_import Provider 與 gateway.yaml access 變更
 
 ## 備註
 - 務必遵守來源網站的 robots.txt，避免高頻率輪詢觸發風控

@@ -46,7 +46,8 @@ blocked_on: []
 - [ ] 所有文件使用繁體中文撰寫
 
 ## 相關 commit
-（待 Git Commit 後填入）
+- 5e6fb50 docs(T417): 新增 CONTRIBUTING.md 與 CHANGELOG.md
+- T417-SECURITY: 新增 SECURITY.md 安全政策文件
 
 ## 備註
 - 此任務不涉及程式碼變更，僅文件建立
