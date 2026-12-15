@@ -3,13 +3,13 @@ github_issue: N/A
 title: Deterministic Validator 完整版(V01–V08,engine/validator/)
 type: feat
 priority: high
-status: pending
+status: done
 depends_on:
 - T008-metrics-engine
 - T102-claim-extractor
 assignee: "Step 5"
 created: 2026-11-22
-updated: 2026-11-22
+updated: 2026-11-24
 ---
 
 # T103 - Deterministic Validator（完整版）

@@ -3,12 +3,12 @@ github_issue: N/A
 title: Adversarial Reviewer(異質模型)與結構化問題清單(engine/agents/reviewer.py)
 type: feat
 priority: medium
-status: pending
+status: done
 depends_on:
 - T101-llm-router
 assignee: "Step 5"
 created: 2026-11-22
-updated: 2026-11-22
+updated: 2026-11-24
 ---
 
 # T204 - Adversarial Reviewer

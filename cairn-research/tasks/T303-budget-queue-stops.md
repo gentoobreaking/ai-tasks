@@ -3,12 +3,12 @@ github_issue: N/A
 title: 預算、佇列與停止條件(Control Plane TS + Python worker,雙層強制)
 type: feat
 priority: medium
-status: pending
+status: done
 depends_on:
 - T302-gap-analysis-planner
 assignee: "Step 5"
 created: 2026-11-22
-updated: 2026-11-22
+updated: 2026-11-24
 ---
 
 # T303 - 預算、佇列與停止條件

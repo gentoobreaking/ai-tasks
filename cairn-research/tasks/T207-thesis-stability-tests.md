@@ -3,12 +3,12 @@ github_issue: N/A
 title: Thesis 穩定性測試套件(無合理理由不改變觀點)
 type: test
 priority: medium
-status: pending
+status: done
 depends_on:
 - T205-daily-rerun
 assignee: "Step 5"
 created: 2026-11-22
-updated: 2026-11-22
+updated: 2026-11-24
 ---
 
 # T207 - Thesis 穩定性測試套件

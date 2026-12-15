@@ -51,10 +51,10 @@ hypothesis 觸發是核心,但**線索由規則產生,LLM 只負責把線索轉�
 - **P2**:一般補充
 - **P3**:背景與長期觀察
 
-排序分數(同優先級內):`score = impact × uncertainty × staleness`
+排序分數(同優先級內)[暫定]:`score = 0.40×impact + 0.35×uncertainty + 0.25×staleness`(各項正規化到 0–1;以加權和取代乘積,避免任一項為 0 時整體為 0;係數待 PHASE3 T-306 校準後回寫)
 - impact:關聯 Thesis 數量與其權重(程式計算)
 - uncertainty:相關 Thesis 的信心等級反向值
-- staleness:相關資料距今天數 / 預期更新週期
+- staleness:min(相關資料距今天數 / 預期更新週期, 3) / 3
 
 ## 5. 預算與停止條件
 
@@ -111,18 +111,19 @@ research_task:
 | 檢查 | 說明 |
 |------|------|
 | Schema | metric 屬受控詞彙;value/unit/basis 完整 |
-| Source tier | 數值 Claim 來源須為 T0/T1 |
+| Source tier | 數值 Claim 來源須為 T0/T1/TD;TD 須帶 `data_grade` 並依 DATA_SOURCES_SPEC §2.2 處理 |
 | Span match | 原文片段雜湊與快照一致;parser 欄位路徑存在 |
 | Recompute | 衍生指標由 Metrics Engine 重算,與提案值差 ≤ 容差 |
 | Unit/Period/Basis | 單位換算、單季 vs 累計、合併 vs 個體一致 |
 | Temporal | `published_at <= as_of`;使用的重編版本在 as_of 時已公開 |
 | Cross-source | 與其他 VERIFIED Claim 比對,衝突則建立 contradiction |
+| Plausibility | 合理性檢查(會計恆等式、單季還原加總、價格漲跌停與 OHLC、ETF 規模勾稽等,見 DATA_SOURCES_SPEC §2.3);TD 來源違反者 → REJECTED |
 
 ### 7.2 Adversarial Reviewer(不同模型家族)
 審查:推理是否跳躍、是否遺漏替代解釋、是否過度推論、是否有未被引用的重要反證。輸出為結構化問題清單,每項需對應 Claim 或標記「缺證據」。Reviewer 無權直接修改 Claim 或 Thesis。
 
 ### 7.3 LLM 擷取的 Claim
-`extraction_method=llm` 的數值 Claim 必須再與 T0/T1 結構化資料交叉核對;無法核對則維持 `PROPOSED`,不得用於 Thesis 的 HIGH/MEDIUM 信心計算。
+`extraction_method=llm` 的數值 Claim 必須再與 T0/T1/TD 結構化資料交叉核對;無法核對則維持 `PROPOSED`,不得用於 Thesis 的 HIGH/MEDIUM 信心計算。
 
 ## 8. 矛盾處理
 
@@ -158,7 +159,7 @@ research_task:
 | KPI | 定義 | 目標(P1→P4 逐步) |
 |-----|------|-------------------|
 | Evidence Coverage | 有 VERIFIED Claim 對應的結論比例 | 100% |
-| Numeric Traceability | Memo 數字可追溯到 T0/T1 的比例 | 100% |
+| Numeric Traceability | Memo 數字可追溯到 T0/T1/TD 的比例(TD 引用皆有標示) | 100% |
 | Numerical Accuracy | 對 golden dataset 的重算誤差 | 0(容差內) |
 | Temporal Violations | as_of 重播中的前視違規數 | 0 |
 | Contradiction Recall | 在植入矛盾測試集中的找出率 | ≥ 90% |
@@ -175,4 +176,4 @@ research_task:
 
 ## 13. 人工閘門(Human Gate)
 
-必須人工確認:Thesis 進入 INVALIDATED、SUPPORTED→CHALLENGED 由 P0 事件觸發、估值區間變動超過閾值(預設 ±15%)、新增資料來源、規則閾值變更。
+必須人工確認:Thesis 進入 INVALIDATED、SUPPORTED→CHALLENGED 由 P0 事件觸發、估值區間變動超過閾值(預設 ±15%)、來源模組晉升為 active(`cairn sources promote`,人工指令)或新增來源模組、規則閾值變更。

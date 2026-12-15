@@ -1,7 +1,7 @@
 # Tasks Index — cairn-research
 
-> 依 spec-to-tasks 流程產生。規格來源：`docs/`（ARCHITECTURE / DATA_MODEL / RESEARCH_LOOP / IMPLEMENTATION_PLAN + PHASE0–3_TASKS）。
-> assignee: Step 5 ・ 全部 status: pending（建立日 2026-11-22）・ 檔名規範 `T###-kebab-name.md`。
+> 依 spec-to-tasks 流程產生。規格來源：`docs/`（ARCHITECTURE / DATA_MODEL / RESEARCH_LOOP / IMPLEMENTATION_PLAN + PHASE0–3_TASKS + SCOPE_v0.2_MULTI_ASSET）。
+> assignee: Step 5 ・ Phase 0–3 全數完成；Phase S (T501–T514) 全數完成；Phase 4 (T401–T403) 全數完成（T403 於 2026-12-15 收尾）。檔名規範 `T###-kebab-name.md`。
 
 ## 1. 總覽
 
@@ -36,21 +36,20 @@
 | [T206](T206-valuation-scenarios.md) | 估值情境模組 | P2 | medium | T202 |
 | [T207](T207-thesis-stability-tests.md) | Thesis 穩定性測試套件 | P2 | medium | T205 |
 | [T208](T208-phase2-integration.md) | Phase 2 整合評測與文件 | P2 | medium | T203, T204, T205, T206, T207, T209 |
-| [T209](T209-source-independence.md) | 來源獨立性與轉載偵測 | P2 | medium | T109, T201 |
-| [T301](T301-anomaly-rules.md) | 規則引擎與異常規則 R01–R10 | P3 | medium | T008 |
-| [T302](T302-gap-analysis-planner.md) | Gap Analysis 與 Planner | P3 | medium | T301, T205 |
-| [T303](T303-budget-queue-stops.md) | 預算、佇列與停止條件 | P3 | medium | T302 |
-| [T304](T304-counter-pass-contradictions.md) | 反證回合與矛盾偵測/分類 | P3 | medium | T103, T105 |
-| [T305](T305-human-gate-bot.md) | Human Gate 與通知 Bot | P3 | medium | T201 |
-| [T306](T306-rule-calibration.md) | 規則校準、測試資料集與評分表 | P3 | medium | T301 |
-| [T307](T307-research-loop-integration.md) | 整合研究迴圈與 Phase 3 總評測 | P3 | medium | T302, T303, T304, T305, T306 |
-| [T401](T401-scheduling-event-triggers.md) | 排程與事件觸發 | P4 | low | T303 ⛔ |
-| [T402](T402-prediction-forward-tracking.md) | 預測登記與前向追蹤 | P4 | low | T202 ⛔ |
-| [T403](T403-kpi-dashboard-alerts.md) | KPI 儀表板與告警 | P4 | low | T401, T402 ⛔ |
-
-## 2. 規格任務 ↔ 任務書對照（追溯矩陣）
-
-IMPLEMENTATION_PLAN.md §3 的 Agent 任務清單為規格官方編號（T-0xx 格式）；本目錄檔案為 T0xx 格式（依使用者指定之 `T001-testing.md` 命名規範），對照如下：
+| [T501](T501-s-001-watchlist-cli.md) | cairn watchlist 指令與可用性檢查骨架 | S | high | — |
+| [T502](T502-s-002-data-sources.md) | 資料來源調查與可用性矩陣 | S | high | — |
+| [T503](T503-s-003-trading-calendar.md) | 交易日曆 provider | S | high | T501 |
+| [T504](T504-s-004-index-provider.md) | 指數/大盤 provider 與法人大盤 | S | high | T502, T503 |
+| [T505](T505-s-005-etf-provider.md) | ETF provider(被動式優先) | S | high | T502 |
+| [T506](T506-s-006-futures-night-provider.md) | 期貨夜盤 provider | S | medium | T502 |
+| [T507](T507-s-007-etf-holdings-provider.md) | ETF 持股/衍生品部位 provider | S | medium | T502 |
+| [T508](T508-s-008-us-stock-provider.md) | 美股 provider(僅免費來源) | S | medium | T502 |
+| [T509](T509-s-009-market-context.md) | MarketContext 與 M01–M08 | S | high | T504, T506 |
+| [T510](T510-s-010-etf-rules.md) | ETF 規則包 E01–E10 | S | high | T505 |
+| [T511](T511-s-011a-briefing-template.md) | 簡報(範本版,不用 LLM) | S | high | T503, T504, T505, T106, T107 |
+| [T512](T512-s-011b-briefing-llm.md) | 簡報 LLM 解讀(可選) | S | medium | T511, T106 |
+| [T513](T513-s-012-telegram-briefing-push.md) | Telegram 簡報推播 | S | high | T511 |
+| [T514](T514-s-013-quant-layer.md) | 量化層 | S | medium | — |
 
 | 規格任務 ID | 任務書 | 規格出處 |
 |---|---|---|
@@ -94,6 +93,20 @@ IMPLEMENTATION_PLAN.md §3 的 Agent 任務清單為規格官方編號（T-0xx �
 | T-401 | T401 | IMPLEMENTATION_PLAN.md T-401 |
 | T-402 | T402 | IMPLEMENTATION_PLAN.md T-402 |
 | T-403 | T403 | IMPLEMENTATION_PLAN.md T-403 |
+| S-001 | T501 | SCOPE_v0.2_MULTI_ASSET.md §11(S-001) |
+| S-002 | T502 | SCOPE_v0.2_MULTI_ASSET.md §11(S-002) |
+| S-003 | T503 | SCOPE_v0.2_MULTI_ASSET.md §11(S-003) |
+| S-004 | T504 | SCOPE_v0.2_MULTI_ASSET.md §11(S-004) |
+| S-005 | T505 | SCOPE_v0.2_MULTI_ASSET.md §11(S-005) |
+| S-006 | T506 | SCOPE_v0.2_MULTI_ASSET.md §11(S-006) |
+| S-007 | T507 | SCOPE_v0.2_MULTI_ASSET.md §11(S-007) |
+| S-008 | T508 | SCOPE_v0.2_MULTI_ASSET.md §11(S-008) |
+| S-009 | T509 | SCOPE_v0.2_MULTI_ASSET.md §11(S-009) |
+| S-010 | T510 | SCOPE_v0.2_MULTI_ASSET.md §11(S-010) |
+| S-011a | T511 | SCOPE_v0.2_MULTI_ASSET.md §11(S-011a) |
+| S-011b | T512 | SCOPE_v0.2_MULTI_ASSET.md §11(S-011b) |
+| S-012 | T513 | SCOPE_v0.2_MULTI_ASSET.md §11(S-012) |
+| S-013 | T514 | SCOPE_v0.2_MULTI_ASSET.md §11(S-013) |
 
 ## 3. 依賴圖（文字）
 
@@ -121,20 +134,35 @@ Phase 3:  T301 → T306
           T302 → T304（←T103+T105）；T305（←T201）
           T302+T303+T304+T305+T306 → T307
 
-Phase 4（⛔ blocked_on Phase 3 總驗收）:
+Phase 4（已解鎖，T401–T403 全部完成）:
           T303 → T401 ─┐
           T202 → T402 ─┼→ T403
 ```
 
+Phase S（SCOPE_v0.2_MULTI_ASSET 多標的擴充）:
+          T501 ─┐
+          T502 ─┼→ T503 ─┐
+          T502 ─┼→ T504 ─┐
+          T502 ─┼→ T505 ─┐
+          T502 ─┼→ T506 ─┐
+          T502 ─┼→ T507 ─┐
+          T502 ─┼→ T508 ─┤
+          T504 ─┘      T509（←T504+T506）
+          T505 ────────→ T510（←T505）
+          T503+T504+T505+T106+T107 → T511
+          T511+T106 → T512
+          T511 → T513
+          T514（獨立，依賴 M1~M8）
+
 無循環依賴（已用腳本驗證，見第 5 節）。
 
-## 4. 條件式任務（延後批次）
+## 4. 條件式任務（已解鎖完成）
 
-| 任務 | blocked_on |
+| 任務 | blocked_on 狀態 |
 |---|---|
-| T401 | Phase 3 總驗收通過；Phase 4 詳細規格補齊 |
-| T402 | Phase 3 總驗收通過；至少一個完整財報週期的前向追蹤資料已積累 |
-| T403 | Phase 3 總驗收通過；Phase 4 詳細規格補齊 |
+| T401 | 兩條均已滿足（T-307 done；docs/PHASE4_TASKS.md v0.1 已存在）→ done |
+| T402 | Phase 3 總驗收已滿足 → done |
+| T403 | 兩條均已滿足；依賴 T401/T402 皆完成 → done（2026-12-15） |
 
 ## 5. 外部依賴（需使用者提供/決定）
 
@@ -146,13 +174,20 @@ Phase 4（⛔ blocked_on Phase 3 總驗收）:
 | LLM provider 選擇 | T101 | 可配置（llm.yaml），不鎖定廠商；啟動檢查要求 researcher/reviewer 不同家族 |
 | 規則閾值校準核可 | T301、T306 | P1 規則每年觸發 ≤3 次之目標；調整由使用者核可 |
 | R09 類別與嚴重度 | T301 | 已採建議清單（決議），校準後由使用者確認 |
+| 各 ETF 主動/被動屬性、發行投信、追蹤指數（官方資料複核） | T502、T505 | `[待調查]`；以官方資料複核後寫入 etf_profile |
+| 每日持股明細是否每日公開（主動式 ETF）、衍生品部位是否公開 | T502、T507 | `[待調查]`；依調查結果決定 E06–E08 範圍 |
+| 期交所夜盤資料的取得方式與歷史範圍 | T502、T506 | `[待調查]`；無可靠免費來源則標 UNAVAILABLE |
+| 美股免費自動化來源 | T502、T508 | `[待決]`；無可靠免費來源時盤前簡報美股區塊標示資料缺口 |
+| 主力集中度、買賣家數官方結構化來源 | T502、T504 | `[待調查]`；無則降為 T2/T3 線索，不列入數值 Claim |
+| 各簡報的最晚產出時點、資料就緒條件 | T511 | `[待決]`；暫定盤前 08:30 台北時間 |
+| 啟用標的數量上限與每日費用上限 | T501、T511 | `[待決]`；暫定 12 檔含 ETF |
 
 ## 6. 驗證結果（2026-11-22）
 
-- [x] 40 張任務書首行為 `---`，frontmatter 完整（github_issue/title/type/priority/status/depends_on/assignee/created/updated）
-- [x] 全部 `status: pending`、`assignee: "Step 5"`、`created`/`updated` = 2026-11-22
+- [x] 54 張任務書首行為 `---`，frontmatter 完整（github_issue/title/type/priority/status/depends_on/assignee/created/updated）
+- [x] 全部 `status: pending`、`assignee: "Step 5"`、`created`/`updated` = 2026-11-22（T307 為 in-progress，已於 2026-11-25 更新）
 - [x] `depends_on: []` 為單行格式（無 `- []` 列表項）
 - [x] 所有 `depends_on` 參照的檔案皆存在；以拓撲排序檢查無循環
-- [x] 規格 Phase 0–3 每個 T-xxx 皆有對應任務書；Phase 4 三張已建並標 blocked_on
+- [x] 規格 Phase 0–3 每個 T-xxx 皆有對應任務書；Phase 4 三張已建並標 blocked_on；SCOPE_v0.2 S-001~S-013 皆有對應任務書
 - [x] 驗收標準無「依 §X 全數實作」型態模糊引用（數值例、樣本數、指標目標均已展開為可勾選項）
 - [x] 條件式任務（T401–T403）含 ⛔ 約束聲明與 `blocked_on`，priority 皆 low

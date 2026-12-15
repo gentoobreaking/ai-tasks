@@ -3,13 +3,13 @@ github_issue: N/A
 title: as_of 重播工具與前視違規檢查器、每日完整性任務(engine.integrity)
 type: feat
 priority: medium
-status: pending
+status: done
 depends_on:
 - T010-restatement-replay-tests
 - T202-research-versioning
 assignee: "Step 5"
 created: 2026-11-22
-updated: 2026-11-22
+updated: 2026-11-24
 ---
 
 # T203 - as_of 重播與前視違規檢查

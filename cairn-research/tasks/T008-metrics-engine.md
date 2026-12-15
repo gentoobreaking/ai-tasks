@@ -3,12 +3,12 @@ github_issue: N/A
 title: Metrics Engine 基礎指標與 auto_verify(Phase 0 暫代 Validator)
 type: feat
 priority: high
-status: pending
+status: done
 depends_on:
 - T007-financials-parser
 assignee: "Step 5"
 created: 2026-11-22
-updated: 2026-11-22
+updated: 2026-11-23
 ---
 
 # T008 - Metrics Engine 基礎指標

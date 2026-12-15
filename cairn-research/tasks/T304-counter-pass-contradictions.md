@@ -3,13 +3,13 @@ github_issue: N/A
 title: 反證回合(完整版)與矛盾偵測/分類(engine/contradiction/)
 type: feat
 priority: medium
-status: pending
+status: done
 depends_on:
 - T103-deterministic-validator
 - T105-researcher-roles
 assignee: "Step 5"
 created: 2026-11-22
-updated: 2026-11-22
+updated: 2026-11-24
 ---
 
 # T304 - 反證回合與矛盾偵測/分類

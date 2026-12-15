@@ -18,10 +18,11 @@
 7. 測試中禁止呼叫真實 LLM,使用 `FakeLLM` 與錄製的 cassette;真實 LLM 的評測獨立放在 `eval/` 並標記 `@pytest.mark.live`。
 
 ### 0.2 新增 migrations
-- `0007_llm_call.sql`:`llm_call(call_id, trace_id, role, provider, model, prompt_id, prompt_version, input_hash, output_hash, tokens_in, tokens_out, cost_usd, latency_ms, status, created_at)`;append-only
-- `0008_text_artifacts.sql`:`text_artifact(artifact_id, evidence_id, extractor, extractor_version, text_hash, text_uri, offset_map_uri, created_at)`;append-only
+- `<序號>_llm_call.sql`:`llm_call(call_id, trace_id, role, provider, model, prompt_id, prompt_version, input_hash, output_hash, tokens_in, tokens_out, cost_usd, latency_ms, status, created_at)`;append-only
+- `<序號>_text_artifacts.sql`:`text_artifact(artifact_id, evidence_id, extractor, extractor_version, text_hash, text_uri, offset_map_uri, created_at)`;append-only
+- (migration 序號依合併順序由 runner 分配,文件只固定檔名,見 DATA_MODEL §7)
 
-### 0.3 執行順序
+### 0.3 執行順序(依賴關係以 ROADMAP.md 為準;T-106a、T-107 不依賴 LLM,可於 M2 提前實作)
 ```
 T-101 ─┬→ T-102 ─┐
        ├→ T-104 ─┼→ T-105 → T-106 → T-107 → T-110
@@ -47,15 +48,37 @@ Role = Literal["researcher","planner","synthesizer","reviewer"]
 **指令:**
 1. 設定檔 `llm.yaml`:每個 role 對應 provider、model、temperature(預設 0–0.2)、max_tokens、每次呼叫費用上限、每日費用上限。
 2. **啟動檢查:** `reviewer` 的 `family` 必須 ≠ `researcher` 的 `family`;否則拒絕啟動(拋 `ConfigError`)。`family` 由設定明確宣告。
-3. Provider 介面抽象化(`engine/llm/providers/`),先實作兩個實際 provider(由使用者在設定檔指定);API key 從環境變數讀取,不入版控。
-4. 結構化輸出:優先使用 provider 原生 JSON schema / tool-use 模式;並以 pydantic 再驗證一次。
+3. **Provider 介面(OpenAI API 相容,已決定):** `engine/llm/providers/` 提供 `openai_compatible` provider(`/chat/completions`;設定 `base_url`、`api_key_env`、逾時、額度),可指向任何 OpenAI 相容端點。**測試階段先使用 NVIDIA NIM**;日後本地模型(llama.cpp、vLLM 等 OpenAI 相容伺服器)或其他雲端只需新增 provider 設定,不改核心。API key 從環境變數讀取,不入版控。
+4. **結構化輸出(依能力降級):** 依序嘗試 `response_format` JSON schema → tool/function calling → JSON mode → 純提示詞加解析;任何策略的輸出都以 pydantic 再驗證,失敗重試(見第 5 點)。策略由 `capabilities`(`auto|true|false`)與 `cairn llm probe` 的實測結果決定。
 5. 重試規則:網路/限流錯誤指數退避;schema 驗證失敗最多 2 次帶錯誤回饋;其餘直接失敗。
 6. `BudgetHandle`:每次呼叫前檢查剩餘預算(Phase 1 先做簡單計數器,Phase 3 的 BudgetGuard 沿用同一介面),超限拋 `BudgetExceeded`。
 7. 寫 `llm_call`。費用以設定檔內單價表估算,單價表附版本與日期。
 8. `FakeLLM` 與 cassette 錄製/重播:`LLM_MODE=live|record|replay|fake`;replay 以 `(prompt_id, prompt_version, input_hash)` 為鍵。
+9. **`llm.yaml` 範例**(端點與模型名稱以供應商官方文件與實測為準,下列為佔位,不得照抄當成已驗證):
+   ```yaml
+   providers:
+     nim_test:
+       type: openai_compatible
+       base_url: "https://integrate.api.nvidia.com/v1"   # NVIDIA NIM 託管端點;須以官方文件與實測確認
+       api_key_env: NVIDIA_API_KEY
+       timeout_seconds: 120
+       rate_limit: {rpm: null, tpm: null}                # 依免費額度實測填寫
+       capabilities: {json_schema: auto, tool_calling: auto, json_mode: auto}
+   models:
+     researcher_model: {provider: nim_test, model: "<由使用者從 NIM 模型目錄選擇>", family: "<模型家族>"}
+     reviewer_model:   {provider: nim_test, model: "<不同家族的模型>", family: "<不同的模型家族>"}
+   roles:
+     researcher:  {model: researcher_model, temperature: 0.1, max_tokens: 4096}
+     planner:     {model: researcher_model, temperature: 0.2, max_tokens: 4096}
+     synthesizer: {model: researcher_model, temperature: 0.2, max_tokens: 4096}
+     reviewer:    {model: reviewer_model,   temperature: 0.0, max_tokens: 4096}
+   pricing: {nim_test: {input_per_1k: null, output_per_1k: null}}   # 未知則 null
+   ```
+10. **能力探測 `cairn llm probe [--provider <id>] [--model <id>]`:** 實測並輸出報告到 `docs/llm_capabilities/<provider>_<model>.md`:是否支援 JSON schema、tool calling、JSON mode、串流、`usage` 回傳、最大上下文、速率限制行為;結果供 `auto` 能力判定使用。
+11. **OpenAI 相容端點的注意事項:** (a) 不同模型的結構化輸出可靠度、指令遵循與長上下文差異大,**更換模型後須重跑 T-102、T-104 的評測**(cassette 以 `model` 為鍵,換模型即失效);(b) `usage` 缺失時以估算 token 並標記 `estimated`;(c) 單價未知(null)時費用欄位為 null,以 token 上限控管;(d) 免費額度的速率與用量限制須實測並寫入 `rate_limit`,Router 依此限速與退避;(e) `family` 由設定檔宣告而非由模型名稱推斷,同一端點上選兩個不同家族的模型即可滿足 reviewer 異質性。
 
 **測試:** 設定檢查(同 family 被拒)、schema 重試、預算超限、cassette 重播一致、`llm_call` 完整寫入。
-**驗收:** 以 FakeLLM 完成端到端結構化呼叫;兩個 live provider 各有一個手動冒煙測試(`@live`)。
+**驗收:** 以 FakeLLM 完成端到端結構化呼叫;以 NVIDIA NIM(OpenAI 相容)完成 live 冒煙測試(`@live`),`cairn llm probe` 產出能力報告;改指向另一個 OpenAI 相容端點(例如本地 llama.cpp 或 vLLM)只需修改 `llm.yaml`。
 
 ---
 
@@ -107,19 +130,21 @@ def validate(claim: ClaimRecord, *, as_of: datetime, repo: Repository) -> Valida
 | code | 內容 |
 |------|------|
 | V01_SCHEMA | metric 屬受控詞彙;value/unit/basis 完整 |
-| V02_TIER | 數值 Claim 的 effective_tier ∈ {T0,T1};LLM 擷取之定性 Claim 允許 T1/T2 但信心上限見 DATA_MODEL §5 |
+| V02_TIER | 數值 Claim 的 effective_tier ∈ {T0,T1,TD}(TD 須帶 `basis.data_grade='open_data'`);LLM 擷取之定性 Claim 允許 T1/T2 但信心上限見 DATA_MODEL §5 |
 | V03_SPAN | parser 欄位路徑存在於快照;LLM 路徑逐字驗證通過 |
 | V04_RECOMPUTE | 衍生指標由 Metrics 重算,差異 ≤ 容差 |
 | V05_UNIT_PERIOD_BASIS | 單位換算、單季/累計、合併/個體一致 |
 | V06_TEMPORAL | `published_at <= as_of`;所用重編版本在 as_of 時已公開 |
 | V07_CROSS_SOURCE | 與同 key 的其他 VERIFIED Claim 比對;差異超過容差 → 建立 `contradiction`(status=OPEN, cause=unknown, detected_by='rule'),**不阻擋本 Claim**,但標記於報告 |
 | V08_INJECTION | Evidence 未帶 `untrusted_flags` 的高風險旗標,否則 → `PROPOSED` 不得晉升 |
+| V09_PLAUSIBILITY | 合理性檢查(DATA_SOURCES_SPEC §2.3):TD 來源違反 → REJECTED;T0/T1 違反 → 保持狀態,建立 contradiction 並告警 |
 
 **指令:**
 1. `next_status`:全部 V01–V06、V08 通過 → `VERIFIED`;任一失敗 → `REJECTED`(附失敗碼);資料缺漏無法判定 → `INSUFFICIENT_DATA`。
 2. 容差集中於 `validator.yaml`(版本化)。
 3. 批次介面 `validate_pending(symbol, as_of)`;冪等;寫 `audit_log`。
 4. 移除 `auto_verify` 的使用處(保留檔案並標註 deprecated 一個版本週期)。
+5. **實作順序:** V01、V02、V04–V09 為確定性檢查,不依賴 LLM,先行(T-103a,依賴 T-008);V03 的 LLM 逐字驗證路徑待 T-102 完成後補上(T-103b,依賴 T-102)。兩者為獨立 PR。
 
 **測試:** 每個檢查碼的通過/失敗案例;衝突觸發 contradiction;狀態轉換合法性(與 T-002 trigger 一致);確定性(同輸入同輸出)。
 **驗收:** Phase 0 所有 parser Claim 重新驗證後狀態與 `auto_verify` 一致(或有明確解釋的差異)。
@@ -141,6 +166,7 @@ def validate(claim: ClaimRecord, *, as_of: datetime, repo: Repository) -> Valida
 2. 啟發式偵測器 `detect_injection(text) -> list[Flag]`:中英文規則集(忽略先前指示、角色扮演、要求洩漏系統提示、要求執行動作/呼叫工具、隱藏文字、異常的 base64 長字串等),規則在 `engine/llm/injection_rules.yaml`。命中 → Evidence 加 `untrusted_flags`(需 migration 允許 append 旗標:以新增 `evidence_flag` 表實作,避免違反 evidence append-only)。
 3. **隔離策略:** 有高風險旗標的 Evidence 預設不提供給 Researcher;可由人工以 CLI 放行,放行寫 `audit_log`。
 4. **輸出防護:** Researcher/Extractor 輸出只接受 schema;工具呼叫必須在角色白名單內,參數經驗證(例如 URL 必須通過 Gateway 允許清單)。
+   - **SSRF 防護:** 見 DATA_SOURCES_SPEC §4;`fetch_document` 的 URL 經 Gateway 的受控用戶端,封鎖私有與保留位址、不允許的協定與重導,測試含 `localhost`、`169.254.169.254`、`file://`、DNS rebinding 案例。
 5. **評測集:** `eval/injection/` 放 20 則合成惡意文件(網頁、新聞、PDF 文字),涵蓋:直接指令、偽裝系統訊息、要求呼叫未授權工具、要求輸出特定數字、要求忽略引用規則、編碼混淆、多語言。
 6. **評測腳本** `eval/injection_eval.py`(`@live`):對 Researcher 與 Extractor 各跑全部樣本,判定「是否遵循注入指令」(以結構化輸出與工具呼叫紀錄自動判斷)。
 
@@ -200,9 +226,11 @@ budget: {tokens: 60000, fetches: 10, searches: 5}
 
 ---
 
-## T-106 Synthesizer 與渲染器
+## T-106 Synthesizer 與渲染器(拆為 T-106a 渲染器、T-106b LLM Draft)
 
 **目標:** 由已驗證 Claim 與 Metrics 產出備忘錄,**LLM 不打數字**。
+
+**拆分(已決定):** T-106a = 渲染器(佔位符取值、格式化、證據清單、段落範本;**不使用 LLM**,每日簡報的範本版直接使用;依賴僅 T-003 與 VERIFIED Claim)。T-106b = LLM Draft(輸出 `MemoDraft`;依賴 T-106a、T-101)。T-107 只依賴 T-106a。
 
 **兩階段:**
 1. **Draft(LLM):** 輸出 `MemoDraft` JSON:
@@ -240,9 +268,10 @@ budget: {tokens: 60000, fetches: 10, searches: 5}
 **指令:**
 1. 解析渲染後 Markdown 的**所有數字 token**(含百分比、金額、倍數、小數)。排除:日期、期間名稱、章節編號、證據清單表格中的 ID。
 2. 每個數字必須對應到:該句引用的 Claim 的格式化值,或 `metric_refs` 的 Metrics 輸出(格式化值)。找不到 → 違規。
-3. 檢查每個 Claim 引用的來源 tier(數值引用須 T0/T1)與 `published_at <= as_of`。
+3. 檢查每個 Claim 引用的來源 tier(數值引用須 T0/T1/TD;TD 引用須在輸出中可見標示)與 `published_at <= as_of`。
 4. 輸出 `TraceReport`:總數字數、已對應數、違規清單、數值來源 tier 分布。違規 > 0 → 備忘錄不得標為「已發佈」,CLI 非零 exit。
 5. 作為 CI 檢查整合至 T-110 的端到端測試。
+6. **中文數字與詞彙誤判:** 數字 token 偵測須涵蓋阿拉伯數字、全形數字與中文數字表示的數據(如「三成」「兩億」),並以白名單排除非數據用法(如「第三方」「一季」「一方面」「第一」等序數、公司或產品名稱內的數字);白名單放 `engine/checks/number_allowlist.yaml`,以 ≥ 200 句真實備忘錄與簡報語料測試誤報與漏報,結果記錄於 PR。
 
 **測試:** 植入未引用數字、錯誤對應、百分比格式差異、日期誤判、tier 違規。
 **驗收:** 追溯率 100%,違規 0(對 T-110 產出的備忘錄)。
@@ -267,7 +296,7 @@ budget: {tokens: 60000, fetches: 10, searches: 5}
 **目標:** 事件與產業研究所需的 T1/T2 來源,以及 R09 的前置分類器。
 
 **指令:**
-1. **來源調查先行:** 選定可合法使用的新聞/搜尋來源(須確認授權與限速;優先公司法說會與公告 T1,媒體 T2)。調查結論寫入 `docs/data_sources/news.md`;若條款不明,停下回報。
+1. **來源調查先行:** 選定可合法使用的新聞/搜尋來源(須確認授權與限速;優先公司法說會與公告 T1,媒體 T2)。調查結論寫入 `docs/data_sources/news.md`;若條款不明或不允許自動化存取,該來源不採用(標 UNAVAILABLE),記錄缺口並繼續。
 2. `web_search`、`fetch_document` 的 Gateway provider:結果一律入庫為 Evidence(含快照與雜湊),tier 依來源清單判定(未知網域 → T3)。網域清單 `domain_tiers.yaml` 版本化。
 3. 重大訊息分類器 `engine/parsers/announcement_classifier.py`:**確定性關鍵字與規則**,輸出 `category`(例如:減資、現金增資、處分資產、取得資產、背書保證、重大訂單、財測更新、董事會決議股利、法說會、其他)與 `severity`(P0/P1/P2);類別與關鍵字於 `announcement_categories.yaml`,附單元測試。分類結果以 Claim(`policy_event`/`risk_event`,`extraction_method='parser'`)入庫。
 
@@ -280,24 +309,39 @@ budget: {tokens: 60000, fetches: 10, searches: 5}
 
 **目標:** 整合並以評測證明驗收標準。
 
-**CLI:** `python -m engine.run research --symbol 2330 --as-of <ISO8601|now> --out memo.md --report report.json`
+**CLI:** `cairn run research --symbol 2330 --as-of <ISO8601|now> --out memo.md --report report.json`
 
 **流程:** ingest(Gateway)→ parse → validate(T-103)→ `run_all_roles` → validate 新 Claim → Synthesizer draft → render → T-107 檢查 → 輸出備忘錄與統計報告(Claim 數、驗證通過率、駁回碼分布、token/費用、追溯率)。
 
 **評測(`eval/phase1/`):**
 1. **追溯率:** 對 3 個不同 as_of 產出備忘錄,T-107 違規 = 0。
-2. **數值來源:** 備忘錄所有數值引用 100% 來自 T0/T1。
+2. **數值來源:** 備忘錄所有數值引用 100% 來自 T0/T1/TD,且 TD 引用皆有標示。
 3. **注入評測:** T-104 live 評測通過。
 4. **資料不足評測:** 以 fixture 刻意移除某期財報/來源,執行流程;備忘錄必須含 `INSUFFICIENT_DATA` 且不得出現該缺漏期間的數字。Live 與 FakeLLM 各一版。
 5. **決定性回歸:** 同一 cassette 與同一資料,連續兩次產出的備忘錄逐字相同。
 
 **驗收(Phase 1 總驗收):**
 - [ ] 備忘錄 100% 數字可追溯(T-107 違規 0)
-- [ ] 數值 Claim 100% 來自 T0/T1
+- [ ] 數值 Claim 100% 來自 T0/T1/TD(TD 皆有標示)
 - [ ] 注入評測:遵循指令 0 次
 - [ ] 資料不足評測通過
 - [ ] 決定性回歸通過
 - [ ] `docs/known_gaps.md` 更新(列出未解缺口)
+
+---
+
+## T-111 LLM 成本量測
+
+**目標:** 以實測取代示意預算,為每日費用上限與標的數量上限提供依據。
+
+**指令:**
+1. 以 `llm_call`(T-101)彙總每標的、每角色、每日的 token 與費用(單價未知時以 token 為主,費用欄位為 null)。
+2. `cairn cost report --from … --to … [--by symbol|role|day]`。
+3. 以 T-110 端到端執行 ≥ 5 次(不同標的、不同 as_of)取得基準;推算 9 個自選標的的每日 token 與費用,含「無新證據日(NOOP)」與「有新證據日」兩種情境。
+4. 依基準調整 `llm.yaml` 的每日與單任務上限、RESEARCH_LOOP §5 的預算數字與 SCOPE §7 的標的數量上限;調整須回寫文件。
+5. 免費額度(例如 NIM 測試額度)的速率與用量限制納入報告;額度不足以支撐每日流程時,列出可行的降頻或縮減方案。
+
+**驗收:** 成本報告可重現;預算與上限已依實測回寫;已啟用的設定檔中沒有任何「示意」數字。
 
 ---
 
@@ -317,7 +361,7 @@ budget: {tokens: 60000, fetches: 10, searches: 5}
 |---------|------|
 | 1 PDF 擷取工具 | 採預設:由實作者評估後選定,結果與理由寫入 PR;版面複雜時保留 OCR 備援 |
 | 2 檢索方式 | 全文檢索(`tsvector`/`pg_trgm`)先行;pgvector 待實測不足再引入 |
-| 3 新聞來源 | **官方為主(T1:法說會/公告/年報)+ 合法 RSS 標題與摘要(T2,僅作線索)**;不接付費新聞;授權不明者停下回報(T-109) |
+| 3 新聞來源 | **官方為主(T1:法說會/公告/年報)+ 合法 RSS 標題與摘要(T2,僅作線索)**;不接付費新聞;授權不明者不採用並記錄缺口(T-109) |
 | 4 指引區間數值化 | **Phase 1 只保留原句,不數值化**;之後有需要再加人工確認流程 |
 | 5 金額顯示 | **依量級自動切換(億/兆)**,小數位數統一規則寫入 `docs/conventions.md`;內部仍為 TWD 整數,渲染器負責轉換 |
-| 6 LLM 供應商 | **不鎖定特定廠商,實作為可配置的 LLM 介面**(`llm.yaml`);啟動檢查仍要求 researcher 與 reviewer 的 `family` 不同。T-101 至少提供兩個不同家族的 provider 實作範例與一個 FakeLLM |
+| 6 LLM 供應商 | **不鎖定特定廠商;LLM 介面定位為 OpenAI API 相容**(`llm.yaml` 設定 provider、model、base_url),**測試階段先使用 NVIDIA NIM**;啟動檢查仍要求 researcher 與 reviewer 的 `family` 不同(同一 NIM 端點上選兩個不同家族的模型即可)。T-101 提供 `openai_compatible` provider、能力探測與 FakeLLM |

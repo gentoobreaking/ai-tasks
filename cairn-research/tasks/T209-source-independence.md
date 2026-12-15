@@ -3,13 +3,13 @@ github_issue: N/A
 title: 來源獨立性與轉載偵測(證據叢集,evidence_cluster)
 type: feat
 priority: medium
-status: pending
+status: done
 depends_on:
 - T109-news-event-sources
 - T201-thesis-fsm
 assignee: "Step 5"
 created: 2026-11-22
-updated: 2026-11-22
+updated: 2026-11-24
 ---
 
 # T209 - 來源獨立性與轉載偵測

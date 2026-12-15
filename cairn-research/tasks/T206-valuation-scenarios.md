@@ -3,12 +3,12 @@ github_issue: N/A
 title: 估值情境模組(確定性,assumption set 版本化,valuations/2330.yaml)
 type: feat
 priority: medium
-status: pending
+status: done
 depends_on:
 - T202-research-versioning
 assignee: "Step 5"
 created: 2026-11-22
-updated: 2026-11-22
+updated: 2026-11-24
 ---
 
 # T206 - 估值情境模組

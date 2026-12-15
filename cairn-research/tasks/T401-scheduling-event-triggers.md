@@ -3,15 +3,15 @@ github_issue: N/A
 title: 每日排程、事件觸發與警示通知(Control Plane TS)
 type: feat
 priority: low
-status: pending
+status: done
 depends_on:
 - T303-budget-queue-stops
 assignee: "Step 5"
 created: 2026-11-22
-updated: 2026-11-22
+updated: 2026-11-27
 blocked_on:
-- "Phase 3 總驗收通過（PHASE3_TASKS.md T-307 全項達成）"
-- "Phase 4 詳細規格補齊（目前僅 IMPLEMENTATION_PLAN.md 计划級描述，無對應 PHASE4_TASKS.md）"
+- "Phase 3 總驗收通過（PHASE3_TASKS.md T-307 全項達成）→ 已滿足 (2026-11-27)"
+- "Phase 4 詳細規格補齊（docs/PHASE4_TASKS.md v0.1 已存在，決議記錄 2026-11-24 解除此條件）→ 已滿足 (2026-11-27)"
 ---
 
 # T401 - 排程與事件觸發

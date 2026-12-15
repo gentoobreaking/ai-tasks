@@ -3,13 +3,13 @@ github_issue: N/A
 title: Gap Analysis(確定性)與 Planner(LLM)(engine/planner/)
 type: feat
 priority: medium
-status: pending
+status: done
 depends_on:
 - T301-anomaly-rules
 - T205-daily-rerun
 assignee: "Step 5"
 created: 2026-11-22
-updated: 2026-11-22
+updated: 2026-11-24
 ---
 
 # T302 - Gap Analysis 與 Planner

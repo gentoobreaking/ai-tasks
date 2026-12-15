@@ -7,10 +7,11 @@
 Agent 隔天繼續研究時**不重頭開始、不無聲覆蓋舊結論**:有帳本的假設、版本化的研究、可重播的歷史視角、獨立的審查。
 
 ### 0.1 新增 migrations
-- `0009_gate_request.sql`:`gate_request(request_id, kind, thesis_id, from_version, proposed_state, reason, payload jsonb, status[PENDING|APPROVED|REJECTED|EXPIRED], created_at, decided_at, decided_by, decision_note)`;append-only 但允許 `status/decided_*` 由 PENDING 轉出一次
-- `0010_run_state.sql`:`run_state(symbol, last_ingest_cursor jsonb, last_run_at, last_version, updated_at)` 與 `run_log(run_id, symbol, as_of, started_at, finished_at, outcome, summary jsonb)`
-- `0011_valuation_assumptions.sql`:`valuation_assumption_set(set_id, symbol, version, params jsonb, created_by, created_at, change_note, prev_hash, row_hash)`;append-only、hash chain
-- `0012_thesis_proposal.sql`:`thesis_proposal(proposal_id, thesis_id?, kind[NEW|TRANSITION], payload jsonb, proposed_by, status, created_at)`
+- `<序號>_gate_request.sql`:`gate_request(request_id, kind, thesis_id, from_version, proposed_state, reason, payload jsonb, status[PENDING|APPROVED|REJECTED|EXPIRED], created_at, decided_at, decided_by, decision_note)`;append-only 但允許 `status/decided_*` 由 PENDING 轉出一次
+- `<序號>_run_state.sql`:`run_state(symbol, last_ingest_cursor jsonb, last_run_at, last_version, updated_at)` 與 `run_log(run_id, symbol, as_of, started_at, finished_at, outcome, summary jsonb)`
+- `<序號>_valuation_assumptions.sql`:`valuation_assumption_set(set_id, symbol, version, params jsonb, created_by, created_at, change_note, prev_hash, row_hash)`;append-only、hash chain
+- `<序號>_thesis_proposal.sql`:`thesis_proposal(proposal_id, thesis_id?, kind[NEW|TRANSITION], payload jsonb, proposed_by, status, created_at)`
+- (migration 序號依合併順序由 runner 分配,見 DATA_MODEL §7)
 
 ### 0.2 執行順序
 ```
@@ -44,10 +45,10 @@ T-201 → T-202 → T-203
    - 提案包含:`thesis_id`、`to_state`、`reason`、`claim_ids`(引用)
    - 程式檢查:轉換合法;引用 Claim 皆 VERIFIED 且 `published_at <= as_of`;轉換前提(例如 → SUPPORTED 需 validation_conditions 評估為 satisfied;→ INVALIDATED 需 invalidation_conditions satisfied)
    - 不通過 → `Rejected(reason_code)`,寫 `audit_log`
-3. **Gate 判定:** 依 RESEARCH_LOOP §13,屬「需人工」的轉換建立 `gate_request(PENDING)`,**狀態不變**,直到核准。Phase 2 提供 CLI:`python -m engine.thesis gate list|approve <id>|reject <id> --note`;Bot 串接在 Phase 3 T-305。逾時(預設 72 小時)視為駁回並維持原狀態。
+3. **Gate 判定:** 依 RESEARCH_LOOP §13,屬「需人工」的轉換建立 `gate_request(PENDING)`,**狀態不變**,直到核准。Phase 2 提供 CLI:`cairn thesis gate list|approve <id>|reject <id> --note`;Bot 串接在 Phase 3 T-305。逾時(預設 72 小時)視為駁回並維持原狀態。
 4. **信心等級**(依 DATA_MODEL §5,純程式):輸入為與 Thesis 版本連結的 Claim(stance=supports/contradicts)、是否完成反證回合(`counter_pass_done` 旗標)、OPEN 矛盾數。獨立來源以「不同 `source_id` 且不同發布者」計。LLM 無權指定信心。
 5. **Thesis 建立:**
-   - 初始假設集由使用者編輯 `theses/2330.yaml`(statement、kind、validation/invalidation 條件),以 CLI `python -m engine.thesis seed theses/2330.yaml` 建立(版本 1,state=UNVERIFIED)
+   - 初始假設集由使用者編輯 `theses/2330.yaml`(statement、kind、validation/invalidation 條件),以 CLI `cairn thesis seed theses/2330.yaml` 建立(版本 1,state=UNVERIFIED)
    - LLM 可提出 `NEW` 提案(寫入 `thesis_proposal`),**必須人工核准**才建立
 6. 每次狀態/信心變動寫入新 `thesis_version`,`change_reason` 必填,`thesis_claim_link` 至少一筆(不變條件 6)。
 
@@ -76,9 +77,9 @@ T-201 → T-202 → T-203
   "new_contradictions": ["..."], "resolved_contradictions": ["..."]
 }
 ```
-3. **何時建立新版本(「實質變化」定義,可調設定):** (a) 任一 Thesis 狀態或信心變動;(b) 新增 ≥ 1 個 VERIFIED 的 T0/T1 Claim 且影響已連結 Thesis;(c) 估值基礎區間變動超過閾值(預設 ±5%,≥ ±15% 另需 Gate);(d) 新增或解決矛盾。否則**不建立版本**。
+3. **何時建立新版本(「實質變化」定義,可調設定):** (a) 任一 Thesis 狀態或信心變動;(b) 新增 ≥ 1 個 VERIFIED 的 T0/T1/TD Claim 且影響已連結 Thesis;(c) 估值基礎區間變動超過閾值(預設 ±5%,≥ ±15% 另需 Gate);(d) 新增或解決矛盾。否則**不建立版本**。
 4. Diff 渲染成備忘錄的「與上版差異」段落(程式渲染,數字同樣用佔位符機制)。
-5. `engine.versions show <symbol> [--v N]`、`engine.versions diff <symbol> N M`。
+5. `cairn versions show <symbol> [--v N]`、`cairn versions diff <symbol> N M`。
 
 **測試:** 版本遞增與雜湊鏈;無變化不建立版本;各類變化觸發;diff 正確性;舊版可讀且不變。
 **驗收:** 不變條件 3、4 測試通過。
@@ -94,7 +95,7 @@ T-201 → T-202 → T-203
 **指令:**
 1. `engine/eval/replay.py`:`replay(symbol, as_of_list) -> ReplayReport`:對每個 as_of 計算可見 Claim 集、Metrics、Thesis 條件評估結果。
 2. `check_temporal(claims_or_versions, as_of)`(T-010 已有基礎):擴充至掃描**每個 research_version 引用的所有 Claim、Metrics 輸入、Thesis 連結**。
-3. 每日完整性任務 `engine.integrity.run`:hash chain 驗證 + 全部 research_version 的前視掃描 + 不變條件 1–6 的 SQL 檢查;結果寫 `audit_log`,失敗非零 exit。
+3. 每日完整性任務 `cairn integrity run`:hash chain 驗證 + 全部 research_version 的前視掃描 + 不變條件 1–6 的 SQL 檢查;結果寫 `audit_log`,失敗非零 exit。
 4. 重播一致性測試:對 5 個歷史 as_of,重播結果與「當時實際保存的 thesis_snapshot 的條件評估」比對(對確定性部分一致)。
 
 **測試/驗收:** 重播任意 as_of 前視違規 = 0;完整性任務可偵測人工植入的違規(測試用)。
@@ -134,7 +135,7 @@ T-201 → T-202 → T-203
 
 **目標:** 隔日續跑,不重複、不覆寫。
 
-**CLI:** `python -m engine.run daily --symbol 2330`
+**CLI:** `cairn run daily --symbol 2330`
 
 **流程:**
 ```

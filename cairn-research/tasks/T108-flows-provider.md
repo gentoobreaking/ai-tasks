@@ -3,12 +3,12 @@ github_issue: N/A
 title: 籌碼資料 provider(三大法人、融資融券,docs/data_sources/flows.md)
 type: feat
 priority: medium
-status: pending
+status: done
 depends_on:
 - T005-twse-tpex-provider
 assignee: "Step 5"
 created: 2026-11-22
-updated: 2026-11-22
+updated: 2026-11-24
 ---
 
 # T108 - 籌碼資料 provider

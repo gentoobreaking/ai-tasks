@@ -3,13 +3,13 @@ github_issue: N/A
 title: Claim Extractor(LLM 路徑)與文字擷取(text_artifact,逐字驗證)
 type: feat
 priority: high
-status: pending
+status: done
 depends_on:
 - T007-financials-parser
 - T101-llm-router
 assignee: "Step 5"
 created: 2026-11-22
-updated: 2026-11-22
+updated: 2026-11-24
 ---
 
 # T102 - Claim Extractor（LLM 路徑）與文字擷取

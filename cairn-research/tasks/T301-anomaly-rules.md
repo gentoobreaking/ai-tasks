@@ -3,12 +3,12 @@ github_issue: N/A
 title: 規則引擎與異常規則 R01–R10(engine/rules/,rules.yaml)
 type: feat
 priority: medium
-status: pending
+status: done
 depends_on:
 - T008-metrics-engine
 assignee: "Step 5"
 created: 2026-11-22
-updated: 2026-11-22
+updated: 2026-11-24
 ---
 
 # T301 - 規則引擎與異常規則 R01–R10

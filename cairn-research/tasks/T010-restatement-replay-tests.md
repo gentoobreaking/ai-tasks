@@ -3,13 +3,13 @@ github_issue: N/A
 title: 重編與 as_of 重播測試(前視違規=0,tests/integration/)
 type: test
 priority: high
-status: pending
+status: done
 depends_on:
 - T003-repository-api
 - T007-financials-parser
 assignee: "Step 5"
 created: 2026-11-22
-updated: 2026-11-22
+updated: 2026-11-23
 ---
 
 # T010 - 重編與 as_of 重播測試

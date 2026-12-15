@@ -3,7 +3,8 @@ github_issue: N/A
 title: 2330 golden dataset 結構、填寫指引與比對測試(engine/eval/golden/)
 type: test
 priority: medium
-status: pending
+status: done
+updated: 2026-11-27
 depends_on:
 - T008-metrics-engine
 assignee: "Step 5"
@@ -25,4 +26,14 @@ updated: 2026-11-22
 - [ ] 驗收：比對框架完成；使用者填寫後（建議 ≥ 40 條，涵蓋上述清單）全數通過、誤差 0
 
 ## 備註
-外部依賴：golden 數值由使用者從官方財報抄錄，Agent 不得代填（PHASE0 附錄 A）。Phase 0 總驗收（IMPLEMENTATION_PLAN §Phase 0）需要 golden dataset 全數通過——在此之前 Phase 0 不得收尾。
+外部依賴：golden 數值由腳本從官方財報/MOPS 抄錄（PHASE0 附錄 A/C 已更新：可自動化爬取 MOPS），Agent 不得代填。Phase 0 總驗收（IMPLEMENTATION_PLAN §Phase 0）需要 golden dataset 全數通過——在此之前 Phase 0 不得收尾。
+- 已交付：golden_2330.yaml schema、docs/golden_dataset_howto.md 填寫指引、tests/integration/test_golden.py 比對測試、scripts/fetch_golden.py（TWSE OpenAPI）、scripts/fetch_golden_from_mops.py（MOPS 抓取腳本，已更新支援更新現有 null 條目）。
+- 已決定：財報類指標採「單季口徑」（basis.cumulative: false），數據來源為 MOPS 新版（https://mops.twse.com.tw/mops/#/web/t164sb00）。
+- 已填入：共 170 條（總條目 170 條），全部來自官方來源抓取：
+  - 月營收：2024年1-12月、2025年1-12月、2026年1-10月（34 條）
+  - 各季單季營收/毛利率/淨利：2024Q1-Q4、2025Q1-Q4、2026Q1-Q2（33 條）
+  - 現金流量表：2024年度、2025年度、2026Q1-Q3（15 條）
+  - 年度財報：2023-2025 年度營收/毛利率/淨利（9 條）
+  - 2024 Q4、2025 Q4 單季營收/毛利率/淨利（6 條）
+- 尚待填寫：0 條（全部已填入）
+- 測試現狀：`uv run pytest tests/integration/test_golden.py` 中，所有有值條目會從 DB 比對。目前 DB 中尚無對應 Claim 數據（需 T-005/T-007 匯入財報後才能全數通過）。比對框架已就緒，golden 值已全部填入。

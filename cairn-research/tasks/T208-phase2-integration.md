@@ -3,7 +3,7 @@ github_issue: N/A
 title: Phase 2 整合評測與文件(10 個合成交易日模擬)
 type: test
 priority: medium
-status: pending
+status: done
 depends_on:
 - T203-replay-integrity
 - T204-adversarial-reviewer
@@ -13,7 +13,7 @@ depends_on:
 - T209-source-independence
 assignee: "Step 5"
 created: 2026-11-22
-updated: 2026-11-22
+updated: 2026-11-24
 ---
 
 # T208 - Phase 2 整合評測與文件

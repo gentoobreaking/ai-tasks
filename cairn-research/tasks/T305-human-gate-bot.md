@@ -3,12 +3,12 @@ github_issue: N/A
 title: Human Gate 與通知 Bot(Telegram,Notifier 介面,一次性 token)
 type: feat
 priority: medium
-status: pending
+status: done
 depends_on:
 - T201-thesis-fsm
 assignee: "Step 5"
 created: 2026-11-22
-updated: 2026-11-22
+updated: 2026-11-24
 ---
 
 # T305 - Human Gate 與通知 Bot

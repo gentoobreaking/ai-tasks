@@ -3,12 +3,12 @@ github_issue: N/A
 title: research_version 版本管理與 diff 產生(engine/versions/)
 type: feat
 priority: medium
-status: pending
+status: done
 depends_on:
 - T201-thesis-fsm
 assignee: "Step 5"
 created: 2026-11-22
-updated: 2026-11-22
+updated: 2026-11-24
 ---
 
 # T202 - 版本管理與 diff

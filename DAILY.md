@@ -1,6 +1,6 @@
-# 📅 Daily Dashboard - 2026-09-07
+# 📅 Daily Dashboard - 2026-12-15
 
-> 最後更新: 2026-09-07 20:08 · 自動生成
+> 最後更新: 2026-12-15 15:54 · 自動生成
 
 ---
 
@@ -8,11 +8,11 @@
 
 | 指標 | 數量 |
 |------|------|
-| 新增任務 | 15 |
-| 完成任務 | 6 |
+| 新增任務 | 8 |
+| 完成任務 | 5 |
 | 進行中 | 0 |
-| 待處理 | 15 |
-| 完成率 | 28% |
+| 待處理 | 4 |
+| 完成率 | 55% |
 
 ---
 
@@ -20,10 +20,10 @@
 
 | 指標 | 數值 |
 |------|------|
-| 今日完成速率 | 21 任務 |
-| 近 7 日速率 | 21 任務 |
-| 平均循環天數 | 0.3 天 |
-| 今日完成任務循環時間樣本 | 21 筆 |
+| 今日完成速率 | 9 任務 |
+| 近 7 日速率 | 9 任務 |
+| 平均循環天數 | 2.6 天 |
+| 今日完成任務循環時間樣本 | 9 筆 |
 
 ---
 
@@ -31,21 +31,14 @@
 
 | 專案 | 任務 | 標題 |
 | -- | -- | -- |
-| awesome-taiwan-ai-ecosystem | [T097-gap-analysis](https://github.com/gentoobreaking/ai-tasks/blob/main/awesome-taiwan-ai-ecosystem/tasks/T097-gap-analysis.md) | Crawler↔Spec 差距分析與補完清單（§64 DoD 阻塞項） |
-| awesome-taiwan-ai-ecosystem | [T098-persist-entities](https://github.com/gentoobreaking/ai-tasks/blob/main/awesome-taiwan-ai-ecosystem/tasks/T098-persist-entities.md) | Coordinator 主流程持久化 Entity 到 DB（P0-1 阻塞項） |
-| awesome-taiwan-ai-ecosystem | [T099-export-entitystore](https://github.com/gentoobreaking/ai-tasks/blob/main/awesome-taiwan-ai-ecosystem/tasks/T099-export-entitystore.md) | cmd/crawler runExport 改讀 EntityStore（P0-2 阻塞項） |
-| awesome-taiwan-ai-ecosystem | [T100-runtime-verifier-http](https://github.com/gentoobreaking/ai-tasks/blob/main/awesome-taiwan-ai-ecosystem/tasks/T100-runtime-verifier-http.md) | Runtime Verifier 補 SSE / streamable_http 傳輸握手（P1-1 阻塞項） |
-| awesome-taiwan-ai-ecosystem | [T101-discovery-keyword-split](https://github.com/gentoobreaking/ai-tasks/blob/main/awesome-taiwan-ai-ecosystem/tasks/T101-discovery-keyword-split.md) | GitHub KeywordMatrix 拆成兩階段 discovery，去除 MCP 字串依賴（DoD |
-| awesome-taiwan-ai-ecosystem | [T102-mcp-verified-state](https://github.com/gentoobreaking/ai-tasks/blob/main/awesome-taiwan-ai-ecosystem/tasks/T102-mcp-verified-state.md) | 加 MCPIdentityStatusVerified 第 5 個 enum（DoD |
-| awesome-taiwan-ai-ecosystem | [T103-registry-adapter-url](https://github.com/gentoobreaking/ai-tasks/blob/main/awesome-taiwan-ai-ecosystem/tasks/T103-registry-adapter-url.md) | 官方 MCP registry adapter URL 與可用性修補（P0-3） |
-| awesome-taiwan-ai-ecosystem | [T104-entity-schema-align](https://github.com/gentoobreaking/ai-tasks/blob/main/awesome-taiwan-ai-ecosystem/tasks/T104-entity-schema-align.md) | Entity schema 補 SourceReference.Primary 與 MCPIdentity.Related（§37 對齊） |
-| awesome-taiwan-ai-ecosystem | [T105-mcpmarket-default-disabled](https://github.com/gentoobreaking/ai-tasks/blob/main/awesome-taiwan-ai-ecosystem/tasks/T105-mcpmarket-default-disabled.md) | mcpmarket adapter 預設 disabled（Vercel WAF 永久失敗污染 log） |
-| awesome-taiwan-ai-ecosystem | [T106-schema-v2](https://github.com/gentoobreaking/ai-tasks/blob/main/awesome-taiwan-ai-ecosystem/tasks/T106-schema-v2.md) | schema/registry.json 升級到 v2.0（Entity wrapper） |
-| awesome-taiwan-ai-ecosystem | [T107-fp-rate-validation](https://github.com/gentoobreaking/ai-tasks/blob/main/awesome-taiwan-ai-ecosystem/tasks/T107-fp-rate-validation.md) | 用 migrator reclassify 561 legacy records 驗證 FP rate < 5%（§58 KPI） |
-| awesome-taiwan-ai-ecosystem | [T108-llm-fallback-wiring](https://github.com/gentoobreaking/ai-tasks/blob/main/awesome-taiwan-ai-ecosystem/tasks/T108-llm-fallback-wiring.md) | Classifier 接入 LLM fallback 主流程 |
-| awesome-taiwan-ai-ecosystem | [T109-evidence-based-classification](https://github.com/gentoobreaking/ai-tasks/blob/main/awesome-taiwan-ai-ecosystem/tasks/T109-evidence-based-classification.md) | Evidence-based classification 落實 spec §4.4 |
-| awesome-taiwan-ai-ecosystem | [T110-mcp-identity-evidence-weighting](https://github.com/gentoobreaking/ai-tasks/blob/main/awesome-taiwan-ai-ecosystem/tasks/T110-mcp-identity-evidence-weighting.md) | MCP Identity 實作 spec §27 evidence weighting |
-| awesome-taiwan-ai-ecosystem | [T111-data-library-guard](https://github.com/gentoobreaking/ai-tasks/blob/main/awesome-taiwan-ai-ecosystem/tasks/T111-data-library-guard.md) | Data Library / SDK / Infrastructure 防誤判（spec §22、§23、§48） |
+| cairn-research | [T404-test-suite-red-remediation](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T404-test-suite-red-remediation.md) | 修復全套測試紅燈：instrument 註冊、Thesis 反證重評、golden 資料依賴 |
+| cairn-research | [T405-thesis-claim-link-production-flow](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T405-thesis-claim-link-production-flow.md) | 修復 thesis_claim_link 無生產流程寫入（Thesis 版本建立時同步寫入支持/反對 Claim 連結） |
+| cairn-research | [T406-backfill-thesis-claim-links](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T406-backfill-thesis-claim-links.md) | 全量回填歷史 thesis_claim_link（為既有 thesis_version 補寫支持/反對 Claim 連結） |
+| cairn-research | [T407-llm-config-migrate-to-env](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T407-llm-config-migrate-to-env.md) | 將 llm.yaml 角色配置完整遷移到 .env |
+| cairn-research | [T408-00406a-etf-research-sources](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T408-00406a-etf-research-sources.md) | 擴充 00406A 主動式 ETF 研究來源資料（NAV、持股、權重、衍生品曝露） |
+| cairn-research | [T409-00406a-etf-data-sources](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T409-00406a-etf-data-sources.md) | 建立 00406A 主動式 ETF 專屬資料來源清單與採集欄位 |
+| cairn-research | [T410-00406a-research-questions](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T410-00406a-research-questions.md) | 補齊 00406A 四個關鍵研究問題與反對證據視角 |
+| cairn-research | [T411-hypothesis-card-version-history](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T411-hypothesis-card-version-history.md) | 落地假設卡（Hypothesis Card）與版本歷史機制（Scope v0.2） |
 
 ---
 
@@ -53,12 +46,11 @@
 
 | 專案 | 任務 | 標題 |
 | -- | -- | -- |
-| tw-prop-mcp | [T022-frontend](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-prop-mcp/tasks/T022-frontend.md) | Frontend — Search/Filter UI + Provider Toggle |
-| tw-prop-mcp | [T030-frontend-search](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-prop-mcp/tasks/T030-frontend-search.md) | Frontend — Parcel Search UI |
-| tw-prop-mcp | [T031-frontend-filter](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-prop-mcp/tasks/T031-frontend-filter.md) | Frontend — Transaction / Filter UI |
-| tw-prop-mcp | [T032-frontend-map](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-prop-mcp/tasks/T032-frontend-map.md) | Frontend — Map Interaction + Layers |
-| tw-prop-mcp | [T033-frontend-valuation](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-prop-mcp/tasks/T033-frontend-valuation.md) | Frontend — Valuation + Provenance UI |
-| tw-prop-mcp | [T034-frontend-state](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-prop-mcp/tasks/T034-frontend-state.md) | Frontend — State Management + Error Handling |
+| cairn-research | [T403-kpi-dashboard-alerts](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T403-kpi-dashboard-alerts.md) | 研究品質儀表板(KPI)與告警通道(對照 RESEARCH_LOOP §12) |
+| cairn-research | [T404-test-suite-red-remediation](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T404-test-suite-red-remediation.md) | 修復全套測試紅燈：instrument 註冊、Thesis 反證重評、golden 資料依賴 |
+| cairn-research | [T405-thesis-claim-link-production-flow](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T405-thesis-claim-link-production-flow.md) | 修復 thesis_claim_link 無生產流程寫入（Thesis 版本建立時同步寫入支持/反對 Claim 連結） |
+| cairn-research | [T406-backfill-thesis-claim-links](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T406-backfill-thesis-claim-links.md) | 全量回填歷史 thesis_claim_link（為既有 thesis_version 補寫支持/反對 Claim 連結） |
+| cairn-research | [T409-00406a-etf-data-sources](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T409-00406a-etf-data-sources.md) | 建立 00406A 主動式 ETF 專屬資料來源清單與採集欄位 |
 
 ---
 
@@ -66,14 +58,8 @@
 
 | 專案 | 任務 | 標題 | 優先 |
 | -- | -- | -- | -- |
-| awesome-taiwan-ai-ecosystem | [T097-gap-analysis](https://github.com/gentoobreaking/ai-tasks/blob/main/awesome-taiwan-ai-ecosystem/tasks/T097-gap-analysis.md) | Crawler↔Spec 差距分析與補完清單（§64 DoD 阻塞項） | high |
-| awesome-taiwan-ai-ecosystem | [T098-persist-entities](https://github.com/gentoobreaking/ai-tasks/blob/main/awesome-taiwan-ai-ecosystem/tasks/T098-persist-entities.md) | Coordinator 主流程持久化 Entity 到 DB（P0-1 阻塞項） | high |
-| awesome-taiwan-ai-ecosystem | [T099-export-entitystore](https://github.com/gentoobreaking/ai-tasks/blob/main/awesome-taiwan-ai-ecosystem/tasks/T099-export-entitystore.md) | cmd/crawler runExport 改讀 EntityStore（P0-2 阻塞項） | high |
-| awesome-taiwan-ai-ecosystem | [T100-runtime-verifier-http](https://github.com/gentoobreaking/ai-tasks/blob/main/awesome-taiwan-ai-ecosystem/tasks/T100-runtime-verifier-http.md) | Runtime Verifier 補 SSE / streamable_http 傳輸握手（P1-1 阻塞項） | high |
-| awesome-taiwan-ai-ecosystem | [T101-discovery-keyword-split](https://github.com/gentoobreaking/ai-tasks/blob/main/awesome-taiwan-ai-ecosystem/tasks/T101-discovery-keyword-split.md) | GitHub KeywordMatrix 拆成兩階段 discovery，去除 MCP 字串依賴（DoD | high |
-| awesome-taiwan-ai-ecosystem | [T102-mcp-verified-state](https://github.com/gentoobreaking/ai-tasks/blob/main/awesome-taiwan-ai-ecosystem/tasks/T102-mcp-verified-state.md) | 加 MCPIdentityStatusVerified 第 5 個 enum（DoD | high |
-| awesome-taiwan-ai-ecosystem | [T107-fp-rate-validation](https://github.com/gentoobreaking/ai-tasks/blob/main/awesome-taiwan-ai-ecosystem/tasks/T107-fp-rate-validation.md) | 用 migrator reclassify 561 legacy records 驗證 FP rate < 5%（§58 KPI） | high |
-| awesome-taiwan-ai-ecosystem | [T108-llm-fallback-wiring](https://github.com/gentoobreaking/ai-tasks/blob/main/awesome-taiwan-ai-ecosystem/tasks/T108-llm-fallback-wiring.md) | Classifier 接入 LLM fallback 主流程 | high |
+| cairn-research | [T410-00406a-research-questions](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T410-00406a-research-questions.md) | 補齊 00406A 四個關鍵研究問題與反對證據視角 | high |
+| cairn-research | [T411-hypothesis-card-version-history](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T411-hypothesis-card-version-history.md) | 落地假設卡（Hypothesis Card）與版本歷史機制（Scope v0.2） | high |
 
 ---
 
@@ -87,21 +73,10 @@ _無_
 
 | 專案 | 任務 | 標題 | 優先 |
 | -- | -- | -- | -- |
-| awesome-taiwan-ai-ecosystem | [T097-gap-analysis](https://github.com/gentoobreaking/ai-tasks/blob/main/awesome-taiwan-ai-ecosystem/tasks/T097-gap-analysis.md) | Crawler↔Spec 差距分析與補完清單（§64 DoD 阻塞項） | high |
-| awesome-taiwan-ai-ecosystem | [T098-persist-entities](https://github.com/gentoobreaking/ai-tasks/blob/main/awesome-taiwan-ai-ecosystem/tasks/T098-persist-entities.md) | Coordinator 主流程持久化 Entity 到 DB（P0-1 阻塞項） | high |
-| awesome-taiwan-ai-ecosystem | [T099-export-entitystore](https://github.com/gentoobreaking/ai-tasks/blob/main/awesome-taiwan-ai-ecosystem/tasks/T099-export-entitystore.md) | cmd/crawler runExport 改讀 EntityStore（P0-2 阻塞項） | high |
-| awesome-taiwan-ai-ecosystem | [T100-runtime-verifier-http](https://github.com/gentoobreaking/ai-tasks/blob/main/awesome-taiwan-ai-ecosystem/tasks/T100-runtime-verifier-http.md) | Runtime Verifier 補 SSE / streamable_http 傳輸握手（P1-1 阻塞項） | high |
-| awesome-taiwan-ai-ecosystem | [T101-discovery-keyword-split](https://github.com/gentoobreaking/ai-tasks/blob/main/awesome-taiwan-ai-ecosystem/tasks/T101-discovery-keyword-split.md) | GitHub KeywordMatrix 拆成兩階段 discovery，去除 MCP 字串依賴（DoD | high |
-| awesome-taiwan-ai-ecosystem | [T102-mcp-verified-state](https://github.com/gentoobreaking/ai-tasks/blob/main/awesome-taiwan-ai-ecosystem/tasks/T102-mcp-verified-state.md) | 加 MCPIdentityStatusVerified 第 5 個 enum（DoD | high |
-| awesome-taiwan-ai-ecosystem | [T107-fp-rate-validation](https://github.com/gentoobreaking/ai-tasks/blob/main/awesome-taiwan-ai-ecosystem/tasks/T107-fp-rate-validation.md) | 用 migrator reclassify 561 legacy records 驗證 FP rate < 5%（§58 KPI） | high |
-| awesome-taiwan-ai-ecosystem | [T108-llm-fallback-wiring](https://github.com/gentoobreaking/ai-tasks/blob/main/awesome-taiwan-ai-ecosystem/tasks/T108-llm-fallback-wiring.md) | Classifier 接入 LLM fallback 主流程 | high |
-| awesome-taiwan-ai-ecosystem | [T103-registry-adapter-url](https://github.com/gentoobreaking/ai-tasks/blob/main/awesome-taiwan-ai-ecosystem/tasks/T103-registry-adapter-url.md) | 官方 MCP registry adapter URL 與可用性修補（P0-3） | medium |
-| awesome-taiwan-ai-ecosystem | [T104-entity-schema-align](https://github.com/gentoobreaking/ai-tasks/blob/main/awesome-taiwan-ai-ecosystem/tasks/T104-entity-schema-align.md) | Entity schema 補 SourceReference.Primary 與 MCPIdentity.Related（§37 對齊） | medium |
-| awesome-taiwan-ai-ecosystem | [T109-evidence-based-classification](https://github.com/gentoobreaking/ai-tasks/blob/main/awesome-taiwan-ai-ecosystem/tasks/T109-evidence-based-classification.md) | Evidence-based classification 落實 spec §4.4 | medium |
-| awesome-taiwan-ai-ecosystem | [T110-mcp-identity-evidence-weighting](https://github.com/gentoobreaking/ai-tasks/blob/main/awesome-taiwan-ai-ecosystem/tasks/T110-mcp-identity-evidence-weighting.md) | MCP Identity 實作 spec §27 evidence weighting | medium |
-| awesome-taiwan-ai-ecosystem | [T111-data-library-guard](https://github.com/gentoobreaking/ai-tasks/blob/main/awesome-taiwan-ai-ecosystem/tasks/T111-data-library-guard.md) | Data Library / SDK / Infrastructure 防誤判（spec §22、§23、§48） | medium |
-| awesome-taiwan-ai-ecosystem | [T105-mcpmarket-default-disabled](https://github.com/gentoobreaking/ai-tasks/blob/main/awesome-taiwan-ai-ecosystem/tasks/T105-mcpmarket-default-disabled.md) | mcpmarket adapter 預設 disabled（Vercel WAF 永久失敗污染 log） | low |
-| awesome-taiwan-ai-ecosystem | [T106-schema-v2](https://github.com/gentoobreaking/ai-tasks/blob/main/awesome-taiwan-ai-ecosystem/tasks/T106-schema-v2.md) | schema/registry.json 升級到 v2.0（Entity wrapper） | low |
+| cairn-research | [T410-00406a-research-questions](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T410-00406a-research-questions.md) | 補齊 00406A 四個關鍵研究問題與反對證據視角 | high |
+| cairn-research | [T411-hypothesis-card-version-history](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T411-hypothesis-card-version-history.md) | 落地假設卡（Hypothesis Card）與版本歷史機制（Scope v0.2） | high |
+| cairn-research | [T407-llm-config-migrate-to-env](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T407-llm-config-migrate-to-env.md) | 將 llm.yaml 角色配置完整遷移到 .env | medium |
+| cairn-research | [T408-00406a-etf-research-sources](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T408-00406a-etf-research-sources.md) | 擴充 00406A 主動式 ETF 研究來源資料（NAV、持股、權重、衍生品曝露） | medium |
 
 ---
 

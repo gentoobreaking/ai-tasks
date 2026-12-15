@@ -25,7 +25,7 @@ Source → Evidence(原始快照) → Claim(原子主張) → Thesis(假設) →
 ## 3. Schema(PostgreSQL)
 
 ```sql
-CREATE TYPE source_tier AS ENUM ('T0','T1','T2','T3');
+CREATE TYPE source_tier AS ENUM ('T0','T1','TD','T2','T3');  -- TD=開放資料(降級來源),見 DATA_SOURCES_SPEC §2
 CREATE TYPE claim_status AS ENUM ('PROPOSED','VERIFIED','REJECTED','SUPERSEDED','INSUFFICIENT_DATA');
 CREATE TYPE extraction_method AS ENUM ('parser','llm','manual');
 
@@ -51,9 +51,10 @@ CREATE TABLE evidence (
   published_at     timestamptz NOT NULL,
   retrieved_at     timestamptz NOT NULL,
   content_hash     text NOT NULL,              -- sha256 of raw snapshot
-  snapshot_uri     text NOT NULL,              -- object storage path
+  snapshot_uri     text,                       -- object storage path;snapshot_policy=derived_only 時為 NULL(見 DATA_SOURCES_SPEC §3.6)
   supersedes       uuid REFERENCES evidence,   -- 重編/更正
   untrusted_flags  text[] DEFAULT '{}',        -- 例如 'possible_prompt_injection'
+  meta             jsonb NOT NULL DEFAULT '{}',-- served_by, fallback_depth, published_at_estimated 等
   CHECK (retrieved_at >= published_at - interval '1 day')
 );
 CREATE UNIQUE INDEX ON evidence (source_id, source_url, content_hash);
@@ -212,14 +213,38 @@ CHALLENGED ──反證被駁回/解決──▶ SUPPORTED 或 UNDER_REVIEW
 
 ### 信心等級(規則,不由 LLM 自評)
 - **HIGH**:≥2 個獨立來源的 VERIFIED 支持 Claim,其中 ≥1 來自 T0/T1;已完成反證回合;無 OPEN 矛盾
-- **MEDIUM**:≥1 個 T0/T1 的 VERIFIED 支持 Claim;已完成反證回合
+- **MEDIUM**:≥1 個 T0/T1 的 VERIFIED 支持 Claim;**或**≥2 個獨立 TD 叢集的 VERIFIED 支持 Claim 且交叉驗證一致 [暫定];已完成反證回合
+- 僅有單一 TD 來源者為 LOW
 - **LOW**:其餘
 
 ## 6. 不變條件(Invariants,供測試)
 
-1. 任何 VERIFIED 數值 Claim 的 `evidence.source_id` tier ∈ {T0,T1}。
+1. 任何 VERIFIED 數值 Claim 的 `evidence.source_id` tier ∈ {T0,T1,TD};tier 為 TD 者 `basis.data_grade='open_data'`。
 2. 任何 Research Version 引用的 Claim,其 `evidence.published_at <= research_version.as_of`。
 3. Memo 中每一個數字都能對應到一個 VERIFIED Claim 或 Metrics Engine 輸出(含輸入 Claim 清單)。
 4. 同一 `(symbol, metric, period, basis)` 的 VERIFIED Claim 若數值差異超過容差且無 `supersedes`,必須存在 contradiction 記錄。
 5. `thesis_version` 雜湊鏈完整。
 6. 任何 Thesis 狀態變更都有 `change_reason` 與至少一筆 `thesis_claim_link`。
+
+## 7. 全表索引與 migration 規則
+
+本文件 §3 只定義最初的資料表;其後各階段新增的表分散在各文件。下表是**全表索引**(新增表時須同步更新)。**migration 檔案是 schema 的單一真相;文件只固定檔名,序號依合併順序由 runner 分配。**
+
+| 表 | 階段 | 定義位置 |
+|----|------|----------|
+| source、evidence、claim、thesis、thesis_version、thesis_claim_link、contradiction、research_task、research_version、prediction、audit_log | Phase 0 | 本文件 §3 |
+| instrument、etf_profile、trading_calendar、watchlist_entry | Phase 0 | SCOPE_v0.2 §3.1、PHASE0 T-001 |
+| data_gap(欄位於實作時定義並回寫)、source_attempt(寫入 audit_log,無獨立表) | Phase 0 | DATA_SOURCES_SPEC §3.6、PHASE0 T-004 |
+| llm_call、text_artifact | Phase 1 | PHASE1 §0.2 |
+| evidence_flag | Phase 1 | PHASE1 T-104 |
+| gate_request、run_state、run_log、valuation_assumption_set、thesis_proposal | Phase 2 | PHASE2 §0.1 |
+| evidence_cluster | Phase 2 | PHASE2 T-209 |
+| signal、task_event、explanation_candidate;research_task 增欄 | Phase 3 | PHASE3 §0.2 |
+| research_task 租約欄位(lease_owner、lease_expires_at、attempts、max_attempts、contract_version) | Phase 3 | CONTROL_PLANE_CONTRACT §3 |
+| briefing、market_context | M2、M5 | SCOPE_v0.2 §8.5、§4 |
+| quant_hypothesis(欄位於實作時定義並回寫) | M9 | SCOPE_v0.2 §9 |
+
+補充:
+- stance 的前向追蹤使用既有 `prediction` 表(`target_metric='stance:<symbol>'`),見 SCOPE_v0.2 §8.4。
+- **Phase 0 已固定的 migration:** `0001_init_types`、`0002_core_tables`、`0003_thesis_tables`、`0004_ops_tables`、`0005_seed_sources`、`0006_append_only`、`0007_seed_instruments`;其後依合併順序分配序號。
+- 名詞與「缺資料」狀態對照見 GLOSSARY.md。

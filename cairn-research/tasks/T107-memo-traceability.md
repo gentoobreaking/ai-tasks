@@ -3,12 +3,12 @@ github_issue: N/A
 title: Memo 追溯率檢查器(100% 規則,TraceReport)
 type: feat
 priority: high
-status: pending
+status: done
 depends_on:
 - T106-synthesizer-renderer
 assignee: "Step 5"
 created: 2026-11-22
-updated: 2026-11-22
+updated: 2026-11-24
 ---
 
 # T107 - Memo 追溯率檢查器

@@ -3,21 +3,22 @@
 版本:v0.1(**初版,多處為暫定設計,實作中必須依實測修正**)　範圍:T-301 ~ T-307
 前置:Phase 2 驗收完成。全域規則沿用 PHASE0_TASKS.md §0、PHASE1_TASKS.md §0.1。
 標記:`[暫定]` = 數值/選擇需實測校準;`[待決]` = 需人工決定。
+名詞:任務層的「候選解釋」(`explanation_candidate`)不同於 Thesis(長期假設帳本),見 GLOSSARY.md。
 
 ## 0. Phase 3 目標與架構決策
 
 **目標:** 系統能自己發現異常 → 提出可驗證的研究問題 → 在預算內蒐證與找反證 → 提案更新假設,全程可稽核且不失控。
 
-### 0.1 Control Plane(TypeScript)與 Python 的分工 [暫定]
+### 0.1 Control Plane(TypeScript)與 Python 的分工 [暫定](介面契約見 CONTROL_PLANE_CONTRACT.md;TS 專案於本 Phase 開始時才建立)
 - **Control Plane(TS):** 排程、任務佇列所有權、預算硬上限、Human Gate 與 Bot、稽核匯總、對 worker 的啟停。
-- **Python Research Engine worker:** 以 `python -m engine.worker` 執行,從 PostgreSQL 佇列領取任務(`FOR UPDATE SKIP LOCKED`),在預算內執行,更新狀態。
+- **Python Research Engine worker:** 以 `cairn worker` 執行,從 PostgreSQL 佇列領取任務(`FOR UPDATE SKIP LOCKED`),在預算內執行,更新狀態。
 - **通訊方式:** 透過 PostgreSQL(任務表、`task_event` 事件表)與 worker 的 stdout JSON 事件;不建立額外 RPC 服務。
 - **預算雙層強制:** (1) worker 內 `BudgetGuard` 每次 LLM/工具呼叫前檢查;(2) Control Plane 以 `wall_seconds` 逾時終止 worker 並以 `llm_call` 表彙總 token/費用強制每日上限。
 
 ### 0.2 新增 migrations
-- `0013_signal.sql`:`signal(signal_id, rule_id, symbol, period_end, severity, data jsonb, input_claim_ids uuid[], dedup_key, as_of, created_at)`;append-only
-- `0014_task_events.sql`:`task_event(event_id, task_id, ts, type, detail jsonb)`;`research_task` 增加 `parent_task_id`、`depth`、`signal_ids`、`cooldown_until`、`budget_used jsonb`、`abandon_reason`
-- `0015_hypothesis.sql`:`hypothesis(hypothesis_id, task_id, statement, would_support jsonb, would_refute jsonb, status, created_at)`
+- `<序號>_signal.sql`:`signal(signal_id, rule_id, symbol, period_end, severity, data jsonb, input_claim_ids uuid[], dedup_key, as_of, created_at)`;append-only
+- `<序號>_task_events.sql`:`task_event(event_id, task_id, ts, type, detail jsonb)`;`research_task` 增加 `parent_task_id`、`depth`、`signal_ids`、`cooldown_until`、`budget_used jsonb`、`abandon_reason`
+- `<序號>_explanation_candidate.sql`:`explanation_candidate(candidate_id, task_id, statement, would_support jsonb, would_refute jsonb, status, created_at)`
 - (沿用 Phase 2 的 `gate_request`、`thesis_proposal`)
 
 ### 0.3 執行順序
@@ -94,7 +95,7 @@ Signal = {rule_id, symbol, period_end, severity(P0..P3), data{指標值與閾值
   "signal_refs": ["<signal_id>"],
   "gap_refs": ["<gap_id>"],
   "question": "應收帳款成長是否高於營收成長?是否代表收款週期拉長?",
-  "hypotheses": [{
+  "explanations": [{
     "statement": "收款週期拉長",
     "would_support": ["ar_days 連續上升", "營運現金流/淨利下降"],
     "would_refute": ["應收集中於單一季出貨高峰", "期後回款正常"]
@@ -117,7 +118,7 @@ Signal = {rule_id, symbol, period_end, severity(P0..P3), data{指標值與閾值
    同優先級內以 score 排序;權重係數由 T-306 檢視後調整,並更新 RESEARCH_LOOP.md。
 6. 預算依優先級與任務類型從 `budgets.yaml` 配置(P0 較高)。
 7. 一次 Planner 呼叫最多產生 N 個任務(預設 5);超出者依 score 截斷。
-8. 建立 `research_task`(status=QUEUED)與 `hypothesis` 紀錄;`task_event` 記錄來源 Signal/Gap。
+8. 建立 `research_task`(status=QUEUED)與 `explanation_candidate` 紀錄;`task_event` 記錄來源 Signal/Gap。
 
 **測試(FakeLLM):** 各 Gap 判定;列舉外動作被丟棄;優先級不受 LLM 影響;dedup 與冷卻期;截斷;分數計算。
 **驗收:** 人工評分(見 T-306 評分表)通過。
@@ -140,7 +141,7 @@ Signal = {rule_id, symbol, period_end, severity(P0..P3), data{指標值與閾值
 4. `completion_criteria` 評估器(程式):
    - `numeric_validation_passed`:任務內新 Claim 全數通過 T-103 且 V04 重算一致
    - `evidence_sources_attached`:每個 finding 至少一個 VERIFIED Claim
-   - `alternative_explanations_reviewed (>=N)`:hypotheses 中 `status` 為 supported/refuted/undetermined 的數量 ≥ N
+   - `alternative_explanations_reviewed (>=N)`:explanations 中 `status` 為 supported/refuted/undetermined 的數量 ≥ N
    - `thesis_impact_assessed`:已產生 Thesis 提案或明確「無影響」記錄(含理由與引用)
 5. 未完成即停止 → `ABANDONED`,把未解問題寫為 Gap(`ABANDONED_TASK`)供下次分析。
 
@@ -172,7 +173,7 @@ Signal = {rule_id, symbol, period_end, severity(P0..P3), data{指標值與閾值
   1. basis 不同(合併/個體、累計/單季、單位)→ `definition`
   2. 期間不一致 → `period`
   3. 其中一筆 `supersedes` 另一筆的 Evidence → `restatement`
-  4. 一筆為 T0/T1、另一筆為 T2/T3 且差異超過容差 → `source_error`(較低 tier 視為可疑)
+  4. 一筆為 T0/T1、另一筆為 TD/T2/T3 且差異超過容差 → `source_error`(較低 tier 視為可疑;TD 與 T0/T1 的差異同時計入 TD 來源的品質監控)
   5. 其餘 → `unknown`
 - `definition|period|restatement|source_error` 可由程式標 `RESOLVED` 並附說明;`unknown` 保持 OPEN。
 
@@ -183,7 +184,7 @@ Signal = {rule_id, symbol, period_end, severity(P0..P3), data{指標值與閾值
 ```
 2. **程式檢查:** 兩 Claim 存在、VERIFIED、同 symbol、期間重疊。
 3. **確認:** reviewer(異質模型)獨立判斷是否真為矛盾;兩者皆同意 → 建立 `contradiction(detected_by='llm', cause='unknown', status='OPEN')`。
-4. `real_divergence`:無法由程式或 Reviewer 解決者,衍生 hypothesis 任務(受 T-303 限制),目標是找「可區分不同解釋的關鍵資料」。
+4. `real_divergence`:無法由程式或 Reviewer 解決者,衍生知識缺口(gap-driven)任務(受 T-303 限制),目標是找「可區分不同解釋的關鍵資料」。
 5. 備忘錄必列出 OPEN 矛盾,不得合併掩蓋(Phase 1 已規定,此處強化測試)。
 
 **測試:** 反證回合完整性檢查;cause 分類每條規則;語意矛盾需雙模型確認;不存在的 claim_id 丟棄;OPEN 矛盾出現在備忘錄。

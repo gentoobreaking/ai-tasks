@@ -3,12 +3,12 @@ github_issue: N/A
 title: Thesis FSM、條件 DSL 評估器、信心規則與 Gate CLI(engine/thesis/)
 type: feat
 priority: medium
-status: pending
+status: done
 depends_on:
 - T103-deterministic-validator
 assignee: "Step 5"
 created: 2026-11-22
-updated: 2026-11-22
+updated: 2026-11-24
 ---
 
 # T201 - Thesis FSM、條件評估器、信心規則

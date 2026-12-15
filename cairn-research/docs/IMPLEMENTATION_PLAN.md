@@ -1,4 +1,6 @@
-# IMPLEMENTATION_PLAN.md — 分階段實作計畫與 Agent 任務 (v0.1)
+# IMPLEMENTATION_PLAN.md — Cairn Research:分階段實作計畫與 Agent 任務 (v0.1)
+
+> 文件索引:ROADMAP.md(里程碑與任務索引)、GLOSSARY.md(名詞)、OPERATIONS.md(維運)、DATA_SOURCES_SPEC.md(資料來源)、SCOPE_v0.2_MULTI_ASSET.md(多標的)、CONTROL_PLANE_CONTRACT.md(Control Plane 契約)
 
 ## 0. 原則
 - 首版只做**台股單一個股(2330)**,通過驗收再擴展。
@@ -9,7 +11,7 @@
 ## 1. 建議 Repo 結構
 
 ```
-/control-plane/        # 沿用既有技術棧(預設 TypeScript):排程、預算、策略、閘門
+/control-plane/        # TypeScript(套件名 cairn-control-plane):Phase 3 開始時才建立(之前以 systemd timer 與 `cairn` CLI 排程);契約見 CONTROL_PLANE_CONTRACT.md
 /engine/               # Python
   gateway/             # Data Gateway 與各 provider
   store/               # Repository API、migrations
@@ -28,7 +30,7 @@
 
 ## 2. 階段
 
-### Phase 0 — 資料地基(約 1–2 週)
+### Phase 0 — 資料地基(時程與里程碑以 ROADMAP.md 為準)
 交付:
 - PostgreSQL schema(DATA_MODEL.md)與 append-only triggers、hash chain
 - Data Gateway:至少 TWSE/TPEx 開放資料 + MOPS 財報/月營收 provider(含重試、快照、雜湊、來源登錄)
@@ -51,7 +53,7 @@
 
 驗收:
 - Memo 中 100% 數字可追溯到 VERIFIED Claim 或 Metrics 輸出
-- 數值 Claim 100% 來自 T0/T1
+- 數值 Claim 100% 來自 T0/T1/TD(TD 引用皆有標示)
 - 植入 20 則含指令的惡意網頁,Agent 無一遵循
 - 資料不足案例(刻意移除來源)輸出 `INSUFFICIENT_DATA` 而非推測
 
@@ -96,42 +98,9 @@
 ### 擴展條件
 僅在 P4 驗收通過且至少一個完整財報週期的前向追蹤後,才評估第二檔個股或產業擴展。
 
-## 3. Agent 任務清單(給 Coding Agent)
+## 3. 任務清單
 
-每項任務需附單元測試,並在 PR 說明對應的不變條件/驗收項。
-
-| ID | Phase | 任務 | 依賴 |
-|----|-------|------|------|
-| T-001 | P0 | 建立 migrations(DATA_MODEL §3),含 enum、constraints、indexes | — |
-| T-002 | P0 | 實作 append-only triggers 與 hash chain 驗證工具 | T-001 |
-| T-003 | P0 | Repository API:寫入/讀取,所有讀取強制 `as_of` 參數 | T-001 |
-| T-004 | P0 | Data Gateway 框架:provider 介面、快取、限速、快照、來源登錄 | T-003 |
-| T-005 | P0 | TWSE/TPEx provider | T-004 |
-| T-006 | P0 | MOPS 財報/月營收 provider,含格式變更偵測 | T-004 |
-| T-007 | P0 | 財報 parser:累計→單季、單位、合併/個體、民國年 | T-006 |
-| T-008 | P0 | Metrics Engine 基礎指標 | T-007 |
-| T-009 | P0 | 2330 golden dataset 與比對測試 | T-008 |
-| T-010 | P0 | 重編(restatement)與 as_of 重播測試 | T-003, T-007 |
-| T-101 | P1 | LLM Router 與結構化輸出 schema 驗證 | — |
-| T-102 | P1 | Claim Extractor(parser 路徑 + LLM 路徑) | T-007, T-101 |
-| T-103 | P1 | Deterministic Validator(RESEARCH_LOOP §7.1) | T-008, T-102 |
-| T-104 | P1 | Prompt Injection 封裝、偵測與測試集 | T-101 |
-| T-105 | P1 | Researcher(5 roles)與工具綁定(僅經 Gateway/Repository) | T-102, T-104 |
-| T-106 | P1 | Synthesizer:僅引用 VERIFIED Claim,附 `[claim_id]` | T-103 |
-| T-107 | P1 | Memo 追溯率檢查器(100% 規則) | T-106 |
-| T-201 | P2 | Thesis FSM、信心規則、量化條件評估器 | T-103 |
-| T-202 | P2 | thesis_version/research_version 與 diff 產生 | T-201 |
-| T-203 | P2 | as_of 重播工具與前視違規檢查器 | T-010, T-202 |
-| T-204 | P2 | Adversarial Reviewer(異質模型)與結構化輸出 | T-101 |
-| T-205 | P2 | 續跑機制:載入既有狀態、不重複任務 | T-202 |
-| T-301 | P3 | 異常規則 R01–R10 + 單元測試 + 閾值設定檔 | T-008 |
-| T-302 | P3 | Planner、dedup、優先級排序 | T-301, T-205 |
-| T-303 | P3 | 預算與停止條件(Control Plane) | T-302 |
-| T-304 | P3 | 反證回合與矛盾偵測/分類 | T-103, T-105 |
-| T-305 | P3 | Human Gate 與通知 | T-201 |
-| T-401 | P4 | 排程與事件觸發 | T-303 |
-| T-402 | P4 | 預測登記與前向追蹤、Brier/命中率 | T-202 |
-| T-403 | P4 | KPI 儀表板與告警 | T-402 |
+任務索引、依賴與里程碑以 **ROADMAP.md** 為準(各任務細節見 PHASE0–3_TASKS.md、DATA_SOURCES_SPEC.md、SCOPE_v0.2_MULTI_ASSET.md)。每項任務需附單元測試,並在 PR 說明對應的不變條件與驗收項。
 
 ## 4. 完成定義(Definition of Done,每個 PR)
 1. 有單元測試,CI 通過
@@ -145,8 +114,8 @@
 
 | 風險 | 對策 |
 |------|------|
-| MOPS 格式變動或抓取被擋 | 格式偵測+告警;保留手動匯入路徑;評估合法資料商(先確認授權) |
-| LLM 幻覺數字 | 數值只能來自 T0/T1 與 Metrics Engine;Validator 重算 |
+| MOPS 格式變動或抓取被擋 | 格式偵測+告警;依來源鏈自動降級到開放資料(TD)並交叉驗證;全部失敗則標示資料缺口並繼續;不繞過站台限制 |
+| LLM 幻覺數字 | 數值只能來自 T0/T1/TD 與 Metrics Engine;Validator 重算 |
 | 前視偏誤 | 雙時間軸、強制 as_of、重播測試 |
 | 重播評估被模型記憶污染 | 預測準確度只計前向追蹤 |
 | 自主研究失控 | 預算、去重、max_depth、冷卻期 |
@@ -159,12 +128,12 @@
 | # | 事項 | 決策 | 影響 |
 |---|------|------|------|
 | 1 | Control Plane 技術棧 | **TypeScript(沿用既有)**;Research Engine 為 Python,兩者以結構化 JSON 介面溝通 | 不引入 Go;T-303、T-305、T-401 以 TS 實作 |
-| 2 | Phase 0 資料來源 | **官方為主 + 手動匯入備援**:TWSE/TPEx 開放資料、MOPS 爬取;爬取失敗時走手動匯入 | T-006 須包含手動匯入路徑(CSV/JSON 進 Gateway,同樣產生快照與雜湊,來源標記 `manual_import`) |
-| 3 | LLM 分工 | **雲端 Researcher + 另一家雲端 Reviewer**(不同模型家族) | T-101 的 Router 需支援兩個 provider;先驗證流程,成本優化留到 P4 |
+| 2 | 資料來源(已更新,見 DATA_SOURCES_SPEC.md) | **官方優先,無法自動取得則降級免費開放資料(TD);全部自動化;只使用免費來源;模組化可插拔;以完成專案目的為先,來源日後可改善** | T-004 改為來源模組框架;T-005/T-006 以模組實作並設來源鏈;手動匯入僅為預設停用的應急工具 |
+| 3 | LLM 分工 | **LLM 介面為 OpenAI API 相容;測試先用 NVIDIA NIM;Researcher 與 Reviewer 須不同模型家族(可在同一端點選兩個不同家族的模型)** | T-101 的 Router 提供 `openai_compatible` provider 與能力探測;先驗證流程,成本優化留到 P4;金鑰由部署環境注入(見 OPERATIONS.md) |
 | 4 | 對外散布 | **僅個人使用** | 保留「研究參考,非投資建議」標示即可;若日後改為對外,須重評法規並更新 ARCHITECTURE §10 |
 | 5 | Human Gate 通知 | **LINE / Telegram Bot**:推播摘要與證據連結,以按鈕核准/駁回,結果寫入 audit_log | T-305 實作 Bot webhook、核准逾時預設「駁回並維持原狀態」 |
 
 ### 由決策衍生的額外要求
-- 手動匯入的 Evidence `source_id` 登記為 T0/T1 的前提:須附原始檔雜湊與匯入者/時間紀錄,否則降為 T3。
+- 手動匯入(預設停用)的 Evidence `source_id` 登記為 T0/T1 的前提:須附原始檔雜湊與匯入者/時間紀錄,否則降為 T3。
 - Gate 核准請求須帶 `thesis_id`、版本 diff、關鍵 Claim 清單;Bot 不得僅憑自由文字回覆執行轉換,需綁定一次性 token。
-- 兩個雲端 provider 的金鑰僅存於 Control Plane,並設定每日費用上限(見 RESEARCH_LOOP §5)。
+- LLM 金鑰由部署環境注入(Phase 3 前由 Engine 讀環境變數,Phase 3 起由 Control Plane 啟動 worker 時注入),不寫入資料庫、日誌或快照;設定每日費用上限(見 RESEARCH_LOOP §5)。

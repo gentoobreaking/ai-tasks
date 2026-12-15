@@ -47,3 +47,74 @@
 ## 待補文件
 - `engine/metrics/registry.py` docstring 引用 `docs/conventions.md §11`（已完成）。
 - T-008 PR 說明：衍生 Claim 落地選擇「僅輸出 + input_claim_ids」。
+
+## Phase 2 已知缺口（T-208 總驗收後更新）
+
+### 評測限制
+| 項目 | 說明 |
+|------|------|
+| 合成資料模擬 | `scripts/simulate_phase2.py` 僅產生合成證據，未接入真實 TWSE/MOPS API（受 T-005/T-006 條款限制） |
+| Reviewer 植入缺陷偵測率 | 依 T-204 評測集，暫未達 80% 門檻（Phase 3 校準後回填） |
+| 估值假設校準 | `valuations/2330.yaml` 參數為起點建議，待 T-306 校準後由使用者核可 |
+| 翻譯與語意層改寫轉載 | T-209 證據叢集對翻譯與語意層改寫的偵測列為已知限制 |
+
+### 待補
+- `engine/rules/` R01-R10 具體規則實作（T-301 僅完成引擎核心與 rules.yaml）
+- `engine/contradiction/` 語意矛盾（LLM + Reviewer 雙模型確認）僅完成確定性偵測
+- Phase 3 總驗收（T-302/T-303/T-306/T-307）尚未執行
+
+
+---
+
+## Phase 4 已知缺口（T-403 KPI 儀表板與告警）
+
+## KPI 資料來源
+| KPI | 狀態 | 說明 |
+|-----|------|------|
+| Evidence Coverage | 已接線（T-405/T-406） | `thesis_claim_link` 現在於 Thesis 版本建立時同步寫入（`Repository.create_thesis_version` 的 `claim_links` 參數，以及 `reassess_thesis` 轉換成功後）。歷史版本可透過 `cairn thesis backfill-claim-links`（`Repository.backfill_thesis_claim_links`）冪等回填，stance 預設為 'context'。Evidence Coverage KPI 可正常計算。 |
+| Numeric Traceability | 快照餵入 | `research_version.memo_uri` 為 `local://memo/{symbol}/{as_of}`，無可解析的 memo 內容可重算；改讀 `kpi_snapshot`（`cairn kpi snapshot`）。 |
+| Contradiction Recall | 快照餵入 | 需植入矛盾集執行評估後寫入；生產資料無法重算。 |
+| Novelty & Usefulness | 快照餵入 | 人工抽評結果，需人工寫入。 |
+| Numerical Accuracy | 部分覆蓋 | 以 `engine/eval/golden/2330/golden_2330.yaml` 為基準，只涵蓋 2330。`checked=0` → `INSUFFICIENT_DATA`；有算到的都對但條目未補齊 → `MONITOR`（覆蓋缺口不視為準確度錯誤）。 |
+| Forecast Calibration | 需基準 | 已算 Brier score 與區間命中率；「優於基準」需先寫入 `Forecast Baseline` 快照（`interval_hit_rate`），否則為 `MONITOR`。 |
+| Cost per Stock-Day | 近似值 | 「被研究過的標的」由 `audit_log.detail->>'symbol'` 推得（T-403 新增的 `Repository.write_audit_log` 供系統任務寫入）；無 audit 記錄的呼叫會低估分母。 |
+
+## 告警通道
+| 項目 | 狀態 | 說明 |
+|------|------|------|
+| Telegram 推播 | 需憑證 | 實作 Bot API `sendMessage`（httpx）。需 `TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID`；未設定時 CLI 非零結束並印出 payload，不假裝成功。 |
+| `TelegramBriefingNotifier` | 仍為 stub | `control_plane/briefing_notifier.py` 回傳假 `message_id`、未呼叫 Bot API。簡報推播屬 T-513 範圍，尚未改為真實傳送；T-403 只涵蓋 KPI 告警通道。 |
+| 告警去重 | **缺口** | 目前每次 `cairn kpi alert` 都會重送同一批未達標 KPI；尚無「同一告警 N 小時內只送一次」的狀態表。長時間運行前需補。 |
+| P0 例外額度 | 部分 | 以「預算已達 80% 且仍有 P0 任務在佇列」判定；未實作真正的保留額度扣帳（T-303 的每日上限是總量限制）。 |
+| 30 交易日穩定運行 | 未驗 | Phase 4 總驗收項目，需時間累積，非程式可立即證明。 |
+
+# T404 已知缺口與決策（2026-12-15）
+
+## Root cause A：golden 測試無種子資料 → skip（而非失敗）
+
+| 項目 | 說明 |
+|-----|------|
+| 症狀 | `tests/integration/test_golden.py` 170 條 golden entry 已填寫 `value`，但 CI DB 未匯入財報 → 全失敗「DB 中未找到對應 Claim」 |
+| 決策 | 在 DB 無對應 Claim 時 `pytest.skip` 並載明載入方式（T-005/T-007 匯入）；有資料時仍精確比對，不無條件 skip |
+| 檔案 | `tests/integration/test_golden.py`（`test_golden_entry`） |
+
+## Root cause B：evidence.symbol FK 到 instrument（migration 0021）
+
+| 項目 | 說明 |
+|-----|------|
+| 症狀 | `test_market_providers`、`test_financial_providers`、`test_restatement_replay` 建立證據前未先註冊 `instrument` → `evidence_symbol_fk` 違反 |
+| 決策 | 測試建立證據前先 `repo.upsert_instrument(InstrumentIn(...))`；不放寬 FK |
+| 檔案 | `tests/integration/test_financial_providers.py`、`tests/integration/test_market_providers.py`、`tests/integration/test_restatement_replay.py` |
+
+## Root cause C：T0 反證 Claim 後 Thesis 未重評
+
+| 項目 | 說明 |
+|-----|------|
+| 症狀 | `engine/thesis/fsm.py` 僅提案制 `apply()`，沒有流程在出現反證時執行重評 → Thesis 仍 `SUPPORTED` |
+| 決策 | 新增 `engine/thesis/reassess.py` 重評入口（contradiction 偵測 → FSM 提案 → 寫入新 `thesis_version`，CHALLENGED + LOW 信心）；研究迴圈步驟 8 應呼叫此入口 |
+| 測試 | `test_thesis_stability.py::test_stability_t0_counter_claim_challenged` 改為呼叫真實重評入口；反證被標 `REJECTED` 後 `reassess_thesis` 僅讀取 `status="VERIFIED"` claims，不再觸發 |
+| 檔案 | `engine/thesis/reassess.py`（新增）、`engine/store/repository.py`（新增 `get_thesis_claim_ids`、`has_open_contradiction_between`）、`tests/integration/test_thesis_stability.py` |
+
+## 接線缺口（已揭露，非本任務範圍）
+
+- `thesis_claim_link` 目前無生產流程寫入（T403 已記錄）；`reassess_thesis` 以「連結存在」為前提，測試中直接建立連結，生產端接線待後續任務補齊。

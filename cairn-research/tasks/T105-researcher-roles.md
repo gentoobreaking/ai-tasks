@@ -3,7 +3,7 @@ github_issue: N/A
 title: Researcher(5 roles)與工具綁定(engine/agents/,僅經 Gateway/Repository)
 type: feat
 priority: high
-status: pending
+status: done
 depends_on:
 - T102-claim-extractor
 - T104-prompt-injection-defense
@@ -11,7 +11,7 @@ depends_on:
 - T109-news-event-sources
 assignee: "Step 5"
 created: 2026-11-22
-updated: 2026-11-22
+updated: 2026-11-24
 ---
 
 # T105 - Researcher（5 roles）

@@ -3,12 +3,12 @@ github_issue: N/A
 title: Synthesizer 兩階段(LLM draft + 程式渲染,LLM 不打數字)
 type: feat
 priority: high
-status: pending
+status: done
 depends_on:
 - T103-deterministic-validator
 assignee: "Step 5"
 created: 2026-11-22
-updated: 2026-11-22
+updated: 2026-11-24
 ---
 
 # T106 - Synthesizer 與渲染器

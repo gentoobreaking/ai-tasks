@@ -3,12 +3,12 @@ github_issue: N/A
 title: 續跑機制與每日流程(engine.run daily,run_state/run_log)
 type: feat
 priority: medium
-status: pending
+status: done
 depends_on:
 - T202-research-versioning
 assignee: "Step 5"
 created: 2026-11-22
-updated: 2026-11-22
+updated: 2026-11-24
 ---
 
 # T205 - 續跑機制與每日流程

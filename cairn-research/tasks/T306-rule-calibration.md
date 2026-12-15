@@ -3,12 +3,12 @@ github_issue: N/A
 title: 規則校準、植入測試資料集與 Planner 評分表(eval/phase3/)
 type: test
 priority: medium
-status: pending
+status: done
 depends_on:
 - T301-anomaly-rules
 assignee: "Step 5"
 created: 2026-11-22
-updated: 2026-11-22
+updated: 2026-11-24
 ---
 
 # T306 - 規則校準、測試資料集與評分表
