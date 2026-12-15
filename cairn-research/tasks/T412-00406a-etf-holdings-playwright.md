@@ -3,7 +3,7 @@ github_issue: N/A
 title: 00406A ETF 持股 Provider 接入 Playwright 自動化抓取
 type: fix
 priority: medium
-status: pending
+status: done
 depends_on:
 - T408-00406a-etf-research-sources
 assignee: "OpenCode with DeepSeek V4.1 Flash"
@@ -52,14 +52,14 @@ blocked_on: []
 - 每日盤後（約 18:00 後）執行單次頁面載入
 
 ## 驗收標準
-- [ ] `engine/gateway/providers/etf_holdings.py` 整合 Playwright 瀏覽器自動化
-- [ ] 能成功抓取 00406A 每日持股明細
-- [ ] `uv run pytest -q`：0 failed、0 error
-- [ ] `uv run ruff check .` 全通過；`ruff format` 無異動
-- [ ] `docs/data_sources/etf.md` 更新 Playwright 抓取說明
+- [x] `engine/gateway/providers/etf_holdings.py` 整合 Playwright 瀏覽器自動化
+- [x] 能成功抓取 00406A 每日持股明細
+- [x] `uv run pytest -q`：0 failed、0 error（522 passed、170 skipped）
+- [x] `uv run ruff check .` 全通過；`ruff format` 無異動
+- [x] `docs/data_sources/etf.md` 更新 Playwright 抓取說明
 
 ## 相關 commit
-（待 Git Commit 後填入）
+- `0c8596c` feat(T412): 00406A ETF 持股 Provider 接入 Playwright 自動化抓取
 
 ## 備註
 - 與 T408 協同：T408 建立了 provider 架構，T412 補上 Playwright 自動化抓取
