@@ -1,6 +1,6 @@
 # 📁 Projects Dashboard
 
-> 最後更新: 2026-12-15 15:54 · 自動生成
+> 最後更新: 2026-12-15 17:07 · 自動生成
 
 ---
 
@@ -9,31 +9,19 @@
 | 指標 | 數量 |
 |------|------|
 | 專案數 | 64 |
-| 任務總數 | 1763 |
-| ✅ 已完成 | 1696 |
-| ⬜ 待處理 | 4 |
+| 任務總數 | 1766 |
+| ✅ 已完成 | 1701 |
+| ⬜ 待處理 | 2 |
 | 🔄 進行中 | 0 |
 | ⏭️ 跳過 | 63 |
 | 總完成率 | 99% |
-
-## 🔥 待處理高優先級任務
-
-| 專案 | 任務 | 標題 |
-|------|------|------|
-| cairn-research | [T410-00406a-research-questions](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T410-00406a-research-questions.md) | 補齊 00406A 四個關鍵研究問題與反對證據視角 |
-| cairn-research | [T411-hypothesis-card-version-history](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T411-hypothesis-card-version-history.md) | 落地假設卡（Hypothesis Card）與版本歷史機制（Scope v0.2） |
-
----
-
 
 ## ⬜ 待處理
 
 | 專案 | 任務 | 標題 | 狀態 |
 |------|------|------|------|
-| cairn-research | [T407-llm-config-migrate-to-env](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T407-llm-config-migrate-to-env.md) | 將 llm.yaml 角色配置完整遷移到 .env | ⬜ |
-| cairn-research | [T408-00406a-etf-research-sources](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T408-00406a-etf-research-sources.md) | 擴充 00406A 主動式 ETF 研究來源資料（NAV、持股、權重、衍生品曝露） | ⬜ |
-| cairn-research | [T410-00406a-research-questions](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T410-00406a-research-questions.md) | 補齊 00406A 四個關鍵研究問題與反對證據視角 | ⬜ |
-| cairn-research | [T411-hypothesis-card-version-history](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T411-hypothesis-card-version-history.md) | 落地假設卡（Hypothesis Card）與版本歷史機制（Scope v0.2） | ⬜ |
+| cairn-research | [T413-mops-playwright-scraper](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T413-mops-playwright-scraper.md) | MOPS 資料來源接入 Playwright 自動化抓取 | ⬜ |
+| cairn-research | [T414-manual-import-playwright-scraper](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T414-manual-import-playwright-scraper.md) | 手動匯入來源接入 Playwright 自動化抓取 | ⬜ |
 
 ---
 
@@ -41,8 +29,8 @@
 
 | 指標 | 數值 |
 |------|------|
-| 過去 7 天完成 | 5 |
-| 過去 30 天完成 | 58 |
+| 過去 7 天完成 | 10 |
+| 過去 30 天完成 | 63 |
 | 平均週期時間 | 2.5 天 |
 | 週期時間中位數 | 0.0 天 |
 
@@ -52,10 +40,10 @@ xychart-beta
     title "過去 14 天任務完成趨勢"
     x-axis ["12-02", "12-03", "12-04", "12-05", "12-06", "12-07", "12-08", "12-09", "12-10", "12-11", "12-12", "12-13", "12-14", "12-15"]
     y-axis "完成數" 0 --> 10
-    line [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5]
+    line [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10]
 ```
 
-📊 總計: 5 | 日均: 0.4 | 本週: 5 | 📈 成長中
+📊 總計: 10 | 日均: 0.7 | 本週: 10 | 📈 成長中
 
 ## 📋 專案列表
 
@@ -66,7 +54,7 @@ xychart-beta
 | ✅ | [automation-tools](https://github.com/gentoobreaking/ai-tasks/tree/main/automation-tools) | 1 | 1 | 0 | 0 | 0 | ████████████████████ 100% | 2026-05-16 |
 | ✅ | [awesome-taiwan-ai-ecosystem](https://github.com/gentoobreaking/ai-tasks/tree/main/awesome-taiwan-ai-ecosystem) | 111 | 111 | 0 | 0 | 0 | ████████████████████ 100% | 2026-09-07 |
 | ✅ | [backup-system](https://github.com/gentoobreaking/ai-tasks/tree/main/backup-system) | 5 | 5 | 0 | 0 | 0 | ████████████████████ 100% | 2026-04-15 |
-| ⬜ | [cairn-research](https://github.com/gentoobreaking/ai-tasks/tree/main/cairn-research) | 62 | 58 | 4 | 0 | 0 | ██████████████████░░ 93% | 2026-12-15 |
+| ⬜ | [cairn-research](https://github.com/gentoobreaking/ai-tasks/tree/main/cairn-research) | 65 | 63 | 2 | 0 | 0 | ███████████████████░ 96% | 2026-12-15 |
 | ✅ | [claw-sessions-issue](https://github.com/gentoobreaking/ai-tasks/tree/main/claw-sessions-issue) | 1 | 1 | 0 | 0 | 0 | ████████████████████ 100% | 2026-04-16 |
 | ✅ | [clawhub-oauth-investigation](https://github.com/gentoobreaking/ai-tasks/tree/main/clawhub-oauth-investigation) | 2 | 2 | 0 | 0 | 0 | ████████████████████ 100% | 2026-04-22 |
 | ✅ | [cmd-log-parser](https://github.com/gentoobreaking/ai-tasks/tree/main/cmd-log-parser) | 3 | 3 | 0 | 0 | 0 | ████████████████████ 100% | 2026-04-16 |
