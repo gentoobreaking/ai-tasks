@@ -3,7 +3,7 @@ github_issue: N/A
 title: 修復 KPI CLI 回歸（show 型別錯誤、compute/alert/snapshot placeholder、list/gate 消失）
 type: fix
 priority: high
-status: pending
+status: done
 depends_on:
 - T403-kpi-dashboard-alerts
 - T415-project-structure-refactor
@@ -36,13 +36,13 @@ blocked_on: []
 7. 補測試：`tests/unit/test_kpi_cli_args.py` 驗證所有子命令參數；新增 `tests/integration/test_kpi_cli.py` 以 pgserver + `Repository` 驗證 show/compute/snapshot/list/gate 的輸出與 DB 寫入；alert dry-run 用 fake Notifier。
 
 ## 驗收標準
-- [ ] `uv run python -m engine.run kpi show --symbol 2330 --as-of 2026-09-30 --json` 不再拋 `TypeError`，輸出可解析 JSON。
-- [ ] `kpi compute` 會實際寫入至少 1 筆 `kpi_snapshot`（以 seeded fixture 驗證），並印出寫入筆數。
-- [ ] `kpi alert --dry-run` 輸出 JSON；非 dry-run 在無 `TELEGRAM_BOT_TOKEN`/白名單時回傳 1，且有明確錯誤訊息。
-- [ ] `kpi snapshot --kpi-name X --kpi-value '{"v":1}' --target '{"t":2}' --met` 寫入成功，查詢 `kpi list --kpi-name X` 可看到該筆。
-- [ ] `kpi gate --symbol 2330` 可列出估值閘門紀錄（空清單時回傳 0 並印「無估值閘門紀錄」）。
-- [ ] 新增測試至少覆蓋上述 6 個子命令；`uv run pytest -q` 0 failed、0 error。
-- [ ] `ruff check .` 與 `ruff format --check .` 通過。
+- [x] `uv run python -m engine.run kpi show --symbol 2330 --as-of 2026-09-30 --json` 不再拋 `TypeError`，輸出可解析 JSON。
+- [x] `kpi compute` 會實際寫入至少 1 筆 `kpi_snapshot`（以 seeded fixture 驗證），並印出寫入筆數。
+- [x] `kpi alert --dry-run` 輸出 JSON；非 dry-run 在無 `TELEGRAM_BOT_TOKEN`/白名單時回傳 1，且有明確錯誤訊息。
+- [x] `kpi snapshot --kpi-name X --kpi-value '{"v":1}' --target '{"t":2}' --met` 寫入成功，查詢 `kpi list --kpi-name X` 可看到該筆。
+- [x] `kpi gate --symbol 2330` 可列出估值閘門紀錄（空清單時回傳 0 並印「無估值閘門紀錄」）。
+- [x] 新增測試至少覆蓋上述 6 個子命令；`uv run pytest -q` 0 failed、0 error。
+- [x] `ruff check .` 與 `ruff format --check .` 通過。
 
 ## 備註
 - 本任務只修 KPI；event/prediction 與 watchlist/schedule/briefing 分別由 T422、T423 處理。
