@@ -1,7 +1,8 @@
 # Tasks Index — cairn-research
 
 > 依 spec-to-tasks 流程產生。規格來源：`docs/`（ARCHITECTURE / DATA_MODEL / RESEARCH_LOOP / IMPLEMENTATION_PLAN + PHASE0–3_TASKS + SCOPE_v0.2_MULTI_ASSET）。
-> assignee: Step 5 ・ Phase 0–3 全數完成；Phase S (T501–T514) 全數完成；Phase 4 (T401–T403) 全數完成（T403 於 2026-12-15 收尾）。檔名規範 `T###-kebab-name.md`。
+> assignee: Step 5 ・ Phase 0–3 全數完成；Phase S (T501–T514) 全數完成；Phase 4 (T401–T403) 全數完成（T403 於 2026-12-15 收尾）。
+> 2026-12-16 新增品質改善任務 T420–T439（皆 pending），來源為全專案複檢的 P0/P1/P2 建議。檔名規範 `T###-kebab-name.md`。
 
 ## 1. 總覽
 
@@ -191,3 +192,86 @@ Phase S（SCOPE_v0.2_MULTI_ASSET 多標的擴充）:
 - [x] 規格 Phase 0–3 每個 T-xxx 皆有對應任務書；Phase 4 三張已建並標 blocked_on；SCOPE_v0.2 S-001~S-013 皆有對應任務書
 - [x] 驗收標準無「依 §X 全數實作」型態模糊引用（數值例、樣本數、指標目標均已展開為可勾選項）
 - [x] 條件式任務（T401–T403）含 ⛔ 約束聲明與 `blocked_on`，priority 皆 low
+
+## 7. 2026-12-16 品質改善任務（T420–T439）
+
+來源：全專案複檢（pytest/mypy/coverage/文件/依賴檢查）後的 P0/P1/P2 建議。所有任務 `status: pending`，依下方依賴圖施工。
+
+### 7.1 任務清單
+
+| 任務 | 標題 | 類型 | 優先級 | 依賴 |
+|---|---|---|---|---|
+| [T420](T420-telegram-gate-security-wiring.md) | Telegram Gate 安全機制接線 | fix | high | T305, T415 |
+| [T421](T421-kpi-cli-regression-fix.md) | 修復 KPI CLI 回歸 | fix | high | T403, T415, T420 |
+| [T422](T422-event-prediction-cli-fix.md) | 修復事件觸發與預測追蹤 CLI | fix | high | T401, T402, T415, T420 |
+| [T423](T423-watchlist-schedule-briefing-cli-fix.md) | 修復自選清單、排程與簡報 CLI | fix | high | T401, T415 |
+| [T424](T424-cli-e2e-tests.md) | CLI E2E 測試框架與回歸案例 | test | high | T421, T422, T423 |
+| [T425](T425-telegram-briefing-notifier.md) | Telegram 簡報推播真實化 | fix | high | T420, T513 |
+| [T426](T426-contradiction-supersedes-reassess.md) | 矛盾分類 supersedes 與 reassess 修正 | fix | high | T404, T405 |
+| [T427](T427-mypy-gate-remediation.md) | 修復 mypy 品質閘門 | fix | high | T420–T423, T425 |
+| [T428](T428-github-actions-ci.md) | 建立 GitHub Actions CI | chore | high | T424, T427 |
+| [T429](T429-golden-test-seeded-fixtures.md) | Golden dataset 種子 fixture 與實跑 | test | high | T418, T428 |
+| [T430](T430-cli-services-control-coverage.md) | 覆蓋率補強：CLI／services／control_plane | test | medium | T420, T424, T425 |
+| [T431](T431-provider-parser-coverage.md) | 覆蓋率補強：providers／parsers／clustering | test | medium | T429 |
+| [T432](T432-version-worker-thesis-coverage.md) | 覆蓋率補強：versions／worker／thesis／LLM／agents | test | medium | T429 |
+| [T433](T433-coverage-threshold-t418-correction.md) | 覆蓋率門檻與 T418 驗收修正 | test | medium | T430–T432 |
+| [T434](T434-config-env-alignment.md) | 設定載入統一與依賴對齊 | fix | high | T420, T425 |
+| [T435](T435-documentation-alignment.md) | 文件對齊（README 三語／known_gaps／SECURITY） | docs | medium | T433, T434 |
+| [T436](T436-dead-code-cleanup.md) | 重複抽象層與 dead code 清理 | refactor | medium | T427, T434 |
+| [T437](T437-artifacts-untrack.md) | 執行期產物 .artifacts 退出版控 | chore | low | — |
+| [T438](T438-type-ignore-exception-cleanup.md) | type: ignore 與例外處理收斂 | refactor | medium | T427, T436 |
+| [T439](T439-integration-test-speedup.md) | 整合測試加速（≤30 秒） | test | low | T424, T429 |
+
+### 7.2 依賴圖
+
+```
+P0（功能回歸與安全）
+  T420 Gate 安全 ─┬→ T421 KPI CLI ─┐
+                  ├→ T422 event/prediction ─┼→ T424 CLI E2E
+                  └→ T425 briefing notifier │
+  T423 watchlist/schedule/briefing ─────────┘
+  T421+T422+T423+T420+T425 → T427 mypy
+  T424+T427 → T428 CI
+  T418+T428 → T429 golden seed
+
+P1（測試與設定）
+  T424 → T430 CLI/services/control_plane coverage
+  T429 ─┬→ T431 providers/parsers coverage
+        └→ T432 versions/worker/thesis coverage
+  T430+T431+T432 → T433 coverage threshold / T418 修正
+  T420+T425 → T434 設定與依賴
+  T433+T434 → T435 文件對齊
+  T427+T434 → T436 dead code
+  T427+T436 → T438 type/exception 收斂
+  T424+T429 → T439 測試加速
+
+獨立：T437 .artifacts 退出版控
+```
+
+### 7.3 審查發現 → 任務對照
+
+| 審查發現 | 對應任務 |
+|---|---|
+| T415 重構造成 KPI/event/prediction/watchlist/schedule/briefing 回歸 | T421、T422、T423、T424 |
+| Telegram Gate 白名單、HMAC、一次性 token、webhook secret 未接線 | T420 |
+| 簡報 Notifier 假成功 stub；T513 驗收不實 | T425 |
+| 矛盾分類把不同 evidence 一律當 restatement；reassess 處理 RESOLVED | T426 |
+| mypy 被非法套件名中止；348 errors | T427 |
+| 無 CI，所有閘門靠手動 | T428 |
+| 170 條 golden tests 全 skip | T429 |
+| 總覆蓋率 63%、24 個檔案 0%、無門檻 | T430、T431、T432、T433 |
+| CAIRN_DSN/.env/Garage/boto3 不一致 | T434 |
+| README 三語、known_gaps、SECURITY 過時 | T435 |
+| 重複 AbstractRepository、未使用 mock、legacy CLI | T436 |
+| 70 個 .artifacts 檔案被追蹤 | T437 |
+| 100 處 type: ignore、21 處 except Exception | T438 |
+| 全套測試 49 秒 | T439 |
+
+### 7.4 驗證結果（2026-12-16）
+
+- [x] T420–T439 共 20 張任務書，首行皆為 `---`，frontmatter 完整。
+- [x] 全部 `status: pending`、`assignee: "OpenCode with DeepSeek V4.1 Flash"`、`created`/`updated` = 2026-12-16。
+- [x] `depends_on: []` 僅 T437 使用，且為單行格式。
+- [x] 所有 `depends_on` 參照的任務檔皆存在；以拓撲排序檢查無循環。
+- [x] 每張任務的驗收標準皆展開為可勾選、可測試項目，未使用「依 §X 全數實作」型態。
+- [x] 條件式任務：本批無外部 blocked_on；T437 為獨立任務。
