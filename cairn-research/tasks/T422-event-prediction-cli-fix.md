@@ -3,7 +3,7 @@ github_issue: N/A
 title: 修復事件觸發與預測追蹤 CLI（event placeholder、prediction 子命令消失）
 type: fix
 priority: high
-status: pending
+status: done
 depends_on:
 - T401-scheduling-event-triggers
 - T402-prediction-forward-tracking
@@ -40,13 +40,13 @@ blocked_on: []
 6. E2E 由 T424 的 CLI 測試框架統一覆蓋，本任務先提供可被呼叫的穩定介面。
 
 ## 驗收標準
-- [ ] `event --symbol 2330 --event-type monthly_revenue --question "..." --priority P0` 會建立 1 筆 task 與 1 筆 task_event，並呼叫 Notifier 一次（以 fake 驗證）。
-- [ ] 同 symbol/event_type/as_of 連續執行兩次，task 數量不增加（冪等）。
-- [ ] 未設定 Telegram 憑證時，P0 event 仍成功建立任務，並印出「未設定憑證，已略過推播」，回傳 0。
-- [ ] `prediction register --research-version 2 ...` 寫入的 research_version 為 2，不是寫死 1。
-- [ ] `prediction realized`、`prediction list`、`prediction score` 皆可執行，且 score 輸出包含 Brier score 與區間命中率。
-- [ ] 新增測試覆蓋 event 與 prediction 全部子命令；`uv run pytest -q` 0 failed、0 error。
-- [ ] `ruff check .` 與 `ruff format --check .` 通過。
+- [x] `event --symbol 2330 --event-type monthly_revenue --question "..." --priority P0` 會建立 1 筆 task 與 1 筆 task_event，並呼叫 Notifier 一次（以 fake 驗證）。
+- [x] 同 symbol/event_type/as_of 連續執行兩次，task 數量不增加（冪等）。
+- [x] 未設定 Telegram 憑證時，P0 event 仍成功建立任務，並印出「未設定憑證，已略過推播」，回傳 0。
+- [x] `prediction register --research-version 2 ...` 寫入的 research_version 為 2，不是寫死 1。
+- [x] `prediction realized`、`prediction list`、`prediction score` 皆可執行，且 score 輸出包含 Brier score 與區間命中率。
+- [x] 新增測試覆蓋 event 與 prediction 全部子命令；`uv run pytest -q` 0 failed、0 error。
+- [x] `ruff check .` 與 `ruff format --check .` 通過。
 
 ## 備註
 - P0 推播使用 T420 的 `build_notifier_from_env()`，不要在 `cli_commands.py` 內重建 Notifier。
