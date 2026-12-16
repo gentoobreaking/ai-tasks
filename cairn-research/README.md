@@ -60,6 +60,9 @@
 | CONTRIBUTING.md 與 CHANGELOG.md 文件 |
 | 測試覆蓋率提升與測試品質改善 |
 | 程式碼格式化與 lint 問題修復（ruff format 全專案） |
+| Telegram Gate 安全機制接線（白名單、一次性 HMAC token、webhook secret） |
+| KPI CLI 回歸（show 型別錯誤、compute/alert/snapshot placeholder、list/gate 消失） |
+| 事件觸發與預測追蹤 CLI（event placeholder、prediction 子命令消失） |
 | cairn watchlist 指令與可用性檢查骨架(資料表已併入 T001) |
 | 資料來源調查與可用性矩陣 |
 | 交易日曆 provider 與測試(補班、颱風假、提早收盤) |
@@ -91,7 +94,23 @@
 
 | Task | 名稱 | 說明 |
 |------|------|------|
-| | | |
+| [T423-watchlist-schedule-briefing-cli-fix](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T423-watchlist-schedule-briefing-cli-fix.md) | 修復自選清單、排程與簡報 CLI（enable/run placeholder、briefing 空內容） | |
+| [T424-cli-e2e-tests](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T424-cli-e2e-tests.md) | 建立 CLI E2E 測試框架與回歸案例（kpi/event/prediction/watchlist/schedule/briefing） | |
+| [T425-telegram-briefing-notifier](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T425-telegram-briefing-notifier.md) | Telegram 簡報推播真實化（移除假成功 stub，補 Bot API 與錯誤處理） | |
+| [T426-contradiction-supersedes-reassess](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T426-contradiction-supersedes-reassess.md) | 修正矛盾分類 supersedes 查詢與 reassess 只處理 OPEN 訊號 | |
+| [T427-mypy-gate-remediation](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T427-mypy-gate-remediation.md) | 修復 mypy 品質閘門（非法套件名、services/CLI 型別、階段性 baseline） | |
+| [T428-github-actions-ci](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T428-github-actions-ci.md) | 建立 GitHub Actions CI 品質閘門（ruff、mypy、pytest、uv lock） | |
+| [T429-golden-test-seeded-fixtures](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T429-golden-test-seeded-fixtures.md) | Golden dataset 種子 fixture 與 170 條測試實跑（消除全數 skip） | |
+| [T430-cli-services-control-coverage](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T430-cli-services-control-coverage.md) | 覆蓋率補強：CLI／services／control_plane（含 Gate token） | |
+| [T431-provider-parser-coverage](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T431-provider-parser-coverage.md) | 覆蓋率補強：gateway providers／parsers／clustering（0% 模組） | |
+| [T432-version-worker-thesis-coverage](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T432-version-worker-thesis-coverage.md) | 覆蓋率補強：versions／worker／thesis／integrity／LLM providers／agents | |
+| [T433-coverage-threshold-t418-correction](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T433-coverage-threshold-t418-correction.md) | 設定覆蓋率門檻並修正 T418 驗收（63% 實況、170 skipped、無 CI 門檻） | |
+| [T434-config-env-alignment](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T434-config-env-alignment.md) | 設定載入統一與依賴對齊（CAIRN_DSN/.env、Garage S3、boto3） | |
+| [T435-documentation-alignment](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T435-documentation-alignment.md) | 文件對齊（README 三語、known_gaps、SECURITY 聯絡方式） | |
+| [T436-dead-code-cleanup](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T436-dead-code-cleanup.md) | 重複抽象層與 dead code 清理（abstract_repository、engine/tests mock、legacy CLI） | |
+| [T437-artifacts-untrack](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T437-artifacts-untrack.md) | 執行期產物 .artifacts 退出版控（70 個檔案）與 gitignore 補強 | |
+| [T438-type-ignore-exception-cleanup](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T438-type-ignore-exception-cleanup.md) | type: ignore 與 except Exception 收斂（engine 43／tests 57／21 處） | |
+| [T439-integration-test-speedup](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T439-integration-test-speedup.md) | 整合測試加速（目前 49 秒，目標 ≤30 秒） | |
 
 ## Task 列表
 
@@ -153,6 +172,26 @@
 | [T417-documentation-improvement](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T417-documentation-improvement.md) | 建立 CONTRIBUTING.md 與 CHANGELOG.md 文件 | ✅ done |
 | [T418-test-coverage-improvement](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T418-test-coverage-improvement.md) | 測試覆蓋率提升與測試品質改善 | ✅ done |
 | [T419-code-formatting](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T419-code-formatting.md) | 程式碼格式化與 lint 問題修復（ruff format 全專案） | ✅ done |
+| [T420-telegram-gate-security-wiring](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T420-telegram-gate-security-wiring.md) | Telegram Gate 安全機制接線（白名單、一次性 HMAC token、webhook secret） | ✅ done |
+| [T421-kpi-cli-regression-fix](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T421-kpi-cli-regression-fix.md) | 修復 KPI CLI 回歸（show 型別錯誤、compute/alert/snapshot placeholder、list/gate 消失） | ✅ done |
+| [T422-event-prediction-cli-fix](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T422-event-prediction-cli-fix.md) | 修復事件觸發與預測追蹤 CLI（event placeholder、prediction 子命令消失） | ✅ done |
+| [T423-watchlist-schedule-briefing-cli-fix](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T423-watchlist-schedule-briefing-cli-fix.md) | 修復自選清單、排程與簡報 CLI（enable/run placeholder、briefing 空內容） | 📋 pending |
+| [T424-cli-e2e-tests](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T424-cli-e2e-tests.md) | 建立 CLI E2E 測試框架與回歸案例（kpi/event/prediction/watchlist/schedule/briefing） | 📋 pending |
+| [T425-telegram-briefing-notifier](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T425-telegram-briefing-notifier.md) | Telegram 簡報推播真實化（移除假成功 stub，補 Bot API 與錯誤處理） | 📋 pending |
+| [T426-contradiction-supersedes-reassess](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T426-contradiction-supersedes-reassess.md) | 修正矛盾分類 supersedes 查詢與 reassess 只處理 OPEN 訊號 | 📋 pending |
+| [T427-mypy-gate-remediation](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T427-mypy-gate-remediation.md) | 修復 mypy 品質閘門（非法套件名、services/CLI 型別、階段性 baseline） | 📋 pending |
+| [T428-github-actions-ci](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T428-github-actions-ci.md) | 建立 GitHub Actions CI 品質閘門（ruff、mypy、pytest、uv lock） | 📋 pending |
+| [T429-golden-test-seeded-fixtures](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T429-golden-test-seeded-fixtures.md) | Golden dataset 種子 fixture 與 170 條測試實跑（消除全數 skip） | 📋 pending |
+| [T430-cli-services-control-coverage](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T430-cli-services-control-coverage.md) | 覆蓋率補強：CLI／services／control_plane（含 Gate token） | 📋 pending |
+| [T431-provider-parser-coverage](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T431-provider-parser-coverage.md) | 覆蓋率補強：gateway providers／parsers／clustering（0% 模組） | 📋 pending |
+| [T432-version-worker-thesis-coverage](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T432-version-worker-thesis-coverage.md) | 覆蓋率補強：versions／worker／thesis／integrity／LLM providers／agents | 📋 pending |
+| [T433-coverage-threshold-t418-correction](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T433-coverage-threshold-t418-correction.md) | 設定覆蓋率門檻並修正 T418 驗收（63% 實況、170 skipped、無 CI 門檻） | 📋 pending |
+| [T434-config-env-alignment](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T434-config-env-alignment.md) | 設定載入統一與依賴對齊（CAIRN_DSN/.env、Garage S3、boto3） | 📋 pending |
+| [T435-documentation-alignment](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T435-documentation-alignment.md) | 文件對齊（README 三語、known_gaps、SECURITY 聯絡方式） | 📋 pending |
+| [T436-dead-code-cleanup](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T436-dead-code-cleanup.md) | 重複抽象層與 dead code 清理（abstract_repository、engine/tests mock、legacy CLI） | 📋 pending |
+| [T437-artifacts-untrack](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T437-artifacts-untrack.md) | 執行期產物 .artifacts 退出版控（70 個檔案）與 gitignore 補強 | 📋 pending |
+| [T438-type-ignore-exception-cleanup](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T438-type-ignore-exception-cleanup.md) | type: ignore 與 except Exception 收斂（engine 43／tests 57／21 處） | 📋 pending |
+| [T439-integration-test-speedup](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T439-integration-test-speedup.md) | 整合測試加速（目前 49 秒，目標 ≤30 秒） | 📋 pending |
 | [T501-s-001-watchlist-cli](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T501-s-001-watchlist-cli.md) | cairn watchlist 指令與可用性檢查骨架(資料表已併入 T001) | ✅ done |
 | [T502-s-002-data-sources](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T502-s-002-data-sources.md) | 資料來源調查與可用性矩陣 | ✅ done |
 | [T503-s-003-trading-calendar](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T503-s-003-trading-calendar.md) | 交易日曆 provider 與測試(補班、颱風假、提早收盤) | ✅ done |
@@ -168,6 +207,6 @@
 | [T513-s-012-telegram-briefing-push](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T513-s-012-telegram-briefing-push.md) | Telegram 簡報推播(Python Notifier;一般通知;不需核准) | ✅ done |
 | [T514-s-013-quant-layer](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T514-s-013-quant-layer.md) | 量化層(報酬、波動、相關、Beta、回撤、因子暴露、事件研究、規則回測) | ✅ done |
 
-**✅ done: 70 | 🔧 in-progress: 0 | ⏭️ skip: 0 | 📋 pending: 0**
+**✅ done: 73 | 🔧 in-progress: 0 | ⏭️ skip: 0 | 📋 pending: 17**
 
-> 自動生成於 2026-12-16 11:00
+> 自動生成於 2026-12-17 00:28

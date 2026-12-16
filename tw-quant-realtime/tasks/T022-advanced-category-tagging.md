@@ -3,7 +3,7 @@ github_issue: N/A
 title: 進階(advanced)分類標籤引擎（屬性:級距/值）
 type: feat
 priority: medium
-status: pending
+status: done
 depends_on:
 - T005-classification-tagger
 - T021-advanced-metrics-compute

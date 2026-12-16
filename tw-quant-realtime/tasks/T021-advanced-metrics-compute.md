@@ -3,7 +3,7 @@ github_issue: N/A
 title: 進階屬性計算與回填（台積電占比/集中度/漲跌幅/折溢價）
 type: feat
 priority: medium
-status: pending
+status: done
 depends_on:
 - T009-import-nav-holdings-industry
 - T003-fugle-quote-provider

@@ -3,7 +3,7 @@ github_issue: N/A
 title: 依「指數/成分組成」補強分類
 type: feat
 priority: medium
-status: pending
+status: done
 depends_on:
 - T005-classification-tagger
 - T009-import-nav-holdings-industry

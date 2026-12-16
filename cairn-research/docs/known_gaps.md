@@ -82,7 +82,8 @@
 ## 告警通道
 | 項目 | 狀態 | 說明 |
 |------|------|------|
-| Telegram 推播 | 需憑證 | 實作 Bot API `sendMessage`（httpx）。需 `TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID`；未設定時 CLI 非零結束並印出 payload，不假裝成功。 |
+| Telegram 推播 | 需憑證 | 實作 Bot API `sendMessage`（httpx）。需 `TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID` / `TELEGRAM_WEBHOOK_SECRET` / `TELEGRAM_ALLOWED_CHAT_IDS`（逗號分隔）；目的地 chat_id 不在白名單時拒絕送出，未設定時 CLI 非零結束並印出 payload，不假裝成功。 |
+| Gate callback token | 短期對照表 | `TokenManager` 以 HMAC-SHA256 簽章、24 小時 TTL、一次性使用；因 Telegram callback_data ≤64 bytes，採 16 bytes nonce + 8 bytes 簽章截斷的 opaque token，並在記憶體保存 issued token 對照表。程序重啟後未使用的 token 會失效（需重新推播 Gate 卡片）；尚未持久化到 DB。 |
 | `TelegramBriefingNotifier` | 仍為 stub | `control_plane/briefing_notifier.py` 回傳假 `message_id`、未呼叫 Bot API。簡報推播屬 T-513 範圍，尚未改為真實傳送；T-403 只涵蓋 KPI 告警通道。 |
 | 告警去重 | **缺口** | 目前每次 `cairn kpi alert` 都會重送同一批未達標 KPI；尚無「同一告警 N 小時內只送一次」的狀態表。長時間運行前需補。 |
 | P0 例外額度 | 部分 | 以「預算已達 80% 且仍有 P0 任務在佇列」判定；未實作真正的保留額度扣帳（T-303 的每日上限是總量限制）。 |
@@ -111,10 +112,11 @@
 | 項目 | 說明 |
 |-----|------|
 | 症狀 | `engine/thesis/fsm.py` 僅提案制 `apply()`，沒有流程在出現反證時執行重評 → Thesis 仍 `SUPPORTED` |
-| 決策 | 新增 `engine/thesis/reassess.py` 重評入口（contradiction 偵測 → FSM 提案 → 寫入新 `thesis_version`，CHALLENGED + LOW 信心）；研究迴圈步驟 8 應呼叫此入口 |
-| 測試 | `test_thesis_stability.py::test_stability_t0_counter_claim_challenged` 改為呼叫真實重評入口；反證被標 `REJECTED` 後 `reassess_thesis` 僅讀取 `status="VERIFIED"` claims，不再觸發 |
-| 檔案 | `engine/thesis/reassess.py`（新增）、`engine/store/repository.py`（新增 `get_thesis_claim_ids`、`has_open_contradiction_between`）、`tests/integration/test_thesis_stability.py` |
+| 決策 | 新增 `engine/thesis/reassess.py` 重評入口（contradiction 偵測 → FSM 提案 → 寫入新 `thesis_version`，CHALLENGED + LOW 信心）；研究迴圈步驟 8 呼叫此入口（並修正步驟 8 原本引用不存在的 `sig.detected_by` / `sig.contradiction_id` 的 bug、同一 claim pair 冪等不重複寫入） |
+| 測試 | `test_thesis_stability.py::test_stability_t0_counter_claim_challenged` 改為呼叫真實重評入口；反證被標 `REJECTED` 後 `reassess_thesis` 僅讀取 `status="VERIFIED"` claims，不再觸發；`test_loop_contradiction_step_reassesses_thesis` 驗證 `run_cycle` 步驟 8 觸發重評且重跑不重複建立矛盾／版本 |
+| 檔案 | `engine/thesis/reassess.py`（新增）、`engine/loop/cycle.py`（步驟 8 接線與冪等化）、`engine/store/repository.py`（新增 `get_thesis_claim_ids`、`has_open_contradiction_between`）、`tests/integration/test_thesis_stability.py` |
 
 ## 接線缺口（已揭露，非本任務範圍）
 
-- `thesis_claim_link` 目前無生產流程寫入（T403 已記錄）；`reassess_thesis` 以「連結存在」為前提，測試中直接建立連結，生產端接線待後續任務補齊。
+- `thesis_claim_link` 目前無生產流程寫入（T403 已記錄）；`reassess_thesis` 以「連結存在」為前提，測試中直接建立連結。研究迴圈步驟 8 已呼叫 `reassess_thesis`，但在生產流程補上 `thesis_claim_link` 寫入前，重評只會作用於已有連結的 Thesis。
+- `reassess_thesis` 對所有 `detect_contradictions` 訊號（含可由程式分類原因的 `RESOLVED`，如目前 `classify_cause` 將不同 `evidence_id` 判為 `restatement`）皆觸發 CHALLENGED；是否僅限 OPEN 訊號需與 T-304 分類精度一併檢視。

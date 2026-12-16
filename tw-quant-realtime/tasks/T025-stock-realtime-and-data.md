@@ -3,7 +3,7 @@ github_issue: N/A
 title: 個股即時訂閱強化 + 個股三大法人/配息來源
 type: feat
 priority: medium
-status: pending
+status: done
 depends_on:
 - T011-sse-stream
 - T010-import-institutional-shareholders-dividends

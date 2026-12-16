@@ -51,6 +51,7 @@ uv run ruff format .
 ## 相關 commit
 - 792a154 feat(T418)：格式化後所有新測試檔案已納入，ruff check/format 全通過
 - dc3b643 docs(T417)：SECURITY.md 已格式化
+- e11f0fe style(T419): 補提交 ruff format 遺漏的 8 個檔案（使 HEAD 上 `ruff format --check .` 全通過）
 
 ## 備註
 - ruff format 通常安全，不會改變程式碼語意

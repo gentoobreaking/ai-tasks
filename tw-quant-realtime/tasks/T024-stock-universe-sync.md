@@ -3,7 +3,7 @@ github_issue: N/A
 title: 個股（一般股票）清單同步與名稱補齊
 type: feat
 priority: medium
-status: pending
+status: done
 depends_on:
 - T004-etf-listing-sync
 - T006-api-assets-categories

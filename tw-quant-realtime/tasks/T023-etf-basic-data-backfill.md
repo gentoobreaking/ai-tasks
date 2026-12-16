@@ -3,7 +3,7 @@ github_issue: N/A
 title: ETF 外部基本資料回填（規模/費用率/成立日/債券信用/經理人等 + 配息頻率/殖利率推導）
 type: feat
 priority: medium
-status: pending
+status: done
 depends_on:
 - T002-sqlite-schema-seed
 - T010-import-institutional-shareholders-dividends

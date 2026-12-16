@@ -1,6 +1,6 @@
-# 📅 Daily Dashboard - 2026-12-16
+# 📅 Daily Dashboard - 2026-12-17
 
-> 最後更新: 2026-12-16 11:00 · 自動生成
+> 最後更新: 2026-12-17 00:28 · 自動生成
 
 ---
 
@@ -8,11 +8,11 @@
 
 | 指標 | 數量 |
 |------|------|
-| 新增任務 | 6 |
-| 完成任務 | 18 |
+| 新增任務 | 5 |
+| 完成任務 | 0 |
 | 進行中 | 0 |
-| 待處理 | 6 |
-| 完成率 | 75% |
+| 待處理 | 22 |
+| 完成率 | 0% |
 
 ---
 
@@ -20,10 +20,10 @@
 
 | 指標 | 數值 |
 |------|------|
-| 今日完成速率 | 24 任務 |
-| 近 7 日速率 | 24 任務 |
-| 平均循環天數 | 0.8 天 |
-| 今日完成任務循環時間樣本 | 24 筆 |
+| 今日完成速率 | 5 任務 |
+| 近 7 日速率 | 5 任務 |
+| 平均循環天數 | 0.0 天 |
+| 今日完成任務循環時間樣本 | 5 筆 |
 
 ---
 
@@ -31,43 +31,32 @@
 
 | 專案 | 任務 | 標題 |
 | -- | -- | -- |
-| tw-quant-realtime | [T021-advanced-metrics-compute](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T021-advanced-metrics-compute.md) | 進階屬性計算與回填（台積電占比/集中度/漲跌幅/折溢價） |
-| tw-quant-realtime | [T022-advanced-category-tagging](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T022-advanced-category-tagging.md) | 進階(advanced)分類標籤引擎（屬性:級距/值） |
-| tw-quant-realtime | [T023-etf-basic-data-backfill](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T023-etf-basic-data-backfill.md) | ETF 外部基本資料回填（規模/費用率/成立日/債券信用/經理人等 + 配息頻率/殖利率推導） |
-| tw-quant-realtime | [T024-stock-universe-sync](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T024-stock-universe-sync.md) | 個股（一般股票）清單同步與名稱補齊 |
-| tw-quant-realtime | [T025-stock-realtime-and-data](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T025-stock-realtime-and-data.md) | 個股即時訂閱強化 + 個股三大法人/配息來源 |
-| tw-quant-realtime | [T026-classify-by-index-composition](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T026-classify-by-index-composition.md) | 依「指數/成分組成」補強分類 |
+| tw-quant-realtime | [T044-holdings-monthly-dividend-column](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T044-holdings-monthly-dividend-column.md) | 自有持股 — 預計月配息欄位（個股+加總） |
+| tw-quant-realtime | [T045-calculator-persistence](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T045-calculator-persistence.md) | ETF 計算機／持股組合 localStorage 持久化 |
+| tw-quant-realtime | [T046-holdings-tabs-and-history-chart](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T046-holdings-tabs-and-history-chart.md) | 持股頁分頁（個股行情/自訂檢視）+ 組合歷史走勢線 |
+| tw-quant-realtime | [T047-oscillator-xaxis](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T047-oscillator-xaxis.md) | 技術分析 — MACD/RSI/KDJ 子圖顯示時間軸 |
+| tw-quant-realtime | [T048-yahoo-portfolio-sync](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T048-yahoo-portfolio-sync.md) | Yahoo 持股明細同步研究與實作 |
 
 ---
 
 ## ✅ 今日完成任務
 
-| 專案 | 任務 | 標題 |
-| -- | -- | -- |
-| tw-quant-realtime | [T003-fugle-quote-provider](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T003-fugle-quote-provider.md) | Fugle 行情 Provider（REST/WS）與 MarketProvider 介面 |
-| tw-quant-realtime | [T004-etf-listing-sync](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T004-etf-listing-sync.md) | 交易所清單同步與新上市/下市偵測 |
-| tw-quant-realtime | [T005-classification-tagger](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T005-classification-tagger.md) | 分類引擎（名稱/指數打標）與手動覆寫 API |
-| tw-quant-realtime | [T006-api-assets-categories](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T006-api-assets-categories.md) | REST API — assets 與 categories |
-| tw-quant-realtime | [T007-api-watchlist-alert-engine](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T007-api-watchlist-alert-engine.md) | REST API — watchlist 與監控水位告警引擎 |
-| tw-quant-realtime | [T008-telegram-notify](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T008-telegram-notify.md) | Telegram 通知模組與設定 |
-| tw-quant-realtime | [T009-import-nav-holdings-industry](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T009-import-nav-holdings-industry.md) | 歷史資料匯入 — 淨值、成分股、成分股進出、行業分類 |
-| tw-quant-realtime | [T010-import-institutional-shareholders-dividends](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T010-import-institutional-shareholders-dividends.md) | 歷史資料匯入 — 三大法人、大股東、配息與年化殖利率 |
-| tw-quant-realtime | [T011-sse-stream](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T011-sse-stream.md) | SSE 推播串流與前端接線 |
-| tw-quant-realtime | [T012-frontend-home-categories](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T012-frontend-home-categories.md) | 前端 — 首頁與分類入口 |
-| tw-quant-realtime | [T013-frontend-category-grid](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T013-frontend-category-grid.md) | 前端 — 分類方格頁（無搜尋/篩選） |
-| tw-quant-realtime | [T014-frontend-detail-core](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T014-frontend-detail-core.md) | 前端 — 詳情頁（總覽 / 成分股 / 淨值） |
-| tw-quant-realtime | [T015-frontend-detail-institutional-dividend](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T015-frontend-detail-institutional-dividend.md) | 前端 — 詳情頁（三大法人 / 大股東 / 配息與年化殖利率） |
-| tw-quant-realtime | [T016-frontend-watchlist-page](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T016-frontend-watchlist-page.md) | 前端 — 自選股與監控水位管理頁 |
-| tw-quant-realtime | [T017-frontend-telegram-settings](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T017-frontend-telegram-settings.md) | 前端 — Telegram 與通知設定頁 |
-| tw-quant-realtime | [T018-night-batch-scheduler](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T018-night-batch-scheduler.md) | 日切 Batch、排程與分類重判 |
-| tw-quant-realtime | [T019-testing-error-handling](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T019-testing-error-handling.md) | 測試與錯誤處理整合 |
-| tw-quant-realtime | [T020-docs-deployment](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T020-docs-deployment.md) | README、部署與維運文件 |
+_無_
 
 ---
 
 ## 🔥 待處理高優先級
 
-_無_
+| 專案 | 任務 | 標題 | 優先 |
+| -- | -- | -- | -- |
+| cairn-research | [T423-watchlist-schedule-briefing-cli-fix](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T423-watchlist-schedule-briefing-cli-fix.md) | 修復自選清單、排程與簡報 CLI（enable/run placeholder、briefing 空內容） | high |
+| cairn-research | [T424-cli-e2e-tests](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T424-cli-e2e-tests.md) | 建立 CLI E2E 測試框架與回歸案例（kpi/event/prediction/watchlist/schedule/briefing） | high |
+| cairn-research | [T425-telegram-briefing-notifier](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T425-telegram-briefing-notifier.md) | Telegram 簡報推播真實化（移除假成功 stub，補 Bot API 與錯誤處理） | high |
+| cairn-research | [T426-contradiction-supersedes-reassess](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T426-contradiction-supersedes-reassess.md) | 修正矛盾分類 supersedes 查詢與 reassess 只處理 OPEN 訊號 | high |
+| cairn-research | [T427-mypy-gate-remediation](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T427-mypy-gate-remediation.md) | 修復 mypy 品質閘門（非法套件名、services/CLI 型別、階段性 baseline） | high |
+| cairn-research | [T428-github-actions-ci](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T428-github-actions-ci.md) | 建立 GitHub Actions CI 品質閘門（ruff、mypy、pytest、uv lock） | high |
+| cairn-research | [T429-golden-test-seeded-fixtures](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T429-golden-test-seeded-fixtures.md) | Golden dataset 種子 fixture 與 170 條測試實跑（消除全數 skip） | high |
+| cairn-research | [T434-config-env-alignment](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T434-config-env-alignment.md) | 設定載入統一與依賴對齊（CAIRN_DSN/.env、Garage S3、boto3） | high |
 
 ---
 
@@ -81,12 +70,28 @@ _無_
 
 | 專案 | 任務 | 標題 | 優先 |
 | -- | -- | -- | -- |
-| tw-quant-realtime | [T021-advanced-metrics-compute](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T021-advanced-metrics-compute.md) | 進階屬性計算與回填（台積電占比/集中度/漲跌幅/折溢價） | medium |
-| tw-quant-realtime | [T022-advanced-category-tagging](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T022-advanced-category-tagging.md) | 進階(advanced)分類標籤引擎（屬性:級距/值） | medium |
-| tw-quant-realtime | [T023-etf-basic-data-backfill](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T023-etf-basic-data-backfill.md) | ETF 外部基本資料回填（規模/費用率/成立日/債券信用/經理人等 + 配息頻率/殖利率推導） | medium |
-| tw-quant-realtime | [T024-stock-universe-sync](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T024-stock-universe-sync.md) | 個股（一般股票）清單同步與名稱補齊 | medium |
-| tw-quant-realtime | [T025-stock-realtime-and-data](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T025-stock-realtime-and-data.md) | 個股即時訂閱強化 + 個股三大法人/配息來源 | medium |
-| tw-quant-realtime | [T026-classify-by-index-composition](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T026-classify-by-index-composition.md) | 依「指數/成分組成」補強分類 | medium |
+| cairn-research | [T423-watchlist-schedule-briefing-cli-fix](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T423-watchlist-schedule-briefing-cli-fix.md) | 修復自選清單、排程與簡報 CLI（enable/run placeholder、briefing 空內容） | high |
+| cairn-research | [T424-cli-e2e-tests](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T424-cli-e2e-tests.md) | 建立 CLI E2E 測試框架與回歸案例（kpi/event/prediction/watchlist/schedule/briefing） | high |
+| cairn-research | [T425-telegram-briefing-notifier](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T425-telegram-briefing-notifier.md) | Telegram 簡報推播真實化（移除假成功 stub，補 Bot API 與錯誤處理） | high |
+| cairn-research | [T426-contradiction-supersedes-reassess](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T426-contradiction-supersedes-reassess.md) | 修正矛盾分類 supersedes 查詢與 reassess 只處理 OPEN 訊號 | high |
+| cairn-research | [T427-mypy-gate-remediation](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T427-mypy-gate-remediation.md) | 修復 mypy 品質閘門（非法套件名、services/CLI 型別、階段性 baseline） | high |
+| cairn-research | [T428-github-actions-ci](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T428-github-actions-ci.md) | 建立 GitHub Actions CI 品質閘門（ruff、mypy、pytest、uv lock） | high |
+| cairn-research | [T429-golden-test-seeded-fixtures](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T429-golden-test-seeded-fixtures.md) | Golden dataset 種子 fixture 與 170 條測試實跑（消除全數 skip） | high |
+| cairn-research | [T434-config-env-alignment](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T434-config-env-alignment.md) | 設定載入統一與依賴對齊（CAIRN_DSN/.env、Garage S3、boto3） | high |
+| cairn-research | [T430-cli-services-control-coverage](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T430-cli-services-control-coverage.md) | 覆蓋率補強：CLI／services／control_plane（含 Gate token） | medium |
+| cairn-research | [T431-provider-parser-coverage](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T431-provider-parser-coverage.md) | 覆蓋率補強：gateway providers／parsers／clustering（0% 模組） | medium |
+| cairn-research | [T432-version-worker-thesis-coverage](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T432-version-worker-thesis-coverage.md) | 覆蓋率補強：versions／worker／thesis／integrity／LLM providers／agents | medium |
+| cairn-research | [T433-coverage-threshold-t418-correction](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T433-coverage-threshold-t418-correction.md) | 設定覆蓋率門檻並修正 T418 驗收（63% 實況、170 skipped、無 CI 門檻） | medium |
+| cairn-research | [T435-documentation-alignment](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T435-documentation-alignment.md) | 文件對齊（README 三語、known_gaps、SECURITY 聯絡方式） | medium |
+| cairn-research | [T436-dead-code-cleanup](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T436-dead-code-cleanup.md) | 重複抽象層與 dead code 清理（abstract_repository、engine/tests mock、legacy CLI） | medium |
+| cairn-research | [T438-type-ignore-exception-cleanup](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T438-type-ignore-exception-cleanup.md) | type: ignore 與 except Exception 收斂（engine 43／tests 57／21 處） | medium |
+| tw-quant-realtime | [T044-holdings-monthly-dividend-column](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T044-holdings-monthly-dividend-column.md) | 自有持股 — 預計月配息欄位（個股+加總） | medium |
+| tw-quant-realtime | [T045-calculator-persistence](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T045-calculator-persistence.md) | ETF 計算機／持股組合 localStorage 持久化 | medium |
+| tw-quant-realtime | [T046-holdings-tabs-and-history-chart](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T046-holdings-tabs-and-history-chart.md) | 持股頁分頁（個股行情/自訂檢視）+ 組合歷史走勢線 | medium |
+| cairn-research | [T437-artifacts-untrack](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T437-artifacts-untrack.md) | 執行期產物 .artifacts 退出版控（70 個檔案）與 gitignore 補強 | low |
+| cairn-research | [T439-integration-test-speedup](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T439-integration-test-speedup.md) | 整合測試加速（目前 49 秒，目標 ≤30 秒） | low |
+| tw-quant-realtime | [T047-oscillator-xaxis](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T047-oscillator-xaxis.md) | 技術分析 — MACD/RSI/KDJ 子圖顯示時間軸 | low |
+| tw-quant-realtime | [T048-yahoo-portfolio-sync](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T048-yahoo-portfolio-sync.md) | Yahoo 持股明細同步研究與實作 | low |
 
 ---
 

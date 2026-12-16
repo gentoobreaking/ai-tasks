@@ -24,6 +24,29 @@
 | 日切 Batch、排程與分類重判 |
 | 測試與錯誤處理整合 |
 | README、部署與維運文件 |
+| 進階屬性計算與回填（台積電占比/集中度/漲跌幅/折溢價） |
+| 進階(advanced)分類標籤引擎（屬性:級距/值） |
+| ETF 外部基本資料回填（規模/費用率/成立日/債券信用/經理人等 + 配息頻率/殖利率推導） |
+| 個股（一般股票）清單同步與名稱補齊 |
+| 個股即時訂閱強化 + 個股三大法人/配息來源 |
+| 依「指數/成分組成」補強分類 |
+| 自定義訂閱清單 + 即時訂閱收斂（預設 00406A） |
+| 進階屬性/分類批次收斂（只跑訂閱清單∪自選、批次化、並發上限） |
+| 上市清單同步穩健化（連續缺席才下市／改用证券清單端點） |
+| 自動資料來源 — 三大法人/大股東/配息/基本資料接 TWSE/函觀站 |
+| 個股 UX — ETF 全覽 + 個股搜尋/加入自選（不混入全覽方格） |
+| CI + 靜態檢查 + 啟動 smoke（防止訂閱收斂回歸） |
+| 維運 — alert_logs 保留清理 + DB 備份/Checkpoint |
+| 技術分析後端 — K 線指標計算與 API（MA/RSI/MACD/KDJ/布林） |
+| 技術分析前端 — 獨立儀表板（K線/均線疊加/指標子圖/期間切換） |
+| 三大法人/配息/大股東資料來源（TWSE 端點探查＋可串接處接入或 CSV 匯入 CLI） |
+| 即時（盤中）技術分析 — 分時 K 線 + SSE 即時價驅動 |
+| 互動式圖表 — 可拖曳縮放＋左右平移 |
+| 高股息 ETF — 依配息頻率分組 + 依近一年配息總額排序 |
+| 高股息分類 — 依殖利率 % 排序（Fugle 現價計算） |
+| 全宇宙 ETF 配息掃描 + wantgoo 交叉比對 |
+| ETF 計算機 — 自選組合・投入金額・預估每月配息 |
+| 自有持股 — 持股明細／交易紀錄／損益試算 |
 
 ## Skip 項目
 
@@ -35,18 +58,17 @@
 
 | Task | 名稱 | 說明 |
 |------|------|------|
-| | | |
+| [T44-holdings-monthly-dividend-column](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T044-holdings-monthly-dividend-column.md) | 自有持股 — 預計月配息欄位（個股+加總） | |
+| [T45-calculator-persistence](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T045-calculator-persistence.md) | ETF 計算機／持股組合 localStorage 持久化 | |
+| [T46-holdings-tabs-and-history-chart](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T046-holdings-tabs-and-history-chart.md) | 持股頁分頁（個股行情/自訂檢視）+ 組合歷史走勢線 | |
+| [T47-oscillator-xaxis](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T047-oscillator-xaxis.md) | 技術分析 — MACD/RSI/KDJ 子圖顯示時間軸 | |
+| [T48-yahoo-portfolio-sync](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T048-yahoo-portfolio-sync.md) | Yahoo 持股明細同步研究與實作 | |
 
 ## 待實作
 
 | Task | 名稱 | 說明 |
 |------|------|------|
-| [T21-advanced-metrics-compute](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T021-advanced-metrics-compute.md) | 進階屬性計算與回填（台積電占比/集中度/漲跌幅/折溢價） | |
-| [T22-advanced-category-tagging](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T022-advanced-category-tagging.md) | 進階(advanced)分類標籤引擎（屬性:級距/值） | |
-| [T23-etf-basic-data-backfill](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T023-etf-basic-data-backfill.md) | ETF 外部基本資料回填（規模/費用率/成立日/債券信用/經理人等 + 配息頻率/殖利率推導） | |
-| [T24-stock-universe-sync](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T024-stock-universe-sync.md) | 個股（一般股票）清單同步與名稱補齊 | |
-| [T25-stock-realtime-and-data](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T025-stock-realtime-and-data.md) | 個股即時訂閱強化 + 個股三大法人/配息來源 | |
-| [T26-classify-by-index-composition](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T026-classify-by-index-composition.md) | 依「指數/成分組成」補強分類 | |
+| | | |
 
 ## Task 列表
 
@@ -72,13 +94,35 @@
 | [T18-night-batch-scheduler](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T018-night-batch-scheduler.md) | 日切 Batch、排程與分類重判 | ✅ done |
 | [T19-testing-error-handling](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T019-testing-error-handling.md) | 測試與錯誤處理整合 | ✅ done |
 | [T20-docs-deployment](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T020-docs-deployment.md) | README、部署與維運文件 | ✅ done |
-| [T21-advanced-metrics-compute](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T021-advanced-metrics-compute.md) | 進階屬性計算與回填（台積電占比/集中度/漲跌幅/折溢價） | 📋 pending |
-| [T22-advanced-category-tagging](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T022-advanced-category-tagging.md) | 進階(advanced)分類標籤引擎（屬性:級距/值） | 📋 pending |
-| [T23-etf-basic-data-backfill](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T023-etf-basic-data-backfill.md) | ETF 外部基本資料回填（規模/費用率/成立日/債券信用/經理人等 + 配息頻率/殖利率推導） | 📋 pending |
-| [T24-stock-universe-sync](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T024-stock-universe-sync.md) | 個股（一般股票）清單同步與名稱補齊 | 📋 pending |
-| [T25-stock-realtime-and-data](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T025-stock-realtime-and-data.md) | 個股即時訂閱強化 + 個股三大法人/配息來源 | 📋 pending |
-| [T26-classify-by-index-composition](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T026-classify-by-index-composition.md) | 依「指數/成分組成」補強分類 | 📋 pending |
+| [T21-advanced-metrics-compute](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T021-advanced-metrics-compute.md) | 進階屬性計算與回填（台積電占比/集中度/漲跌幅/折溢價） | ✅ done |
+| [T22-advanced-category-tagging](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T022-advanced-category-tagging.md) | 進階(advanced)分類標籤引擎（屬性:級距/值） | ✅ done |
+| [T23-etf-basic-data-backfill](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T023-etf-basic-data-backfill.md) | ETF 外部基本資料回填（規模/費用率/成立日/債券信用/經理人等 + 配息頻率/殖利率推導） | ✅ done |
+| [T24-stock-universe-sync](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T024-stock-universe-sync.md) | 個股（一般股票）清單同步與名稱補齊 | ✅ done |
+| [T25-stock-realtime-and-data](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T025-stock-realtime-and-data.md) | 個股即時訂閱強化 + 個股三大法人/配息來源 | ✅ done |
+| [T26-classify-by-index-composition](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T026-classify-by-index-composition.md) | 依「指數/成分組成」補強分類 | ✅ done |
+| [T27-custom-subscriptions-realtime](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T027-custom-subscriptions-realtime.md) | 自定義訂閱清單 + 即時訂閱收斂（預設 00406A） | ✅ done |
+| [T28-advanced-batch-scoped](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T028-advanced-batch-scoped.md) | 進階屬性/分類批次收斂（只跑訂閱清單∪自選、批次化、並發上限） | ✅ done |
+| [T29-listing-sync-robust](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T029-listing-sync-robust.md) | 上市清單同步穩健化（連續缺席才下市／改用证券清單端點） | ✅ done |
+| [T30-auto-data-sources](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T030-auto-data-sources.md) | 自動資料來源 — 三大法人/大股東/配息/基本資料接 TWSE/函觀站 | ✅ done |
+| [T31-stock-ux-search-favorites](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T031-stock-ux-search-favorites.md) | 個股 UX — ETF 全覽 + 個股搜尋/加入自選（不混入全覽方格） | ✅ done |
+| [T32-ci-lint-startup-smoke](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T032-ci-lint-startup-smoke.md) | CI + 靜態檢查 + 啟動 smoke（防止訂閱收斂回歸） | ✅ done |
+| [T33-ops-retention-backup](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T033-ops-retention-backup.md) | 維運 — alert_logs 保留清理 + DB 備份/Checkpoint | ✅ done |
+| [T34-ta-backend-indicators](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T034-ta-backend-indicators.md) | 技術分析後端 — K 線指標計算與 API（MA/RSI/MACD/KDJ/布林） | ✅ done |
+| [T35-ta-frontend-dashboard](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T035-ta-frontend-dashboard.md) | 技術分析前端 — 獨立儀表板（K線/均線疊加/指標子圖/期間切換） | ✅ done |
+| [T36-data-sources-institutional-dividends](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T036-data-sources-institutional-dividends.md) | 三大法人/配息/大股東資料來源（TWSE 端點探查＋可串接處接入或 CSV 匯入 CLI） | ✅ done |
+| [T37-realtime-ta-dashboard](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T037-realtime-ta-dashboard.md) | 即時（盤中）技術分析 — 分時 K 線 + SSE 即時價驅動 | ✅ done |
+| [T38-interactive-chart-zoom-pan](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T038-interactive-chart-zoom-pan.md) | 互動式圖表 — 可拖曳縮放＋左右平移 | ✅ done |
+| [T39-high-dividend-freq-group-and-sort](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T039-high-dividend-freq-group-and-sort.md) | 高股息 ETF — 依配息頻率分組 + 依近一年配息總額排序 | ✅ done |
+| [T40-dividend-yield-sort](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T040-dividend-yield-sort.md) | 高股息分類 — 依殖利率 % 排序（Fugle 現價計算） | ✅ done |
+| [T41-full-etf-dividend-scan-and-wantgoo-crosscheck](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T041-full-etf-dividend-scan-and-wantgoo-crosscheck.md) | 全宇宙 ETF 配息掃描 + wantgoo 交叉比對 | ✅ done |
+| [T42-etf-calculator](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T042-etf-calculator.md) | ETF 計算機 — 自選組合・投入金額・預估每月配息 | ✅ done |
+| [T43-my-holdings](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T043-my-holdings.md) | 自有持股 — 持股明細／交易紀錄／損益試算 | ✅ done |
+| [T44-holdings-monthly-dividend-column](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T044-holdings-monthly-dividend-column.md) | 自有持股 — 預計月配息欄位（個股+加總） | 🔧 in-progress |
+| [T45-calculator-persistence](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T045-calculator-persistence.md) | ETF 計算機／持股組合 localStorage 持久化 | 🔧 in-progress |
+| [T46-holdings-tabs-and-history-chart](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T046-holdings-tabs-and-history-chart.md) | 持股頁分頁（個股行情/自訂檢視）+ 組合歷史走勢線 | 🔧 in-progress |
+| [T47-oscillator-xaxis](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T047-oscillator-xaxis.md) | 技術分析 — MACD/RSI/KDJ 子圖顯示時間軸 | 🔧 in-progress |
+| [T48-yahoo-portfolio-sync](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T048-yahoo-portfolio-sync.md) | Yahoo 持股明細同步研究與實作 | 🔧 in-progress |
 
-**✅ done: 20 | 🔧 in-progress: 0 | ⏭️ skip: 0 | 📋 pending: 6**
+**✅ done: 43 | 🔧 in-progress: 5 | ⏭️ skip: 0 | 📋 pending: 0**
 
-> 自動生成於 2026-12-16 11:00
+> 自動生成於 2026-12-17 00:28
