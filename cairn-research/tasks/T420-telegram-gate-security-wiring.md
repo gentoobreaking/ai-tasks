@@ -3,7 +3,7 @@ github_issue: N/A
 title: Telegram Gate 安全機制接線（白名單、一次性 HMAC token、webhook secret）
 type: fix
 priority: high
-status: pending
+status: done
 depends_on:
 - T305-human-gate-bot
 - T415-project-structure-refactor
@@ -38,13 +38,13 @@ blocked_on: []
 5. `verify_webhook_secret()` 保持 constant-time 比較；補上 webhook 收到 update 時必須先驗證 secret 的介面與測試（若尚無 handler，至少提供可測的純函式）。
 
 ## 驗收標準
-- [ ] `TelegramNotifier` 在 `allowed_chat_ids` 不含目的地 chat_id 時，`send_gate_request` 回傳 `ok=False`，且不發出 HTTP 請求。
-- [ ] `allowed_chat_ids` 為空集合時，預設拒絕送出（不再預設允許）。
-- [ ] `verify_callback_signature` 對正確 token 回傳 `True`；對錯誤簽章、過期 token、已使用 token、缺少欄位皆回傳 `False`。
-- [ ] callback_data 長度 ≤64 bytes，且有測試斷言。
-- [ ] `build_notifier_from_env()` 在缺少 token/chat_id/白名單時回傳 `None`；完整設定時回傳的 Notifier 帶入正確 secret 與白名單。
-- [ ] 負面測試至少涵蓋：白名單外 chat_id、重放 token、過期 token、錯誤 webhook secret。
-- [ ] `uv run pytest -q`：0 failed、0 error；`uv run ruff check .` 與 `ruff format --check .` 通過。
+- [x] `TelegramNotifier` 在 `allowed_chat_ids` 不含目的地 chat_id 時，`send_gate_request` 回傳 `ok=False`，且不發出 HTTP 請求。
+- [x] `allowed_chat_ids` 為空集合時，預設拒絕送出（不再預設允許）。
+- [x] `verify_callback_signature` 對正確 token 回傳 `True`；對錯誤簽章、過期 token、已使用 token、缺少欄位皆回傳 `False`。
+- [x] callback_data 長度 ≤64 bytes，且有測試斷言。
+- [x] `build_notifier_from_env()` 在缺少 token/chat_id/白名單時回傳 `None`；完整設定時回傳的 Notifier 帶入正確 secret 與白名單。
+- [x] 負面測試至少涵蓋：白名單外 chat_id、重放 token、過期 token、錯誤 webhook secret。
+- [x] `uv run pytest -q`：0 failed、0 error；`uv run ruff check .` 與 `ruff format --check .` 通過。
 
 ## 備註
 - 若採伺服器端 opaque token 對照表，重啟後未使用 token 會失效；需在 `docs/known_gaps.md` 註明此限制，或改存 DB（本任務不强制）。
