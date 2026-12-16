@@ -1,6 +1,6 @@
 # 📁 Projects Dashboard
 
-> 最後更新: 2026-12-15 20:27 · 自動生成
+> 最後更新: 2026-12-16 11:00 · 自動生成
 
 ---
 
@@ -8,13 +8,24 @@
 
 | 指標 | 數量 |
 |------|------|
-| 專案數 | 64 |
-| 任務總數 | 1771 |
-| ✅ 已完成 | 1708 |
-| ⬜ 待處理 | 0 |
+| 專案數 | 66 |
+| 任務總數 | 1809 |
+| ✅ 已完成 | 1740 |
+| ⬜ 待處理 | 6 |
 | 🔄 進行中 | 0 |
 | ⏭️ 跳過 | 63 |
-| 總完成率 | 100% |
+| 總完成率 | 99% |
+
+## ⬜ 待處理
+
+| 專案 | 任務 | 標題 | 狀態 |
+|------|------|------|------|
+| tw-quant-realtime | [T021-advanced-metrics-compute](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T021-advanced-metrics-compute.md) | 進階屬性計算與回填（台積電占比/集中度/漲跌幅/折溢價） | ⬜ |
+| tw-quant-realtime | [T022-advanced-category-tagging](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T022-advanced-category-tagging.md) | 進階(advanced)分類標籤引擎（屬性:級距/值） | ⬜ |
+| tw-quant-realtime | [T023-etf-basic-data-backfill](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T023-etf-basic-data-backfill.md) | ETF 外部基本資料回填（規模/費用率/成立日/債券信用/經理人等 + 配息頻率/殖利率推導） | ⬜ |
+| tw-quant-realtime | [T024-stock-universe-sync](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T024-stock-universe-sync.md) | 個股（一般股票）清單同步與名稱補齊 | ⬜ |
+| tw-quant-realtime | [T025-stock-realtime-and-data](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T025-stock-realtime-and-data.md) | 個股即時訂閱強化 + 個股三大法人/配息來源 | ⬜ |
+| tw-quant-realtime | [T026-classify-by-index-composition](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T026-classify-by-index-composition.md) | 依「指數/成分組成」補強分類 | ⬜ |
 
 ---
 
@@ -22,8 +33,8 @@
 
 | 指標 | 數值 |
 |------|------|
-| 過去 7 天完成 | 17 |
-| 過去 30 天完成 | 70 |
+| 過去 7 天完成 | 49 |
+| 過去 30 天完成 | 102 |
 | 平均週期時間 | 2.5 天 |
 | 週期時間中位數 | 0.0 天 |
 
@@ -31,12 +42,12 @@
 ```mermaid
 xychart-beta
     title "過去 14 天任務完成趨勢"
-    x-axis ["12-02", "12-03", "12-04", "12-05", "12-06", "12-07", "12-08", "12-09", "12-10", "12-11", "12-12", "12-13", "12-14", "12-15"]
-    y-axis "完成數" 0 --> 17
-    line [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 17]
+    x-axis ["12-03", "12-04", "12-05", "12-06", "12-07", "12-08", "12-09", "12-10", "12-11", "12-12", "12-13", "12-14", "12-15", "12-16"]
+    y-axis "完成數" 0 --> 31
+    line [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 31, 18]
 ```
 
-📊 總計: 17 | 日均: 1.2 | 本週: 17 | 📈 成長中
+📊 總計: 49 | 日均: 3.5 | 本週: 49 | 📈 成長中
 
 ## 📋 專案列表
 
@@ -99,11 +110,13 @@ xychart-beta
 | ✅ | [tw-quant-db](https://github.com/gentoobreaking/ai-tasks/tree/main/tw-quant-db) | 38 | 37 | 0 | 0 | 1 | ████████████████████ 100% | 2026-09-02T05:45:00Z |
 | ✅ | [tw-quant-mcp](https://github.com/gentoobreaking/ai-tasks/tree/main/tw-quant-mcp) | 243 | 243 | 0 | 0 | 0 | ████████████████████ 100% | 2026-08-26 |
 | ✅ | [tw-quant-pickup](https://github.com/gentoobreaking/ai-tasks/tree/main/tw-quant-pickup) | 49 | 49 | 0 | 0 | 0 | ████████████████████ 100% | 2026-09-02T06:30:00Z |
+| ⬜ | [tw-quant-realtime](https://github.com/gentoobreaking/ai-tasks/tree/main/tw-quant-realtime) | 26 | 20 | 6 | 0 | 0 | ███████████████░░░░░ 76% | 2026-12-16 |
 | ✅ | [tw-quant-selector](https://github.com/gentoobreaking/ai-tasks/tree/main/tw-quant-selector) | 148 | 148 | 0 | 0 | 0 | ████████████████████ 100% | 2026-08-15 |
 | ✅ | [tw-quant-signal](https://github.com/gentoobreaking/ai-tasks/tree/main/tw-quant-signal) | 32 | 32 | 0 | 0 | 0 | ████████████████████ 100% | 2026-08-19 |
 | ✅ | [twse-monitor](https://github.com/gentoobreaking/ai-tasks/tree/main/twse-monitor) | 11 | 11 | 0 | 0 | 0 | ████████████████████ 100% | 2026-05-07 |
 | ✅ | [twstock-bfp-research](https://github.com/gentoobreaking/ai-tasks/tree/main/twstock-bfp-research) | 1 | 1 | 0 | 0 | 0 | ████████████████████ 100% | 2026-05-06 |
 | ✅ | [ux-improvement](https://github.com/gentoobreaking/ai-tasks/tree/main/ux-improvement) | 2 | 2 | 0 | 0 | 0 | ████████████████████ 100% | 2026-04-04 |
+| ✅ | [videoapp2](https://github.com/gentoobreaking/ai-tasks/tree/main/videoapp2) | 12 | 12 | 0 | 0 | 0 | ████████████████████ 100% | 2026-12-15 |
 | ✅ | [working-issue](https://github.com/gentoobreaking/ai-tasks/tree/main/working-issue) | 4 | 4 | 0 | 0 | 0 | ████████████████████ 100% | 2026-05-07 |
 | ✅ | [xiamen-travel](https://github.com/gentoobreaking/ai-tasks/tree/main/xiamen-travel) | 5 | 5 | 0 | 0 | 0 | ████████████████████ 100% | 2026-04-19 |
 
