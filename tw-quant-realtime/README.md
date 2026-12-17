@@ -47,6 +47,18 @@
 | 全宇宙 ETF 配息掃描 + wantgoo 交叉比對 |
 | ETF 計算機 — 自選組合・投入金額・預估每月配息 |
 | 自有持股 — 持股明細／交易紀錄／損益試算 |
+| 自有持股 — 預計月配息欄位（個股+加總） |
+| ETF 計算機／持股組合 localStorage 持久化 |
+| 持股頁分頁（個股行情/自訂檢視）+ 組合歷史走勢線 |
+| 技術分析 — MACD/RSI/KDJ 子圖顯示時間軸 |
+| Yahoo 持股明細同步研究與實作 |
+| 自有持股自動加入訂閱/監控（含高低水位預設） |
+| 持股頁排版調整（摘要加總上方＋列雙軌） |
+| 修正個股頁「← 回首頁」跳到分類頁的 bug |
+| 配息頁小數精度修正＋全庫配息稽核 |
+| 個股（stock）詳情頁 Overview 資料補全 |
+| 持股頁雙軌列欄位對齊修正（L2 每個值對齊 L1 對應欄位下方） |
+| 既有持股自動加入監控回填（T049 增量觸發補不到上線前持股） |
 
 ## Skip 項目
 
@@ -58,11 +70,7 @@
 
 | Task | 名稱 | 說明 |
 |------|------|------|
-| [T44-holdings-monthly-dividend-column](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T044-holdings-monthly-dividend-column.md) | 自有持股 — 預計月配息欄位（個股+加總） | |
-| [T45-calculator-persistence](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T045-calculator-persistence.md) | ETF 計算機／持股組合 localStorage 持久化 | |
-| [T46-holdings-tabs-and-history-chart](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T046-holdings-tabs-and-history-chart.md) | 持股頁分頁（個股行情/自訂檢視）+ 組合歷史走勢線 | |
-| [T47-oscillator-xaxis](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T047-oscillator-xaxis.md) | 技術分析 — MACD/RSI/KDJ 子圖顯示時間軸 | |
-| [T48-yahoo-portfolio-sync](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T048-yahoo-portfolio-sync.md) | Yahoo 持股明細同步研究與實作 | |
+| | | |
 
 ## 待實作
 
@@ -117,12 +125,19 @@
 | [T41-full-etf-dividend-scan-and-wantgoo-crosscheck](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T041-full-etf-dividend-scan-and-wantgoo-crosscheck.md) | 全宇宙 ETF 配息掃描 + wantgoo 交叉比對 | ✅ done |
 | [T42-etf-calculator](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T042-etf-calculator.md) | ETF 計算機 — 自選組合・投入金額・預估每月配息 | ✅ done |
 | [T43-my-holdings](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T043-my-holdings.md) | 自有持股 — 持股明細／交易紀錄／損益試算 | ✅ done |
-| [T44-holdings-monthly-dividend-column](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T044-holdings-monthly-dividend-column.md) | 自有持股 — 預計月配息欄位（個股+加總） | 🔧 in-progress |
-| [T45-calculator-persistence](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T045-calculator-persistence.md) | ETF 計算機／持股組合 localStorage 持久化 | 🔧 in-progress |
-| [T46-holdings-tabs-and-history-chart](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T046-holdings-tabs-and-history-chart.md) | 持股頁分頁（個股行情/自訂檢視）+ 組合歷史走勢線 | 🔧 in-progress |
-| [T47-oscillator-xaxis](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T047-oscillator-xaxis.md) | 技術分析 — MACD/RSI/KDJ 子圖顯示時間軸 | 🔧 in-progress |
-| [T48-yahoo-portfolio-sync](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T048-yahoo-portfolio-sync.md) | Yahoo 持股明細同步研究與實作 | 🔧 in-progress |
+| [T44-holdings-monthly-dividend-column](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T044-holdings-monthly-dividend-column.md) | 自有持股 — 預計月配息欄位（個股+加總） | ✅ done |
+| [T45-calculator-persistence](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T045-calculator-persistence.md) | ETF 計算機／持股組合 localStorage 持久化 | ✅ done |
+| [T46-holdings-tabs-and-history-chart](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T046-holdings-tabs-and-history-chart.md) | 持股頁分頁（個股行情/自訂檢視）+ 組合歷史走勢線 | ✅ done |
+| [T47-oscillator-xaxis](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T047-oscillator-xaxis.md) | 技術分析 — MACD/RSI/KDJ 子圖顯示時間軸 | ✅ done |
+| [T48-yahoo-portfolio-sync](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T048-yahoo-portfolio-sync.md) | Yahoo 持股明細同步研究與實作 | ✅ done |
+| [T49-holdings-auto-subscribe-watch](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T049-holdings-auto-subscribe-watch.md) | 自有持股自動加入訂閱/監控（含高低水位預設） | ✅ done |
+| [T50-holdings-layout-two-line](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T050-holdings-layout-two-line.md) | 持股頁排版調整（摘要加總上方＋列雙軌） | ✅ done |
+| [T51-detail-back-home-bug](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T051-detail-back-home-bug.md) | 修正個股頁「← 回首頁」跳到分類頁的 bug | ✅ done |
+| [T52-dividend-display-precision-audit](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T052-dividend-display-precision-audit.md) | 配息頁小數精度修正＋全庫配息稽核 | ✅ done |
+| [T53-stock-overview-completeness](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T053-stock-overview-completeness.md) | 個股（stock）詳情頁 Overview 資料補全 | ✅ done |
+| [T54-holdings-dual-row-column-alignment](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T054-holdings-dual-row-column-alignment.md) | 持股頁雙軌列欄位對齊修正（L2 每個值對齊 L1 對應欄位下方） | ✅ done |
+| [T55-holdings-watch-backfill](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T055-holdings-watch-backfill.md) | 既有持股自動加入監控回填（T049 增量觸發補不到上線前持股） | ✅ done |
 
-**✅ done: 43 | 🔧 in-progress: 5 | ⏭️ skip: 0 | 📋 pending: 0**
+**✅ done: 55 | 🔧 in-progress: 0 | ⏭️ skip: 0 | 📋 pending: 0**
 
-> 自動生成於 2026-12-17 00:28
+> 自動生成於 2026-12-17 22:12

@@ -1,6 +1,6 @@
 # 📁 Projects Dashboard
 
-> 最後更新: 2026-12-17 00:28 · 自動生成
+> 最後更新: 2026-12-17 22:12 · 自動生成
 
 ---
 
@@ -9,25 +9,20 @@
 | 指標 | 數量 |
 |------|------|
 | 專案數 | 66 |
-| 任務總數 | 1851 |
-| ✅ 已完成 | 1766 |
-| ⬜ 待處理 | 22 |
-| 🔄 進行中 | 0 |
+| 任務總數 | 1859 |
+| ✅ 已完成 | 1783 |
+| ⬜ 待處理 | 12 |
+| 🔄 進行中 | 1 |
 | ⏭️ 跳過 | 63 |
-| 總完成率 | 98% |
+| 總完成率 | 99% |
 
 ## 🔥 待處理高優先級任務
 
 | 專案 | 任務 | 標題 |
 |------|------|------|
-| cairn-research | [T423-watchlist-schedule-briefing-cli-fix](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T423-watchlist-schedule-briefing-cli-fix.md) | 修復自選清單、排程與簡報 CLI（enable/run placeholder、briefing 空內容） |
-| cairn-research | [T424-cli-e2e-tests](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T424-cli-e2e-tests.md) | 建立 CLI E2E 測試框架與回歸案例（kpi/event/prediction/watchlist/schedule/briefing） |
-| cairn-research | [T425-telegram-briefing-notifier](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T425-telegram-briefing-notifier.md) | Telegram 簡報推播真實化（移除假成功 stub，補 Bot API 與錯誤處理） |
-| cairn-research | [T426-contradiction-supersedes-reassess](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T426-contradiction-supersedes-reassess.md) | 修正矛盾分類 supersedes 查詢與 reassess 只處理 OPEN 訊號 |
-| cairn-research | [T427-mypy-gate-remediation](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T427-mypy-gate-remediation.md) | 修復 mypy 品質閘門（非法套件名、services/CLI 型別、階段性 baseline） |
-| cairn-research | [T428-github-actions-ci](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T428-github-actions-ci.md) | 建立 GitHub Actions CI 品質閘門（ruff、mypy、pytest、uv lock） |
 | cairn-research | [T429-golden-test-seeded-fixtures](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T429-golden-test-seeded-fixtures.md) | Golden dataset 種子 fixture 與 170 條測試實跑（消除全數 skip） |
 | cairn-research | [T434-config-env-alignment](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T434-config-env-alignment.md) | 設定載入統一與依賴對齊（CAIRN_DSN/.env、Garage S3、boto3） |
+| cairn-research | [T513-s-012-telegram-briefing-push](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T513-s-012-telegram-briefing-push.md) | Telegram 簡報推播(Python Notifier;一般通知;不需核准) |
 
 ---
 
@@ -36,12 +31,6 @@
 
 | 專案 | 任務 | 標題 | 狀態 |
 |------|------|------|------|
-| cairn-research | [T423-watchlist-schedule-briefing-cli-fix](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T423-watchlist-schedule-briefing-cli-fix.md) | 修復自選清單、排程與簡報 CLI（enable/run placeholder、briefing 空內容） | ⬜ |
-| cairn-research | [T424-cli-e2e-tests](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T424-cli-e2e-tests.md) | 建立 CLI E2E 測試框架與回歸案例（kpi/event/prediction/watchlist/schedule/briefing） | ⬜ |
-| cairn-research | [T425-telegram-briefing-notifier](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T425-telegram-briefing-notifier.md) | Telegram 簡報推播真實化（移除假成功 stub，補 Bot API 與錯誤處理） | ⬜ |
-| cairn-research | [T426-contradiction-supersedes-reassess](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T426-contradiction-supersedes-reassess.md) | 修正矛盾分類 supersedes 查詢與 reassess 只處理 OPEN 訊號 | ⬜ |
-| cairn-research | [T427-mypy-gate-remediation](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T427-mypy-gate-remediation.md) | 修復 mypy 品質閘門（非法套件名、services/CLI 型別、階段性 baseline） | ⬜ |
-| cairn-research | [T428-github-actions-ci](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T428-github-actions-ci.md) | 建立 GitHub Actions CI 品質閘門（ruff、mypy、pytest、uv lock） | ⬜ |
 | cairn-research | [T429-golden-test-seeded-fixtures](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T429-golden-test-seeded-fixtures.md) | Golden dataset 種子 fixture 與 170 條測試實跑（消除全數 skip） | ⬜ |
 | cairn-research | [T430-cli-services-control-coverage](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T430-cli-services-control-coverage.md) | 覆蓋率補強：CLI／services／control_plane（含 Gate token） | ⬜ |
 | cairn-research | [T431-provider-parser-coverage](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T431-provider-parser-coverage.md) | 覆蓋率補強：gateway providers／parsers／clustering（0% 模組） | ⬜ |
@@ -53,11 +42,13 @@
 | cairn-research | [T437-artifacts-untrack](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T437-artifacts-untrack.md) | 執行期產物 .artifacts 退出版控（70 個檔案）與 gitignore 補強 | ⬜ |
 | cairn-research | [T438-type-ignore-exception-cleanup](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T438-type-ignore-exception-cleanup.md) | type: ignore 與 except Exception 收斂（engine 43／tests 57／21 處） | ⬜ |
 | cairn-research | [T439-integration-test-speedup](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T439-integration-test-speedup.md) | 整合測試加速（目前 49 秒，目標 ≤30 秒） | ⬜ |
-| tw-quant-realtime | [T044-holdings-monthly-dividend-column](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T044-holdings-monthly-dividend-column.md) | 自有持股 — 預計月配息欄位（個股+加總） | ⬜ |
-| tw-quant-realtime | [T045-calculator-persistence](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T045-calculator-persistence.md) | ETF 計算機／持股組合 localStorage 持久化 | ⬜ |
-| tw-quant-realtime | [T046-holdings-tabs-and-history-chart](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T046-holdings-tabs-and-history-chart.md) | 持股頁分頁（個股行情/自訂檢視）+ 組合歷史走勢線 | ⬜ |
-| tw-quant-realtime | [T047-oscillator-xaxis](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T047-oscillator-xaxis.md) | 技術分析 — MACD/RSI/KDJ 子圖顯示時間軸 | ⬜ |
-| tw-quant-realtime | [T048-yahoo-portfolio-sync](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T048-yahoo-portfolio-sync.md) | Yahoo 持股明細同步研究與實作 | ⬜ |
+| cairn-research | [T440-mypy-baseline-followup](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T440-mypy-baseline-followup.md) | mypy 階段性 baseline 收斂（清除 T427 overrides） | ⬜ |
+
+## 🔄 進行中
+
+| 專案 | 任務 | 標題 | 狀態 |
+|------|------|------|------|
+| cairn-research | [T513-s-012-telegram-briefing-push](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T513-s-012-telegram-briefing-push.md) | Telegram 簡報推播(Python Notifier;一般通知;不需核准) | 🔄 |
 
 ---
 
@@ -65,9 +56,9 @@
 
 | 指標 | 數值 |
 |------|------|
-| 過去 7 天完成 | 75 |
-| 過去 30 天完成 | 128 |
-| 平均週期時間 | 2.5 天 |
+| 過去 7 天完成 | 93 |
+| 過去 30 天完成 | 145 |
+| 平均週期時間 | 2.4 天 |
 | 週期時間中位數 | 0.0 天 |
 
 
@@ -75,11 +66,11 @@
 xychart-beta
     title "過去 14 天任務完成趨勢"
     x-axis ["12-04", "12-05", "12-06", "12-07", "12-08", "12-09", "12-10", "12-11", "12-12", "12-13", "12-14", "12-15", "12-16", "12-17"]
-    y-axis "完成數" 0 --> 45
-    line [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 30, 45, 0]
+    y-axis "完成數" 0 --> 51
+    line [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 30, 51, 12]
 ```
 
-📊 總計: 75 | 日均: 5.4 | 本週: 75 | 📈 成長中
+📊 總計: 93 | 日均: 6.6 | 本週: 93 | 📈 成長中
 
 ## 📋 專案列表
 
@@ -90,7 +81,7 @@ xychart-beta
 | ✅ | [automation-tools](https://github.com/gentoobreaking/ai-tasks/tree/main/automation-tools) | 1 | 1 | 0 | 0 | 0 | ████████████████████ 100% | 2026-05-16 |
 | ✅ | [awesome-taiwan-ai-ecosystem](https://github.com/gentoobreaking/ai-tasks/tree/main/awesome-taiwan-ai-ecosystem) | 111 | 111 | 0 | 0 | 0 | ████████████████████ 100% | 2026-09-07 |
 | ✅ | [backup-system](https://github.com/gentoobreaking/ai-tasks/tree/main/backup-system) | 5 | 5 | 0 | 0 | 0 | ████████████████████ 100% | 2026-04-15 |
-| ⬜ | [cairn-research](https://github.com/gentoobreaking/ai-tasks/tree/main/cairn-research) | 90 | 73 | 17 | 0 | 0 | ████████████████░░░░ 81% | 2026-12-16 |
+| 🔄 | [cairn-research](https://github.com/gentoobreaking/ai-tasks/tree/main/cairn-research) | 91 | 78 | 12 | 1 | 0 | █████████████████░░░ 85% | 2026-12-17 |
 | ✅ | [claw-sessions-issue](https://github.com/gentoobreaking/ai-tasks/tree/main/claw-sessions-issue) | 1 | 1 | 0 | 0 | 0 | ████████████████████ 100% | 2026-04-16 |
 | ✅ | [clawhub-oauth-investigation](https://github.com/gentoobreaking/ai-tasks/tree/main/clawhub-oauth-investigation) | 2 | 2 | 0 | 0 | 0 | ████████████████████ 100% | 2026-04-22 |
 | ✅ | [cmd-log-parser](https://github.com/gentoobreaking/ai-tasks/tree/main/cmd-log-parser) | 3 | 3 | 0 | 0 | 0 | ████████████████████ 100% | 2026-04-16 |
@@ -142,7 +133,7 @@ xychart-beta
 | ✅ | [tw-quant-db](https://github.com/gentoobreaking/ai-tasks/tree/main/tw-quant-db) | 38 | 37 | 0 | 0 | 1 | ████████████████████ 100% | 2026-09-02T05:45:00Z |
 | ✅ | [tw-quant-mcp](https://github.com/gentoobreaking/ai-tasks/tree/main/tw-quant-mcp) | 243 | 243 | 0 | 0 | 0 | ████████████████████ 100% | 2026-08-26 |
 | ✅ | [tw-quant-pickup](https://github.com/gentoobreaking/ai-tasks/tree/main/tw-quant-pickup) | 49 | 49 | 0 | 0 | 0 | ████████████████████ 100% | 2026-09-02T06:30:00Z |
-| ⬜ | [tw-quant-realtime](https://github.com/gentoobreaking/ai-tasks/tree/main/tw-quant-realtime) | 48 | 43 | 5 | 0 | 0 | █████████████████░░░ 89% | 2026-12-17 |
+| ✅ | [tw-quant-realtime](https://github.com/gentoobreaking/ai-tasks/tree/main/tw-quant-realtime) | 55 | 55 | 0 | 0 | 0 | ████████████████████ 100% | 2026-12-17 |
 | ✅ | [tw-quant-selector](https://github.com/gentoobreaking/ai-tasks/tree/main/tw-quant-selector) | 148 | 148 | 0 | 0 | 0 | ████████████████████ 100% | 2026-08-15 |
 | ✅ | [tw-quant-signal](https://github.com/gentoobreaking/ai-tasks/tree/main/tw-quant-signal) | 32 | 32 | 0 | 0 | 0 | ████████████████████ 100% | 2026-08-19 |
 | ✅ | [twse-monitor](https://github.com/gentoobreaking/ai-tasks/tree/main/twse-monitor) | 11 | 11 | 0 | 0 | 0 | ████████████████████ 100% | 2026-05-07 |

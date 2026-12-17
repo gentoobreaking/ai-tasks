@@ -3,12 +3,17 @@ github_issue: N/A
 title: Yahoo 持股明細同步研究與實作
 type: feat
 priority: low
-status: in_progress
+status: done
 depends_on:
 - T043-my-holdings
 assignee: "pi with opencode"
 created: 2026-12-17
 updated: 2026-12-17
+
+## 結案紀錄（2026-12-17）
+- **Yahoo 自動同步不可行**（實測 403 需會員 cookie）→ 改提供「文字匯入」：
+  POST /api/holdings/import，每行「代號,股數,平均成本」，UI 有展開盒與說明。
+- commit 8de7b75（已 push）。
 ---
 
 # T048 - 從 tw.stock.yahoo.com/portfolios 同步持股

@@ -3,12 +3,16 @@ github_issue: N/A
 title: 自有持股 — 預計月配息欄位（個股+加總）
 type: feat
 priority: medium
-status: in_progress
+status: done
 depends_on:
 - T043-my-holdings
 assignee: "pi with opencode"
 created: 2026-12-17
 updated: 2026-12-17
+
+## 結案紀錄（2026-12-17）
+- 個股欄位＋加總列完成；公式：最近一次配息÷頻率涵蓋月數（季配平攤到月）。
+- live：00406A 11,178/月；組合加總 $14,900/月（約 178,796/年）。
 ---
 
 # T044 - 持股表「預計月配息」欄位

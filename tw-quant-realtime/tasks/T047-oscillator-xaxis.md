@@ -3,12 +3,15 @@ github_issue: N/A
 title: 技術分析 — MACD/RSI/KDJ 子圖顯示時間軸
 type: feat
 priority: low
-status: in_progress
+status: done
 depends_on:
 - T035-ta-frontend-dashboard
 assignee: "pi with opencode"
 created: 2026-12-17
 updated: 2026-12-17
+
+## 結案紀錄（2026-12-17）
+- 子圖 X 軸完成；日K→MM-DD、分時→HH:mm；隨視窗縮放平移更新。
 ---
 
 # T047 - 指標子圖 X 軸（日期）

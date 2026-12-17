@@ -3,13 +3,16 @@ github_issue: N/A
 title: ETF 計算機／持股組合 localStorage 持久化
 type: feat
 priority: medium
-status: in_progress
+status: done
 depends_on:
 - T042-etf-calculator
 - T043-my-holdings
 assignee: "pi with opencode"
 created: 2026-12-17
 updated: 2026-12-17
+
+## 結案紀錄（2026-12-17）
+- ETF 計算機 localStorage（tqr.calc.v1）完成；持股本存伺服器 DB 已持久化。
 ---
 
 # T045 - 重整後保留組合（localStorage）

@@ -3,12 +3,16 @@ github_issue: N/A
 title: 持股頁分頁（個股行情/自訂檢視）+ 組合歷史走勢線
 type: feat
 priority: medium
-status: in_progress
+status: done
 depends_on:
 - T043-my-holdings
 assignee: "pi with opencode"
 created: 2026-12-17
 updated: 2026-12-17
+
+## 結案紀錄（2026-12-17）
+- 三分頁＋自訂欄位（localStorage）＋組合歷史走勢線（日收盤價×當時持股）完成。
+- 順帶修正隨選報價寫回（盤後不再每次重打 Fugle REST）。
 ---
 
 # T046 - 持股頁分頁與組合歷史走勢
