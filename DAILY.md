@@ -1,6 +1,6 @@
 # 📅 Daily Dashboard - 2026-12-17
 
-> 最後更新: 2026-12-17 22:12 · 自動生成
+> 最後更新: 2026-12-17 22:22 · 自動生成
 
 ---
 
@@ -8,11 +8,11 @@
 
 | 指標 | 數量 |
 |------|------|
-| 新增任務 | 13 |
-| 完成任務 | 12 |
+| 新增任務 | 15 |
+| 完成任務 | 14 |
 | 進行中 | 1 |
 | 待處理 | 12 |
-| 完成率 | 48% |
+| 完成率 | 51% |
 
 ---
 
@@ -20,10 +20,10 @@
 
 | 指標 | 數值 |
 |------|------|
-| 今日完成速率 | 13 任務 |
-| 近 7 日速率 | 13 任務 |
+| 今日完成速率 | 15 任務 |
+| 近 7 日速率 | 15 任務 |
 | 平均循環天數 | 0.0 天 |
-| 今日完成任務循環時間樣本 | 13 筆 |
+| 今日完成任務循環時間樣本 | 15 筆 |
 
 ---
 
@@ -44,6 +44,8 @@
 | tw-quant-realtime | [T053-stock-overview-completeness](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T053-stock-overview-completeness.md) | 個股（stock）詳情頁 Overview 資料補全 |
 | tw-quant-realtime | [T054-holdings-dual-row-column-alignment](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T054-holdings-dual-row-column-alignment.md) | 持股頁雙軌列欄位對齊修正（L2 每個值對齊 L1 對應欄位下方） |
 | tw-quant-realtime | [T055-holdings-watch-backfill](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T055-holdings-watch-backfill.md) | 既有持股自動加入監控回填（T049 增量觸發補不到上線前持股） |
+| tw-quant-realtime | [T057-settings-retention-watch-defaults](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T057-settings-retention-watch-defaults.md) | 設定頁新增「告警保留時間」與「高/低水位預設值(%)」 |
+| tw-quant-realtime | [T058-alert-manual-delete](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T058-alert-manual-delete.md) | 最近告警支援單筆／多選批次刪除 |
 
 ---
 
@@ -63,6 +65,8 @@
 | tw-quant-realtime | [T053-stock-overview-completeness](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T053-stock-overview-completeness.md) | 個股（stock）詳情頁 Overview 資料補全 |
 | tw-quant-realtime | [T054-holdings-dual-row-column-alignment](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T054-holdings-dual-row-column-alignment.md) | 持股頁雙軌列欄位對齊修正（L2 每個值對齊 L1 對應欄位下方） |
 | tw-quant-realtime | [T055-holdings-watch-backfill](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T055-holdings-watch-backfill.md) | 既有持股自動加入監控回填（T049 增量觸發補不到上線前持股） |
+| tw-quant-realtime | [T057-settings-retention-watch-defaults](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T057-settings-retention-watch-defaults.md) | 設定頁新增「告警保留時間」與「高/低水位預設值(%)」 |
+| tw-quant-realtime | [T058-alert-manual-delete](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T058-alert-manual-delete.md) | 最近告警支援單筆／多選批次刪除 |
 
 ---
 

@@ -1,6 +1,6 @@
 # 📁 Projects Dashboard
 
-> 最後更新: 2026-12-17 22:12 · 自動生成
+> 最後更新: 2026-12-17 22:22 · 自動生成
 
 ---
 
@@ -9,8 +9,8 @@
 | 指標 | 數量 |
 |------|------|
 | 專案數 | 66 |
-| 任務總數 | 1859 |
-| ✅ 已完成 | 1783 |
+| 任務總數 | 1861 |
+| ✅ 已完成 | 1785 |
 | ⬜ 待處理 | 12 |
 | 🔄 進行中 | 1 |
 | ⏭️ 跳過 | 63 |
@@ -56,8 +56,8 @@
 
 | 指標 | 數值 |
 |------|------|
-| 過去 7 天完成 | 93 |
-| 過去 30 天完成 | 145 |
+| 過去 7 天完成 | 95 |
+| 過去 30 天完成 | 147 |
 | 平均週期時間 | 2.4 天 |
 | 週期時間中位數 | 0.0 天 |
 
@@ -67,10 +67,10 @@ xychart-beta
     title "過去 14 天任務完成趨勢"
     x-axis ["12-04", "12-05", "12-06", "12-07", "12-08", "12-09", "12-10", "12-11", "12-12", "12-13", "12-14", "12-15", "12-16", "12-17"]
     y-axis "完成數" 0 --> 51
-    line [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 30, 51, 12]
+    line [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 30, 51, 14]
 ```
 
-📊 總計: 93 | 日均: 6.6 | 本週: 93 | 📈 成長中
+📊 總計: 95 | 日均: 6.8 | 本週: 95 | 📈 成長中
 
 ## 📋 專案列表
 
@@ -133,7 +133,7 @@ xychart-beta
 | ✅ | [tw-quant-db](https://github.com/gentoobreaking/ai-tasks/tree/main/tw-quant-db) | 38 | 37 | 0 | 0 | 1 | ████████████████████ 100% | 2026-09-02T05:45:00Z |
 | ✅ | [tw-quant-mcp](https://github.com/gentoobreaking/ai-tasks/tree/main/tw-quant-mcp) | 243 | 243 | 0 | 0 | 0 | ████████████████████ 100% | 2026-08-26 |
 | ✅ | [tw-quant-pickup](https://github.com/gentoobreaking/ai-tasks/tree/main/tw-quant-pickup) | 49 | 49 | 0 | 0 | 0 | ████████████████████ 100% | 2026-09-02T06:30:00Z |
-| ✅ | [tw-quant-realtime](https://github.com/gentoobreaking/ai-tasks/tree/main/tw-quant-realtime) | 55 | 55 | 0 | 0 | 0 | ████████████████████ 100% | 2026-12-17 |
+| ✅ | [tw-quant-realtime](https://github.com/gentoobreaking/ai-tasks/tree/main/tw-quant-realtime) | 57 | 57 | 0 | 0 | 0 | ████████████████████ 100% | 2026-12-17 |
 | ✅ | [tw-quant-selector](https://github.com/gentoobreaking/ai-tasks/tree/main/tw-quant-selector) | 148 | 148 | 0 | 0 | 0 | ████████████████████ 100% | 2026-08-15 |
 | ✅ | [tw-quant-signal](https://github.com/gentoobreaking/ai-tasks/tree/main/tw-quant-signal) | 32 | 32 | 0 | 0 | 0 | ████████████████████ 100% | 2026-08-19 |
 | ✅ | [twse-monitor](https://github.com/gentoobreaking/ai-tasks/tree/main/twse-monitor) | 11 | 11 | 0 | 0 | 0 | ████████████████████ 100% | 2026-05-07 |
