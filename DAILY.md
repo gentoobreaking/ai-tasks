@@ -1,6 +1,6 @@
 # 📅 Daily Dashboard - 2026-12-17
 
-> 最後更新: 2026-12-17 22:22 · 自動生成
+> 最後更新: 2026-12-17 22:56 · 自動生成
 
 ---
 
@@ -8,11 +8,11 @@
 
 | 指標 | 數量 |
 |------|------|
-| 新增任務 | 15 |
-| 完成任務 | 14 |
+| 新增任務 | 18 |
+| 完成任務 | 17 |
 | 進行中 | 1 |
 | 待處理 | 12 |
-| 完成率 | 51% |
+| 完成率 | 56% |
 
 ---
 
@@ -20,10 +20,10 @@
 
 | 指標 | 數值 |
 |------|------|
-| 今日完成速率 | 15 任務 |
-| 近 7 日速率 | 15 任務 |
+| 今日完成速率 | 18 任務 |
+| 近 7 日速率 | 18 任務 |
 | 平均循環天數 | 0.0 天 |
-| 今日完成任務循環時間樣本 | 15 筆 |
+| 今日完成任務循環時間樣本 | 18 筆 |
 
 ---
 
@@ -46,6 +46,9 @@
 | tw-quant-realtime | [T055-holdings-watch-backfill](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T055-holdings-watch-backfill.md) | 既有持股自動加入監控回填（T049 增量觸發補不到上線前持股） |
 | tw-quant-realtime | [T057-settings-retention-watch-defaults](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T057-settings-retention-watch-defaults.md) | 設定頁新增「告警保留時間」與「高/低水位預設值(%)」 |
 | tw-quant-realtime | [T058-alert-manual-delete](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T058-alert-manual-delete.md) | 最近告警支援單筆／多選批次刪除 |
+| tw-quant-realtime | [T059-stock-data-sources-research](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T059-stock-data-sources-research.md) | 個股資料來源全自動回補可行性研究（TWSE/TPEx/FinMind/Yahoo/TDCC 實測） |
+| tw-quant-realtime | [T060-makefile-binary-and-readme-usage](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T060-makefile-binary-and-readme-usage.md) | Makefile 產出 binary（固定路徑/名稱）＋ README 補建置與使用方式 |
+| tw-quant-realtime | [T061-repo-hygiene-tasks-not-tracked](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T061-repo-hygiene-tasks-not-tracked.md) | 任務書不進 code repo（symlink 誤追蹤修正） |
 
 ---
 
@@ -67,6 +70,9 @@
 | tw-quant-realtime | [T055-holdings-watch-backfill](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T055-holdings-watch-backfill.md) | 既有持股自動加入監控回填（T049 增量觸發補不到上線前持股） |
 | tw-quant-realtime | [T057-settings-retention-watch-defaults](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T057-settings-retention-watch-defaults.md) | 設定頁新增「告警保留時間」與「高/低水位預設值(%)」 |
 | tw-quant-realtime | [T058-alert-manual-delete](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T058-alert-manual-delete.md) | 最近告警支援單筆／多選批次刪除 |
+| tw-quant-realtime | [T059-stock-data-sources-research](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T059-stock-data-sources-research.md) | 個股資料來源全自動回補可行性研究（TWSE/TPEx/FinMind/Yahoo/TDCC 實測） |
+| tw-quant-realtime | [T060-makefile-binary-and-readme-usage](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T060-makefile-binary-and-readme-usage.md) | Makefile 產出 binary（固定路徑/名稱）＋ README 補建置與使用方式 |
+| tw-quant-realtime | [T061-repo-hygiene-tasks-not-tracked](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T061-repo-hygiene-tasks-not-tracked.md) | 任務書不進 code repo（symlink 誤追蹤修正） |
 
 ---
 

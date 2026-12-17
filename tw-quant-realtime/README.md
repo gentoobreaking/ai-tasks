@@ -61,6 +61,9 @@
 | 既有持股自動加入監控回填（T049 增量觸發補不到上線前持股） |
 | 設定頁新增「告警保留時間」與「高/低水位預設值(%)」 |
 | 最近告警支援單筆／多選批次刪除 |
+| 個股資料來源全自動回補可行性研究（TWSE/TPEx/FinMind/Yahoo/TDCC 實測） |
+| Makefile 產出 binary（固定路徑/名稱）＋ README 補建置與使用方式 |
+| 任務書不進 code repo（symlink 誤追蹤修正） |
 
 ## Skip 項目
 
@@ -141,7 +144,10 @@
 | [T55-holdings-watch-backfill](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T055-holdings-watch-backfill.md) | 既有持股自動加入監控回填（T049 增量觸發補不到上線前持股） | ✅ done |
 | [T57-settings-retention-watch-defaults](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T057-settings-retention-watch-defaults.md) | 設定頁新增「告警保留時間」與「高/低水位預設值(%)」 | ✅ done |
 | [T58-alert-manual-delete](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T058-alert-manual-delete.md) | 最近告警支援單筆／多選批次刪除 | ✅ done |
+| [T59-stock-data-sources-research](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T059-stock-data-sources-research.md) | 個股資料來源全自動回補可行性研究（TWSE/TPEx/FinMind/Yahoo/TDCC 實測） | ✅ done |
+| [T60-makefile-binary-and-readme-usage](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T060-makefile-binary-and-readme-usage.md) | Makefile 產出 binary（固定路徑/名稱）＋ README 補建置與使用方式 | ✅ done |
+| [T61-repo-hygiene-tasks-not-tracked](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T061-repo-hygiene-tasks-not-tracked.md) | 任務書不進 code repo（symlink 誤追蹤修正） | ✅ done |
 
-**✅ done: 57 | 🔧 in-progress: 0 | ⏭️ skip: 0 | 📋 pending: 0**
+**✅ done: 60 | 🔧 in-progress: 0 | ⏭️ skip: 0 | 📋 pending: 0**
 
-> 自動生成於 2026-12-17 22:22
+> 自動生成於 2026-12-17 22:56
