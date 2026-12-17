@@ -120,3 +120,51 @@
 
 - `thesis_claim_link` 目前無生產流程寫入（T403 已記錄）；`reassess_thesis` 以「連結存在」為前提，測試中直接建立連結。研究迴圈步驟 8 已呼叫 `reassess_thesis`，但在生產流程補上 `thesis_claim_link` 寫入前，重評只會作用於已有連結的 Thesis。
 - `reassess_thesis` 已於 T426 改為只處理 `status=OPEN` 的訊號；`RESOLVED` 的 definition/period/restatement/source_error 不觸發 CHALLENGED。`classify_cause` 僅在 `evidence.supersedes` 關係存在時判 `restatement`（由呼叫端一次查詢 supersedes 對照表傳入）；T0/T1 對 TD/T2/T3 超容差判 `source_error`，同為高 tier 或同為低 tier 則為 `unknown`（OPEN）。
+
+
+# mypy 階段性 baseline（T427，2026-12-17）
+
+T427 修復了非法套件名（移除 `engine/eval/golden/2330/__init__.py`）、`engine/services/`、`engine/run.py`、`engine/store/repository/` 的 strict 型別錯誤（同時修正 `engine/gateway/providers/etf` 套件陰影導致 `EtfProvider` ImportError）。
+
+原始 `uv run mypy engine --no-error-summary` 為 348 errors / 47 files；上述修正後剩 **175 errors / 34 files**，以下逐模組以 `pyproject.toml` 的 `[[tool.mypy.overrides]]` 暫時 `ignore_errors = true`，每列合計 175 errors；扣除本表已忽略模組後為 0 errors（`uv run mypy engine` 回傳 0）。保留 `strict = true` 與 `warn_unreachable = true`。
+
+| 模組 | 錯誤數 | 原因 | 預計清理任務 |
+|---|---:|---|---|
+| `engine.tests.mocks.mock_repository` | 32 | 未被引用的 dead mock（T436 將刪除/搬移） | T436（刪除/搬移）＋ T440 |
+| `engine.planner.planner` | 24 | planner 介面與 Any/object 型別待收斂 | T440（T427-followup） |
+| `engine.worker.budget` | 18 | worker budget 型別待收斂 | T440（T427-followup） |
+| `engine.integrity.run` | 11 | integrity run 型別待收斂 | T440（T427-followup） |
+| `engine.versions.manager` | 10 | versions manager 型別待收斂 | T440（T427-followup） |
+| `engine.agents.research_questions` | 9 | agents 資料介面型別待收斂 | T440（T427-followup） |
+| `engine.gateway.providers.twse_flows` | 8 | providers 型別（含未使用/未收斂例外）待收斂 | T440（T427-followup） |
+| `engine.planner.gaps` | 7 | planner 介面與 Any/object 型別待收斂 | T440（T427-followup） |
+| `engine.metrics.valuation` | 6 | metrics 型別待收斂 | T440（T427-followup） |
+| `engine.loop.cycle` | 5 | loop cycle 型別待收斂 | T440（T427-followup） |
+| `engine.thesis.run` | 5 | thesis 模組型別待收斂 | T440（T427-followup） |
+| `engine.gateway.providers.taifex` | 4 | providers 型別（含未使用/未收斂例外）待收斂 | T440（T427-followup） |
+| `engine.thesis.proposals` | 4 | thesis 模組型別待收斂 | T440（T427-followup） |
+| `engine.agents.researcher` | 3 | agents 資料介面型別待收斂 | T440（T427-followup） |
+| `engine.metrics.prediction` | 3 | metrics 型別待收斂 | T440（T427-followup） |
+| `engine.thesis.conditions` | 3 | thesis 模組型別待收斂 | T440（T427-followup） |
+| `engine.thesis.reassess` | 3 | thesis 模組型別待收斂 | T440（T427-followup） |
+| `engine.parsers.etf_holdings` | 2 | parsers 型別待收斂 | T440（T427-followup） |
+| `engine.parsers.etf_nav` | 2 | parsers 型別待收斂 | T440（T427-followup） |
+| `engine.store.auto_verify` | 2 | auto_verify 型別待收斂 | T440（T427-followup） |
+| `engine.agents.claim_extractor` | 1 | agents 資料介面型別待收斂 | T440（T427-followup） |
+| `engine.agents.reviewer` | 1 | agents 資料介面型別待收斂 | T440（T427-followup） |
+| `engine.contradiction.detect` | 1 | contradiction detect 型別待收斂 | T440（T427-followup） |
+| `engine.gateway.providers.etf.price` | 1 | providers 型別（含未使用/未收斂例外）待收斂 | T440（T427-followup） |
+| `engine.gateway.providers.etf_holdings` | 1 | providers 型別（含未使用/未收斂例外）待收斂 | T440（T427-followup） |
+| `engine.gateway.providers.manual_import` | 1 | providers 型別（含未使用/未收斂例外）待收斂 | T440（T427-followup） |
+| `engine.gateway.providers.mops.announcements` | 1 | providers 型別（含未使用/未收斂例外）待收斂 | T440（T427-followup） |
+| `engine.gateway.providers.mops.monthly_revenue` | 1 | providers 型別（含未使用/未收斂例外）待收斂 | T440（T427-followup） |
+| `engine.gateway.providers.mops.mops_financials` | 1 | providers 型別（含未使用/未收斂例外）待收斂 | T440（T427-followup） |
+| `engine.gateway.providers.us_stock` | 1 | providers 型別（含未使用/未收斂例外）待收斂 | T440（T427-followup） |
+| `engine.parser_pipeline` | 1 | pipeline 型別待收斂 | T440（T427-followup） |
+| `engine.parsers.flows` | 1 | parsers 型別待收斂 | T440（T427-followup） |
+| `engine.thesis.confidence` | 1 | thesis 模組型別待收斂 | T440（T427-followup） |
+| `engine.validator.rules` | 1 | validator rules 型別待收斂 | T440（T427-followup） |
+| **合計** | **175** | — | — |
+
+追蹤任務：`T440-mypy-baseline-followup`（T427-followup，清除上述 overrides）。
+
