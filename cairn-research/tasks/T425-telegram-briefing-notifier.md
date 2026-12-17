@@ -3,7 +3,7 @@ github_issue: N/A
 title: Telegram 簡報推播真實化（移除假成功 stub，補 Bot API 與錯誤處理）
 type: fix
 priority: high
-status: pending
+status: done
 depends_on:
 - T420-telegram-gate-security-wiring
 - T513-s-012-telegram-briefing-push
@@ -43,13 +43,13 @@ blocked_on: []
 5. 更新 `~/tasks/cairn-research/tasks/T513-s-012-telegram-briefing-push.md`：將未完成項目改回未勾選、`status` 改為 `in-progress` 或 `pending`，並註明由 T425 補完。
 
 ## 驗收標準
-- [ ] `send_briefing` 成功時確實發出一次 HTTP POST，且回傳的 `message_id` 來自 Telegram response，不是組字串。
-- [ ] HTTP 400 / `ok:false` / 連線失敗三種情境皆回傳 `ok=False` 與非空 `error`，且不拋例外。
-- [ ] `_format_briefing_message` 輸出 ≤1000 字元，gaps 最多列 5 筆。
-- [ ] `build_briefing_notifier_from_env()` 缺憑證回傳 None；設定 `TELEGRAM_BRIEFING_CHAT_ID` 時使用該頻道。
-- [ ] 測試使用 `httpx.MockTransport`，不發真實網路請求。
-- [ ] T513 任務書狀態與驗收勾選已依實況修正。
-- [ ] `uv run pytest -q`：0 failed、0 error；`ruff check .` 與 `ruff format --check .` 通過。
+- [x] `send_briefing` 成功時確實發出一次 HTTP POST，且回傳的 `message_id` 來自 Telegram response，不是組字串。
+- [x] HTTP 400 / `ok:false` / 連線失敗三種情境皆回傳 `ok=False` 與非空 `error`，且不拋例外。
+- [x] `_format_briefing_message` 輸出 ≤1000 字元，gaps 最多列 5 筆。
+- [x] `build_briefing_notifier_from_env()` 缺憑證回傳 None；設定 `TELEGRAM_BRIEFING_CHAT_ID` 時使用該頻道。
+- [x] 測試使用 `httpx.MockTransport`，不發真實網路請求。
+- [x] T513 任務書狀態與驗收勾選已依實況修正。
+- [x] `uv run pytest -q`：0 failed、0 error；`ruff check .` 與 `ruff format --check .` 通過。
 
 ## 備註
 - 不在本任務實作 webhook 或按鈕；簡報是一般通知，不需核准。
