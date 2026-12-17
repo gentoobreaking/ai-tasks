@@ -3,7 +3,7 @@ github_issue: N/A
 title: 修復自選清單、排程與簡報 CLI（enable/run placeholder、briefing 空內容）
 type: fix
 priority: high
-status: pending
+status: done
 depends_on:
 - T401-scheduling-event-triggers
 - T415-project-structure-refactor
@@ -41,14 +41,14 @@ blocked_on: []
 4. 補測試：watchlist add/remove/enable/list/check、schedule enable/disable/run、briefing run/show；使用 pgserver + monkeypatch fake LLM/snapshot，避免真實網路。
 
 ## 驗收標準
-- [ ] `watchlist add` 重複 symbol 回傳 1 且不覆寫；ETF 會建立 etf_profile。
-- [ ] `watchlist enable --symbol 2330` 後 `watchlist list` 顯示 `enabled=True`，且 audit_log 有 `watchlist_enable`。
-- [ ] `schedule enable --name daily`、`schedule disable --name daily` 不再 `AttributeError`。
-- [ ] `schedule run --name daily --symbol 2330` 會實際執行研究流程，並依 trace 結果回傳 0/1。
-- [ ] `briefing run --kind pre --date 2026-12-16` 產生 `.artifacts/briefings/pre_2026-12-16.md`，內容非空，DB `content_uri` 指向該檔。
-- [ ] `briefing show --kind pre --date 2026-12-16` 印出檔案內容；查無資料回傳 1。
-- [ ] 新增測試覆蓋上述命令；`uv run pytest -q` 0 failed、0 error。
-- [ ] `ruff check .` 與 `ruff format --check .` 通過。
+- [x] `watchlist add` 重複 symbol 回傳 1 且不覆寫；ETF 會建立 etf_profile。
+- [x] `watchlist enable --symbol 2330` 後 `watchlist list` 顯示 `enabled=True`，且 audit_log 有 `watchlist_enable`。
+- [x] `schedule enable --name daily`、`schedule disable --name daily` 不再 `AttributeError`。
+- [x] `schedule run --name daily --symbol 2330` 會實際執行研究流程，並依 trace 結果回傳 0/1。
+- [x] `briefing run --kind pre --date 2026-12-16` 產生 `.artifacts/briefings/pre_2026-12-16.md`，內容非空，DB `content_uri` 指向該檔。
+- [x] `briefing show --kind pre --date 2026-12-16` 印出檔案內容；查無資料回傳 1。
+- [x] 新增測試覆蓋上述命令；`uv run pytest -q` 0 failed、0 error。
+- [x] `ruff check .` 與 `ruff format --check .` 通過。
 
 ## 備註
 - `briefing run` 目前是範本版，不接 LLM；T425 只負責 Telegram 推播，不改變內容產生流程。
