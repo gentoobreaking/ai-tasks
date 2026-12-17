@@ -3,7 +3,7 @@ github_issue: N/A
 title: 建立 CLI E2E 測試框架與回歸案例（kpi/event/prediction/watchlist/schedule/briefing）
 type: test
 priority: high
-status: pending
+status: done
 depends_on:
 - T421-kpi-cli-regression-fix
 - T422-event-prediction-cli-fix
@@ -43,14 +43,14 @@ blocked_on: []
 5. 測試不得發真實網路請求；Notifier 以 fake 或 monkeypatch 取代，LLM 固定 fake。
 
 ## 驗收標準
-- [ ] `tests/integration/test_cli_e2e.py` 至少 20 個測試案例，涵蓋上述所有子命令。
-- [ ] 每個 CLI 子命令至少有一個成功案例與一個失敗/邊界案例。
-- [ ] `kpi show` 回歸案例會在舊程式碼（`TypeError`）上失敗，在新程式碼上通過。
-- [ ] `event` 重複執行兩次只建立 1 筆 task。
-- [ ] `briefing run` 產生的檔案存在且內容非空。
-- [ ] `uv run pytest tests/integration/test_cli_e2e.py -q`：0 failed、0 error。
-- [ ] 全套 `uv run pytest -q`：0 failed、0 error。
-- [ ] `ruff check .` 與 `ruff format --check .` 通過。
+- [x] `tests/integration/test_cli_e2e.py` 至少 20 個測試案例，涵蓋上述所有子命令。
+- [x] 每個 CLI 子命令至少有一個成功案例與一個失敗/邊界案例。
+- [x] `kpi show` 回歸案例會在舊程式碼（`TypeError`）上失敗，在新程式碼上通過。
+- [x] `event` 重複執行兩次只建立 1 筆 task。
+- [x] `briefing run` 產生的檔案存在且內容非空。
+- [x] `uv run pytest tests/integration/test_cli_e2e.py -q`：0 failed、0 error。
+- [x] 全套 `uv run pytest -q`：0 failed、0 error。
+- [x] `ruff check .` 與 `ruff format --check .` 通過。
 
 ## 備註
 - 此框架是 T430 覆蓋率補強與 T428 CI 的基礎。
