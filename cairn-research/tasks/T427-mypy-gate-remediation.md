@@ -3,7 +3,7 @@ github_issue: N/A
 title: 修復 mypy 品質閘門（非法套件名、services/CLI 型別、階段性 baseline）
 type: fix
 priority: high
-status: pending
+status: done
 depends_on:
 - T420-telegram-gate-security-wiring
 - T421-kpi-cli-regression-fix
@@ -46,13 +46,13 @@ blocked_on: []
 6. 補一個 CI 可執行的最小驗證：`uv run mypy engine` 回傳 0；`Makefile` 的 `check` 不再因套件名中止。
 
 ## 驗收標準
-- [ ] 不存在 `engine/eval/golden/2330/__init__.py`，且 golden 測試仍能載入 `golden_2330.yaml`。
-- [ ] `uv run mypy engine` 回傳 0，無「not a valid Python package name」錯誤。
-- [ ] `engine/services/`、`engine/run.py`、`engine/store/repository/` 沒有 `ignore_errors` override，且 strict 模式 0 errors。
-- [ ] `pyproject.toml` 的每個 mypy override 都有錯誤數與追蹤註解；沒有全域 `ignore_errors = true`。
-- [ ] `docs/known_gaps.md` 有 baseline 表格，總錯誤數與實際 `mypy` 輸出相符（扣除已忽略模組後為 0）。
-- [ ] `uv run pytest -q`：0 failed、0 error；`ruff check .` 與 `ruff format --check .` 通過。
-- [ ] `make check` 可完整跑完（mypy + pytest）。
+- [x] 不存在 `engine/eval/golden/2330/__init__.py`，且 golden 測試仍能載入 `golden_2330.yaml`。
+- [x] `uv run mypy engine` 回傳 0，無「not a valid Python package name」錯誤。
+- [x] `engine/services/`、`engine/run.py`、`engine/store/repository/` 沒有 `ignore_errors` override，且 strict 模式 0 errors。
+- [x] `pyproject.toml` 的每個 mypy override 都有錯誤數與追蹤註解；沒有全域 `ignore_errors = true`。
+- [x] `docs/known_gaps.md` 有 baseline 表格，總錯誤數與實際 `mypy` 輸出相符（扣除已忽略模組後為 0）。
+- [x] `uv run pytest -q`：0 failed、0 error；`ruff check .` 與 `ruff format --check .` 通過。
+- [x] `make check` 可完整跑完（mypy + pytest）。
 
 ## 備註
 - 本任務允許階段性豁免，但豁免必須可見、可追蹤、不得涵蓋新程式碼；T438 會再收斂 `type: ignore`。

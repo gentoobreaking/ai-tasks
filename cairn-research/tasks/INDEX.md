@@ -221,6 +221,7 @@ Phase S（SCOPE_v0.2_MULTI_ASSET 多標的擴充）:
 | [T437](T437-artifacts-untrack.md) | 執行期產物 .artifacts 退出版控 | chore | low | — |
 | [T438](T438-type-ignore-exception-cleanup.md) | type: ignore 與例外處理收斂 | refactor | medium | T427, T436 |
 | [T439](T439-integration-test-speedup.md) | 整合測試加速（≤30 秒） | test | low | T424, T429 |
+| [T440](T440-mypy-baseline-followup.md) | mypy 階段性 baseline 收斂（T427-followup） | refactor | medium | T427, T436, T438 |
 
 ### 7.2 依賴圖
 
@@ -243,6 +244,7 @@ P1（測試與設定）
   T433+T434 → T435 文件對齊
   T427+T434 → T436 dead code
   T427+T436 → T438 type/exception 收斂
+  T427+T436+T438 → T440 mypy baseline 收斂（T427-followup）
   T424+T429 → T439 測試加速
 
 獨立：T437 .artifacts 退出版控
