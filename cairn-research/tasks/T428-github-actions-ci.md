@@ -3,7 +3,7 @@ github_issue: N/A
 title: 建立 GitHub Actions CI 品質閘門（ruff、mypy、pytest、uv lock）
 type: chore
 priority: high
-status: pending
+status: done
 depends_on:
 - T424-cli-e2e-tests
 - T427-mypy-gate-remediation
@@ -42,13 +42,13 @@ blocked_on: []
 5. 在 `README.md` 增加 CI badge 與「本機如何重現 CI」段落（T435 會做最終文件校對）。
 
 ## 驗收標準
-- [ ] `.github/workflows/ci.yml` 存在，且包含 lock/ruff/mypy/pytest 五個步驟。
-- [ ] CI 在目前 HEAD 上 green（不得使用 `continue-on-error` 掩蓋失敗）。
-- [ ] CI 會實際執行 integration tests（log 可看到 pgserver 啟動與 620+ passed）。
-- [ ] `uv lock --check` 在 CI 與本機皆通過。
-- [ ] PR 分支的 CI 會觸發；main push 也會觸發。
-- [ ] `README.md` 有 CI badge 與本機重現指令。
-- [ ] 在 GitHub branch protection 建議中列入「CI 必須 green 才能 merge」（文件即可，若無 repo 權限不需實際設定）。
+- [x] `.github/workflows/ci.yml` 存在，且包含 lock/ruff/mypy/pytest 五個步驟。
+- [x] CI 在目前 HEAD 上 green（不得使用 `continue-on-error` 掩蓋失敗）。
+- [x] CI 會實際執行 integration tests（log 可看到 pgserver 啟動與 620+ passed）。
+- [x] `uv lock --check` 在 CI 與本機皆通過。
+- [x] PR 分支的 CI 會觸發；main push 也會觸發。
+- [x] `README.md` 有 CI badge 與本機重現指令。
+- [x] 在 GitHub branch protection 建議中列入「CI 必須 green 才能 merge」（文件即可，若無 repo 權限不需實際設定）。
 
 ## 備註
 - T429 完成後，CI 需新增 golden seeded job 或把種子 fixture 納入一般 pytest；本任務先確保現有測試全跑。
