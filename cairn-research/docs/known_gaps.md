@@ -119,4 +119,4 @@
 ## 接線缺口（已揭露，非本任務範圍）
 
 - `thesis_claim_link` 目前無生產流程寫入（T403 已記錄）；`reassess_thesis` 以「連結存在」為前提，測試中直接建立連結。研究迴圈步驟 8 已呼叫 `reassess_thesis`，但在生產流程補上 `thesis_claim_link` 寫入前，重評只會作用於已有連結的 Thesis。
-- `reassess_thesis` 對所有 `detect_contradictions` 訊號（含可由程式分類原因的 `RESOLVED`，如目前 `classify_cause` 將不同 `evidence_id` 判為 `restatement`）皆觸發 CHALLENGED；是否僅限 OPEN 訊號需與 T-304 分類精度一併檢視。
+- `reassess_thesis` 已於 T426 改為只處理 `status=OPEN` 的訊號；`RESOLVED` 的 definition/period/restatement/source_error 不觸發 CHALLENGED。`classify_cause` 僅在 `evidence.supersedes` 關係存在時判 `restatement`（由呼叫端一次查詢 supersedes 對照表傳入）；T0/T1 對 TD/T2/T3 超容差判 `source_error`，同為高 tier 或同為低 tier 則為 `unknown`（OPEN）。

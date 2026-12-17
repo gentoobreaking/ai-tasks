@@ -3,7 +3,7 @@ github_issue: N/A
 title: 修正矛盾分類 supersedes 查詢與 reassess 只處理 OPEN 訊號
 type: fix
 priority: high
-status: pending
+status: done
 depends_on:
 - T404-test-suite-red-remediation
 - T405-thesis-claim-link-production-flow
@@ -47,12 +47,12 @@ blocked_on: []
 6. 更新 `docs/PHASE3_TASKS.md` 或 `docs/known_gaps.md` 中關聯說明（若與實作有落差）。
 
 ## 驗收標準
-- [ ] `classify_cause` 在 evidence_id 不同但無 supersedes 關係時，不再回傳 restatement。
-- [ ] 真正 supersedes 的 evidence 對仍回傳 restatement，且訊號 status=RESOLVED。
-- [ ] T0/T1 vs TD/T2/T3 超容差回傳 source_error；同為 T0/T1 或同為低 tier 回傳 unknown。
-- [ ] `reassess_thesis` 只對 status=OPEN 的訊號建立 CHALLENGED 版本；RESOLVED 訊號不改變狀態。
-- [ ] 新增至少 6 個分類測試與 2 個 reassess 測試，涵蓋上述正反例。
-- [ ] `uv run pytest -q`：0 failed、0 error；`ruff check .` 與 `ruff format --check .` 通過。
+- [x] `classify_cause` 在 evidence_id 不同但無 supersedes 關係時，不再回傳 restatement。
+- [x] 真正 supersedes 的 evidence 對仍回傳 restatement，且訊號 status=RESOLVED。
+- [x] T0/T1 vs TD/T2/T3 超容差回傳 source_error；同為 T0/T1 或同為低 tier 回傳 unknown。
+- [x] `reassess_thesis` 只對 status=OPEN 的訊號建立 CHALLENGED 版本；RESOLVED 訊號不改變狀態。
+- [x] 新增至少 6 個分類測試與 2 個 reassess 測試，涵蓋上述正反例。
+- [x] `uv run pytest -q`：0 failed、0 error；`ruff check .` 與 `ruff format --check .` 通過。
 
 ## 備註
 - 若規格其實允許 RESOLVED 訊號觸發重評，需先在使用者層級確認並改規格；預設依 `docs/RESEARCH_LOOP.md:132`「可由程式解決並標記 RESOLVED」與 OPEN 矛盾區分。
