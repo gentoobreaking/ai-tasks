@@ -69,6 +69,10 @@
 | 修正矛盾分類 supersedes 查詢與 reassess 只處理 OPEN 訊號 |
 | mypy 品質閘門（非法套件名、services/CLI 型別、階段性 baseline） |
 | GitHub Actions CI 品質閘門（ruff、mypy、pytest、uv lock） |
+| Golden dataset 種子 fixture 與 170 條測試實跑（消除全數 skip） |
+| 覆蓋率補強：CLI／services／control_plane（含 Gate token） |
+| 覆蓋率補強：gateway providers／parsers／clustering（0% 模組） |
+| 設定載入統一與依賴對齊（CAIRN_DSN/.env、Garage S3、boto3） |
 | cairn watchlist 指令與可用性檢查骨架(資料表已併入 T001) |
 | 資料來源調查與可用性矩陣 |
 | 交易日曆 provider 與測試(補班、颱風假、提早收盤) |
@@ -81,6 +85,7 @@
 | ETF 規則包 E01–E10 + 校準資料集 |
 | 簡報(範本版,不用 LLM):就緒檢查、briefing 表、stance 階段 1 |
 | 簡報 LLM 解讀(可選;仍須通過追溯檢查) |
+| Telegram 簡報推播(Python Notifier;一般通知;不需核准) |
 | 量化層(報酬、波動、相關、Beta、回撤、因子暴露、事件研究、規則回測) |
 
 ## Skip 項目
@@ -93,18 +98,14 @@
 
 | Task | 名稱 | 說明 |
 |------|------|------|
-| [T513-s-012-telegram-briefing-push](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T513-s-012-telegram-briefing-push.md) | Telegram 簡報推播(Python Notifier;一般通知;不需核准) | |
+| | | |
 
 ## 待實作
 
 | Task | 名稱 | 說明 |
 |------|------|------|
-| [T429-golden-test-seeded-fixtures](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T429-golden-test-seeded-fixtures.md) | Golden dataset 種子 fixture 與 170 條測試實跑（消除全數 skip） | |
-| [T430-cli-services-control-coverage](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T430-cli-services-control-coverage.md) | 覆蓋率補強：CLI／services／control_plane（含 Gate token） | |
-| [T431-provider-parser-coverage](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T431-provider-parser-coverage.md) | 覆蓋率補強：gateway providers／parsers／clustering（0% 模組） | |
 | [T432-version-worker-thesis-coverage](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T432-version-worker-thesis-coverage.md) | 覆蓋率補強：versions／worker／thesis／integrity／LLM providers／agents | |
 | [T433-coverage-threshold-t418-correction](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T433-coverage-threshold-t418-correction.md) | 設定覆蓋率門檻並修正 T418 驗收（63% 實況、170 skipped、無 CI 門檻） | |
-| [T434-config-env-alignment](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T434-config-env-alignment.md) | 設定載入統一與依賴對齊（CAIRN_DSN/.env、Garage S3、boto3） | |
 | [T435-documentation-alignment](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T435-documentation-alignment.md) | 文件對齊（README 三語、known_gaps、SECURITY 聯絡方式） | |
 | [T436-dead-code-cleanup](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T436-dead-code-cleanup.md) | 重複抽象層與 dead code 清理（abstract_repository、engine/tests mock、legacy CLI） | |
 | [T437-artifacts-untrack](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T437-artifacts-untrack.md) | 執行期產物 .artifacts 退出版控（70 個檔案）與 gitignore 補強 | |
@@ -181,12 +182,12 @@
 | [T426-contradiction-supersedes-reassess](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T426-contradiction-supersedes-reassess.md) | 修正矛盾分類 supersedes 查詢與 reassess 只處理 OPEN 訊號 | ✅ done |
 | [T427-mypy-gate-remediation](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T427-mypy-gate-remediation.md) | 修復 mypy 品質閘門（非法套件名、services/CLI 型別、階段性 baseline） | ✅ done |
 | [T428-github-actions-ci](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T428-github-actions-ci.md) | 建立 GitHub Actions CI 品質閘門（ruff、mypy、pytest、uv lock） | ✅ done |
-| [T429-golden-test-seeded-fixtures](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T429-golden-test-seeded-fixtures.md) | Golden dataset 種子 fixture 與 170 條測試實跑（消除全數 skip） | 📋 pending |
-| [T430-cli-services-control-coverage](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T430-cli-services-control-coverage.md) | 覆蓋率補強：CLI／services／control_plane（含 Gate token） | 📋 pending |
-| [T431-provider-parser-coverage](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T431-provider-parser-coverage.md) | 覆蓋率補強：gateway providers／parsers／clustering（0% 模組） | 📋 pending |
+| [T429-golden-test-seeded-fixtures](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T429-golden-test-seeded-fixtures.md) | Golden dataset 種子 fixture 與 170 條測試實跑（消除全數 skip） | ✅ done |
+| [T430-cli-services-control-coverage](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T430-cli-services-control-coverage.md) | 覆蓋率補強：CLI／services／control_plane（含 Gate token） | ✅ done |
+| [T431-provider-parser-coverage](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T431-provider-parser-coverage.md) | 覆蓋率補強：gateway providers／parsers／clustering（0% 模組） | ✅ done |
 | [T432-version-worker-thesis-coverage](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T432-version-worker-thesis-coverage.md) | 覆蓋率補強：versions／worker／thesis／integrity／LLM providers／agents | 📋 pending |
 | [T433-coverage-threshold-t418-correction](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T433-coverage-threshold-t418-correction.md) | 設定覆蓋率門檻並修正 T418 驗收（63% 實況、170 skipped、無 CI 門檻） | 📋 pending |
-| [T434-config-env-alignment](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T434-config-env-alignment.md) | 設定載入統一與依賴對齊（CAIRN_DSN/.env、Garage S3、boto3） | 📋 pending |
+| [T434-config-env-alignment](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T434-config-env-alignment.md) | 設定載入統一與依賴對齊（CAIRN_DSN/.env、Garage S3、boto3） | ✅ done |
 | [T435-documentation-alignment](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T435-documentation-alignment.md) | 文件對齊（README 三語、known_gaps、SECURITY 聯絡方式） | 📋 pending |
 | [T436-dead-code-cleanup](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T436-dead-code-cleanup.md) | 重複抽象層與 dead code 清理（abstract_repository、engine/tests mock、legacy CLI） | 📋 pending |
 | [T437-artifacts-untrack](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T437-artifacts-untrack.md) | 執行期產物 .artifacts 退出版控（70 個檔案）與 gitignore 補強 | 📋 pending |
@@ -205,9 +206,9 @@
 | [T510-s-010-etf-rules](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T510-s-010-etf-rules.md) | ETF 規則包 E01–E10 + 校準資料集 | ✅ done |
 | [T511-s-011a-briefing-template](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T511-s-011a-briefing-template.md) | 簡報(範本版,不用 LLM):就緒檢查、briefing 表、stance 階段 1 | ✅ done |
 | [T512-s-011b-briefing-llm](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T512-s-011b-briefing-llm.md) | 簡報 LLM 解讀(可選;仍須通過追溯檢查) | ✅ done |
-| [T513-s-012-telegram-briefing-push](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T513-s-012-telegram-briefing-push.md) | Telegram 簡報推播(Python Notifier;一般通知;不需核准) | 🔧 in-progress |
+| [T513-s-012-telegram-briefing-push](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T513-s-012-telegram-briefing-push.md) | Telegram 簡報推播(Python Notifier;一般通知;不需核准) | ✅ done |
 | [T514-s-013-quant-layer](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T514-s-013-quant-layer.md) | 量化層(報酬、波動、相關、Beta、回撤、因子暴露、事件研究、規則回測) | ✅ done |
 
-**✅ done: 78 | 🔧 in-progress: 1 | ⏭️ skip: 0 | 📋 pending: 12**
+**✅ done: 83 | 🔧 in-progress: 0 | ⏭️ skip: 0 | 📋 pending: 8**
 
-> 自動生成於 2026-12-17 22:56
+> 自動生成於 2026-12-19 02:39

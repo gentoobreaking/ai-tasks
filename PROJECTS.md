@@ -1,6 +1,6 @@
 # 📁 Projects Dashboard
 
-> 最後更新: 2026-12-17 22:56 · 自動生成
+> 最後更新: 2026-12-19 02:39 · 自動生成
 
 ---
 
@@ -9,10 +9,10 @@
 | 指標 | 數量 |
 |------|------|
 | 專案數 | 66 |
-| 任務總數 | 1864 |
-| ✅ 已完成 | 1788 |
-| ⬜ 待處理 | 12 |
-| 🔄 進行中 | 1 |
+| 任務總數 | 1876 |
+| ✅ 已完成 | 1803 |
+| ⬜ 待處理 | 8 |
+| 🔄 進行中 | 2 |
 | ⏭️ 跳過 | 63 |
 | 總完成率 | 99% |
 
@@ -20,9 +20,8 @@
 
 | 專案 | 任務 | 標題 |
 |------|------|------|
-| cairn-research | [T429-golden-test-seeded-fixtures](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T429-golden-test-seeded-fixtures.md) | Golden dataset 種子 fixture 與 170 條測試實跑（消除全數 skip） |
-| cairn-research | [T434-config-env-alignment](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T434-config-env-alignment.md) | 設定載入統一與依賴對齊（CAIRN_DSN/.env、Garage S3、boto3） |
-| cairn-research | [T513-s-012-telegram-briefing-push](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T513-s-012-telegram-briefing-push.md) | Telegram 簡報推播(Python Notifier;一般通知;不需核准) |
+| videoapp2 | [T013-implement-hongguo-source-apis](https://github.com/gentoobreaking/ai-tasks/blob/main/videoapp2/tasks/T013-implement-hongguo-source-apis.md) | 紅果站源完整實作：內容 API 全串接（首頁/分類/搜尋/詳情/選集/播放地址） |
+| videoapp2 | [T020-adb-tv-ui-verification](https://github.com/gentoobreaking/ai-tasks/blob/main/videoapp2/tasks/T020-adb-tv-ui-verification.md) | ADB 實機四核心頁面 TV UI 驗證流程與截圖自動化 |
 
 ---
 
@@ -31,12 +30,8 @@
 
 | 專案 | 任務 | 標題 | 狀態 |
 |------|------|------|------|
-| cairn-research | [T429-golden-test-seeded-fixtures](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T429-golden-test-seeded-fixtures.md) | Golden dataset 種子 fixture 與 170 條測試實跑（消除全數 skip） | ⬜ |
-| cairn-research | [T430-cli-services-control-coverage](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T430-cli-services-control-coverage.md) | 覆蓋率補強：CLI／services／control_plane（含 Gate token） | ⬜ |
-| cairn-research | [T431-provider-parser-coverage](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T431-provider-parser-coverage.md) | 覆蓋率補強：gateway providers／parsers／clustering（0% 模組） | ⬜ |
 | cairn-research | [T432-version-worker-thesis-coverage](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T432-version-worker-thesis-coverage.md) | 覆蓋率補強：versions／worker／thesis／integrity／LLM providers／agents | ⬜ |
 | cairn-research | [T433-coverage-threshold-t418-correction](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T433-coverage-threshold-t418-correction.md) | 設定覆蓋率門檻並修正 T418 驗收（63% 實況、170 skipped、無 CI 門檻） | ⬜ |
-| cairn-research | [T434-config-env-alignment](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T434-config-env-alignment.md) | 設定載入統一與依賴對齊（CAIRN_DSN/.env、Garage S3、boto3） | ⬜ |
 | cairn-research | [T435-documentation-alignment](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T435-documentation-alignment.md) | 文件對齊（README 三語、known_gaps、SECURITY 聯絡方式） | ⬜ |
 | cairn-research | [T436-dead-code-cleanup](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T436-dead-code-cleanup.md) | 重複抽象層與 dead code 清理（abstract_repository、engine/tests mock、legacy CLI） | ⬜ |
 | cairn-research | [T437-artifacts-untrack](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T437-artifacts-untrack.md) | 執行期產物 .artifacts 退出版控（70 個檔案）與 gitignore 補強 | ⬜ |
@@ -48,7 +43,8 @@
 
 | 專案 | 任務 | 標題 | 狀態 |
 |------|------|------|------|
-| cairn-research | [T513-s-012-telegram-briefing-push](https://github.com/gentoobreaking/ai-tasks/blob/main/cairn-research/tasks/T513-s-012-telegram-briefing-push.md) | Telegram 簡報推播(Python Notifier;一般通知;不需核准) | 🔄 |
+| videoapp2 | [T013-implement-hongguo-source-apis](https://github.com/gentoobreaking/ai-tasks/blob/main/videoapp2/tasks/T013-implement-hongguo-source-apis.md) | 紅果站源完整實作：內容 API 全串接（首頁/分類/搜尋/詳情/選集/播放地址） | 🔄 |
+| videoapp2 | [T020-adb-tv-ui-verification](https://github.com/gentoobreaking/ai-tasks/blob/main/videoapp2/tasks/T020-adb-tv-ui-verification.md) | ADB 實機四核心頁面 TV UI 驗證流程與截圖自動化 | 🔄 |
 
 ---
 
@@ -56,8 +52,8 @@
 
 | 指標 | 數值 |
 |------|------|
-| 過去 7 天完成 | 98 |
-| 過去 30 天完成 | 150 |
+| 過去 7 天完成 | 113 |
+| 過去 30 天完成 | 165 |
 | 平均週期時間 | 2.4 天 |
 | 週期時間中位數 | 0.0 天 |
 
@@ -65,12 +61,12 @@
 ```mermaid
 xychart-beta
     title "過去 14 天任務完成趨勢"
-    x-axis ["12-04", "12-05", "12-06", "12-07", "12-08", "12-09", "12-10", "12-11", "12-12", "12-13", "12-14", "12-15", "12-16", "12-17"]
+    x-axis ["12-06", "12-07", "12-08", "12-09", "12-10", "12-11", "12-12", "12-13", "12-14", "12-15", "12-16", "12-17", "12-18", "12-19"]
     y-axis "完成數" 0 --> 51
-    line [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 30, 51, 17]
+    line [0, 0, 0, 0, 0, 0, 0, 0, 0, 30, 51, 18, 14, 0]
 ```
 
-📊 總計: 98 | 日均: 7.0 | 本週: 98 | 📈 成長中
+📊 總計: 113 | 日均: 8.1 | 本週: 113 | 📈 成長中
 
 ## 📋 專案列表
 
@@ -81,7 +77,7 @@ xychart-beta
 | ✅ | [automation-tools](https://github.com/gentoobreaking/ai-tasks/tree/main/automation-tools) | 1 | 1 | 0 | 0 | 0 | ████████████████████ 100% | 2026-05-16 |
 | ✅ | [awesome-taiwan-ai-ecosystem](https://github.com/gentoobreaking/ai-tasks/tree/main/awesome-taiwan-ai-ecosystem) | 111 | 111 | 0 | 0 | 0 | ████████████████████ 100% | 2026-09-07 |
 | ✅ | [backup-system](https://github.com/gentoobreaking/ai-tasks/tree/main/backup-system) | 5 | 5 | 0 | 0 | 0 | ████████████████████ 100% | 2026-04-15 |
-| 🔄 | [cairn-research](https://github.com/gentoobreaking/ai-tasks/tree/main/cairn-research) | 91 | 78 | 12 | 1 | 0 | █████████████████░░░ 85% | 2026-12-17 |
+| ⬜ | [cairn-research](https://github.com/gentoobreaking/ai-tasks/tree/main/cairn-research) | 91 | 83 | 8 | 0 | 0 | ██████████████████░░ 91% | 2026-12-18 |
 | ✅ | [claw-sessions-issue](https://github.com/gentoobreaking/ai-tasks/tree/main/claw-sessions-issue) | 1 | 1 | 0 | 0 | 0 | ████████████████████ 100% | 2026-04-16 |
 | ✅ | [clawhub-oauth-investigation](https://github.com/gentoobreaking/ai-tasks/tree/main/clawhub-oauth-investigation) | 2 | 2 | 0 | 0 | 0 | ████████████████████ 100% | 2026-04-22 |
 | ✅ | [cmd-log-parser](https://github.com/gentoobreaking/ai-tasks/tree/main/cmd-log-parser) | 3 | 3 | 0 | 0 | 0 | ████████████████████ 100% | 2026-04-16 |
@@ -133,13 +129,13 @@ xychart-beta
 | ✅ | [tw-quant-db](https://github.com/gentoobreaking/ai-tasks/tree/main/tw-quant-db) | 38 | 37 | 0 | 0 | 1 | ████████████████████ 100% | 2026-09-02T05:45:00Z |
 | ✅ | [tw-quant-mcp](https://github.com/gentoobreaking/ai-tasks/tree/main/tw-quant-mcp) | 243 | 243 | 0 | 0 | 0 | ████████████████████ 100% | 2026-08-26 |
 | ✅ | [tw-quant-pickup](https://github.com/gentoobreaking/ai-tasks/tree/main/tw-quant-pickup) | 49 | 49 | 0 | 0 | 0 | ████████████████████ 100% | 2026-09-02T06:30:00Z |
-| ✅ | [tw-quant-realtime](https://github.com/gentoobreaking/ai-tasks/tree/main/tw-quant-realtime) | 60 | 60 | 0 | 0 | 0 | ████████████████████ 100% | 2026-12-17 |
+| ✅ | [tw-quant-realtime](https://github.com/gentoobreaking/ai-tasks/tree/main/tw-quant-realtime) | 64 | 64 | 0 | 0 | 0 | ████████████████████ 100% | 2026-12-18 |
 | ✅ | [tw-quant-selector](https://github.com/gentoobreaking/ai-tasks/tree/main/tw-quant-selector) | 148 | 148 | 0 | 0 | 0 | ████████████████████ 100% | 2026-08-15 |
 | ✅ | [tw-quant-signal](https://github.com/gentoobreaking/ai-tasks/tree/main/tw-quant-signal) | 32 | 32 | 0 | 0 | 0 | ████████████████████ 100% | 2026-08-19 |
 | ✅ | [twse-monitor](https://github.com/gentoobreaking/ai-tasks/tree/main/twse-monitor) | 11 | 11 | 0 | 0 | 0 | ████████████████████ 100% | 2026-05-07 |
 | ✅ | [twstock-bfp-research](https://github.com/gentoobreaking/ai-tasks/tree/main/twstock-bfp-research) | 1 | 1 | 0 | 0 | 0 | ████████████████████ 100% | 2026-05-06 |
 | ✅ | [ux-improvement](https://github.com/gentoobreaking/ai-tasks/tree/main/ux-improvement) | 2 | 2 | 0 | 0 | 0 | ████████████████████ 100% | 2026-04-04 |
-| ✅ | [videoapp2](https://github.com/gentoobreaking/ai-tasks/tree/main/videoapp2) | 12 | 12 | 0 | 0 | 0 | ████████████████████ 100% | 2026-12-15 |
+| 🔄 | [videoapp2](https://github.com/gentoobreaking/ai-tasks/tree/main/videoapp2) | 20 | 18 | 0 | 2 | 0 | ██████████████████░░ 90% | 2026-12-18 |
 | ✅ | [working-issue](https://github.com/gentoobreaking/ai-tasks/tree/main/working-issue) | 4 | 4 | 0 | 0 | 0 | ████████████████████ 100% | 2026-05-07 |
 | ✅ | [xiamen-travel](https://github.com/gentoobreaking/ai-tasks/tree/main/xiamen-travel) | 5 | 5 | 0 | 0 | 0 | ████████████████████ 100% | 2026-04-19 |
 

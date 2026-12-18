@@ -64,6 +64,10 @@
 | 個股資料來源全自動回補可行性研究（TWSE/TPEx/FinMind/Yahoo/TDCC 實測） |
 | Makefile 產出 binary（固定路徑/名稱）＋ README 補建置與使用方式 |
 | 任務書不進 code repo（symlink 誤追蹤修正） |
+| 個股三大法人（上市）TWSE T86 自動回填 |
+| 月營收自動回填（TWSE t187ap05_L ＋ TPEx mopsfin_t187ap05_O） |
+| 外資持股比率自動回填（TWSE MI_QFIIS） |
+| 公司基本資料自動回填（TWSE t187ap03_L＋TPEx mopsfin_t187ap03_O）→ 個股總覽 |
 
 ## Skip 項目
 
@@ -147,7 +151,11 @@
 | [T59-stock-data-sources-research](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T059-stock-data-sources-research.md) | 個股資料來源全自動回補可行性研究（TWSE/TPEx/FinMind/Yahoo/TDCC 實測） | ✅ done |
 | [T60-makefile-binary-and-readme-usage](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T060-makefile-binary-and-readme-usage.md) | Makefile 產出 binary（固定路徑/名稱）＋ README 補建置與使用方式 | ✅ done |
 | [T61-repo-hygiene-tasks-not-tracked](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T061-repo-hygiene-tasks-not-tracked.md) | 任務書不進 code repo（symlink 誤追蹤修正） | ✅ done |
+| [T62-stock-institutional-t86-autosync](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T062-stock-institutional-t86-autosync.md) | 個股三大法人（上市）TWSE T86 自動回填 | ✅ done |
+| [T63-monthly-revenue-autosync](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T063-monthly-revenue-autosync.md) | 月營收自動回填（TWSE t187ap05_L ＋ TPEx mopsfin_t187ap05_O） | ✅ done |
+| [T64-foreign-holding-autosync](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T064-foreign-holding-autosync.md) | 外資持股比率自動回填（TWSE MI_QFIIS） | ✅ done |
+| [T65-stock-profile-autosync](https://github.com/gentoobreaking/ai-tasks/blob/main/tw-quant-realtime/tasks/T065-stock-profile-autosync.md) | 公司基本資料自動回填（TWSE t187ap03_L＋TPEx mopsfin_t187ap03_O）→ 個股總覽 | ✅ done |
 
-**✅ done: 60 | 🔧 in-progress: 0 | ⏭️ skip: 0 | 📋 pending: 0**
+**✅ done: 64 | 🔧 in-progress: 0 | ⏭️ skip: 0 | 📋 pending: 0**
 
-> 自動生成於 2026-12-17 22:56
+> 自動生成於 2026-12-19 02:39
