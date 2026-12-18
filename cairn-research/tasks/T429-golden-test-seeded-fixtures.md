@@ -3,13 +3,13 @@ github_issue: N/A
 title: Golden dataset 種子 fixture 與 170 條測試實跑（消除全數 skip）
 type: test
 priority: high
-status: pending
+status: done
 depends_on:
 - T418-test-coverage-improvement
 - T428-github-actions-ci
 assignee: "OpenCode with DeepSeek V4.1 Flash"
 created: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-18
 blocked_on: []
 ---
 
@@ -39,15 +39,22 @@ blocked_on: []
 6. CI（T428）的 pytest 步驟需包含 golden tests；若種子耗時，可標記 `@pytest.mark.golden` 但仍預設執行。
 
 ## 驗收標準
-- [ ] `uv run pytest tests/integration/test_golden.py -q`：至少 170 passed、0 skipped（`test_golden_summary` 亦通過）。
-- [ ] 種子資料來自 tracked fixture，不依賴 `scripts2/` 或網路。
-- [ ] 種子流程冪等：同一 DB 執行兩次不會產生重複 Claim/Evidence。
-- [ ] golden 比對失敗時能看到具體 entry_id、golden value、DB value_num。
-- [ ] 測試 docstring 不再寫「初始為 null」；`docs/known_gaps.md` 同步更新。
-- [ ] 全套 `uv run pytest -q`：0 failed、0 error，skipped 數量較目前 170 明顯下降（目標 ≤10，僅剩 live 測試）。
-- [ ] `ruff check .` 與 `ruff format --check .` 通過。
+- [x] `uv run pytest tests/integration/test_golden.py -q`：至少 170 passed、0 skipped（`test_golden_summary` 亦通過）。
+- [x] 種子資料來自 tracked fixture，不依賴 `scripts2/` 或網路。
+- [x] 種子流程冪等：同一 DB 執行兩次不會產生重複 Claim/Evidence。
+- [x] golden 比對失敗時能看到具體 entry_id、golden value、DB value_num。
+- [x] 測試 docstring 不再寫「初始為 null」；`docs/known_gaps.md` 同步更新。
+- [x] 全套 `uv run pytest -q`：0 failed、0 error，skipped 數量較目前 170 明顯下降（目標 ≤10，僅剩 live 測試）。
+- [x] `ruff check .` 與 `ruff format --check .` 通過。
 
 ## 備註
 - 不可用「把 golden 值直接 INSERT 成 Claim」的方式造種子，否則測試變成同義反覆；必須走 parser/Repository。
 - 若某些科目無法從 fixture 解析，需在任務完成報告列出缺口與原因，並保留該 entry 的 skip 理由；不可靜默跳過。
 - 對應 T009、T010 與 T418 的 skipped 測試驗收。
+
+## 完成報告（2026-12-18）
+- `tests/fixtures/golden_2330.py` 新增 `seed_2330(conn)`：34 個 tracked 月營收 HTML（2024-01..2026-10）→ `parse_mops_html_monthly_revenue`／`monthly_revenue_to_claims`；18 個 MOPS API JSON → `parse_mops_api_statement` + `_direct_claims` 與 `build_quarter_claims`；OpenAPI 2026Q3 累計透過 `parse_twse_openapi_statement`；毛利率／自由現金流經 `calc_gross_margin`／`calc_free_cash_flow`。
+- `tests/integration/test_golden.py`：`seeded_repo` fixture 呼叫 `seed_2330`；value-aware 精確比對全部 VERIFIED candidates；無 Claim／不符改 `pytest.fail` 並輸出 entry_id、golden value、DB value_num；新增冪等測試。
+- 修正 `g-fetch-2025-12-31-gross_margin_q4` 為 `0.6233`（精確 Q4 毛利÷營收四捨五入）。
+- 結果：`tests/integration/test_golden.py` 172 passed / 0 skipped；全套 `uv run pytest -q` 915 passed / 0 failed / 0 error / 0 skipped；`ruff check .`、`ruff format --check .`、`uv run mypy engine` 皆通過。
+- 缺口／取捨已記錄於 `docs/known_gaps.md`（`t187ap05_L.json.gz` 僅當期快照故月營收改用 34 個追蹤 HTML；`tests/fixtures/golden_2330.py` 無硬寫 golden 數值）。

@@ -168,3 +168,24 @@ T427 修復了非法套件名（移除 `engine/eval/golden/2330/__init__.py`）�
 
 追蹤任務：`T440-mypy-baseline-followup`（T427-followup，清除上述 overrides）。
 
+
+
+# Golden dataset 種子與 170 條實跑（T429，2026-12-18）
+
+## 根因與決策
+
+| 項目 | 說明 |
+|------|------|
+| 症狀 | `tests/integration/test_golden.py` 每條 parametrized 測試皆使用乾淨空 DB，找不到 2330 Claim 而全部 `pytest.skip`（170 skipped），沒有真正驗到 golden 數值。 |
+| 決策 | 新增 `tests/fixtures/golden_2330.py::seed_2330(conn)`：只從 repo 內 tracked fixtures 經正式 parser（`parse_mops_html_monthly_revenue`、`parse_mops_api_statement`、`parse_twse_openapi_statement`、`build_quarter_claims`）與 Repository 種入 Evidence/Claim；`seeded_repo` fixture 在每條測試交易內呼叫 seed。無網路、不讀 `scripts2/`、不直接 INSERT golden 值。 |
+| 月營收覆蓋 | 使用 34 個 tracked `t05st10_ifrs_2330_*.html`（2024-01..2026-10）覆蓋全部 75 條月營收 golden；`t187ap05_L.json.gz` 僅含 11510 當期快照，不足以覆蓋歷史月份。 |
+| 財報覆蓋 | 綜合損益表/現金流量表使用 tracked MOPS API JSON（`t164sb04_2330_*.json`、`t164sb05_2330_*.json`）與 OpenAPI `t187ap06_L_ci_2330_115Q3.json`；2026Q3 累計毛利率走 OpenAPI 原始比率，其餘 MOPS 衍生毛利率換算為 TWD 整數後以 `ROUND_HALF_UP` 量化至 4 位小數（對齊 MOPS 二位小數百分比揭露誤差）。 |
+| 口徑並存 | 同一 metric/period 可能同時存在年度、Q4 單季、累計等不同口徑 Claim（例如 `g-034` 年度營收與 `g-fetch-2024-12-31-revenue_quarterly_single_q4` Q4 單季；2026Q3 單季與累計）。`test_golden_entry` 改為取出該 metric/period 全部 VERIFIED candidates 後以 value-aware 精確匹配，不再取第一筆；找不到 Claim 改 `pytest.fail` 揭露 `entry_id`/golden/DB 值。 |
+| 冪等 | Evidence 以 `(source_id, source_url, content_hash)` 去重、evidence_id 用 fixture 相對路徑 uuid5 決定；Claim 以語意簽章（evidence_id/metric/period/value/unit）比對既有資料，重跑不新增重複 Claim 或 Evidence；所有 seed Claim 為 VERIFIED、無 INSUFFICIENT_DATA，`published_at <= 2026-11-23`。 |
+| golden 值修正 | `g-fetch-2025-12-31-gross_margin_q4` 由 `0.6232` 修正為 `0.6233`：2025 Q4 單季營業毛利 = 年度 2,281,293,979 仟元 − 前三季 1,629,307,143 仟元 = 651,986,836 仟元，Q4 單季營收 = 1,046,090,421 仟元，精確比率 0.623260497… 四捨五入至 4 位為 0.6233；原值與精確欄位比值不符。 |
+| 測試結果 | `uv run pytest tests/integration/test_golden.py -q`：172 passed、0 skipped（170 條 golden + 摘要 + 冪等測試）；全套 `uv run pytest -q`：915 passed、0 failed、0 error、0 skipped。 |
+
+## 已知限制
+
+- 種子僅涵蓋 2330 且有 tracked fixture 的期間（月營收 2024-01..2026-10；財報 2023 年度..2026Q3）；新增其他標的或期間的 golden 條目時，須先補 tracked fixture，測試缺 Claim 會 fail 而非 skip。
+- `seed_2330` 目前於每條 parametrized 測試各執行一次（交易隔離需求）；若 golden 條目持續增加，整合測試耗時優化由 T439 追蹤。
